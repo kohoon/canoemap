@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-11-29",
+  "scope": "일본·뉴질랜드 내수면 실제 이용 후기 1차 수집",
+  "notes": [
+    "본문을 읽은 후기만 채택. 영상 검색 결과·투어 판매글·출발 전 계획은 별도 보류.",
+    "날짜·좌표·거리·환경 수치 미확인은 null. 코스 설명과 저자의 실제 활동을 구분.",
+    "본문·사진·영상은 재배포하지 않고 한국어 요약과 원문 링크를 보관.",
+    "장소명 일치만으로 기존 시설 좌표를 정밀 발착점으로 대입하지 않음.",
+    "후기의 반입·주차·야영 경험은 현재 허가나 안전 보증이 아님."
+  ],
+  "reports": [
+    {
+      "id": "NZ-R001",
+      "country": "NZ",
+      "waterbody_id": 4,
+      "author_display_name": "Mike Dawson",
+      "source_url": "https://community.nrs.com/duct-tape/2023/07/16/exploring-the-magic-of-lake-tarawera/",
+      "source_title": "Exploring the Magic of Lake Tarawera",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2023-07-16",
+      "activity_date": null,
+      "activity_date_note": "본문은 4월 여행으로 서술; 연·일 확정 불가.",
+      "craft": "시카약",
+      "launch": {
+        "name": "랜딩 만(Landing Inlet)",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "랜딩 만(Landing Inlet) · 출발점 복귀",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "험프리스만(Humphries Bay)",
+          "타라웨라 아웃렛(Tarawera Outlet)",
+          "테라타만 핫워터비치(Te Rata Bay / Hot Water Beach)"
+        ],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "출항 후 만 밖에서 정면 돌풍·측면 파도. 저녁에는 바람이 약해졌고 다음 날 출발 시 잔잔함.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "핫워터비치에 카약을 끌어올려 야영했다는 당사자 기록.",
+      "limitations": "두 구간 6km·8km 언급은 전체 거리가 아님. 출발·귀환 호안과 주차 규정은 미확정.",
+      "source_locators": [
+        "Landing Inlet 출항 문단",
+        "Hot Water Beach 야영 문단",
+        "다음 날 귀환 문단"
+      ],
+      "current_permission_verified": false,
+      "waterbody": "타라웨라호(Lake Tarawera)",
+      "map_url": "https://canoe.crowdbase.kr/nz/#site=4"
+    },
+    {
+      "id": "NZ-R002",
+      "country": "NZ",
+      "waterbody_id": 4,
+      "author_display_name": "Yakity Yak Club · Sandy Clark 주관(필자 미표기)",
+      "source_url": "https://www.yakityyak.co.nz/Upcoming/Trip%2Breviews.html",
+      "source_title": "Lake Tarawera Multi-Day Trip",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": null,
+      "activity_date": null,
+      "activity_date_note": "ANZAC Day 연계 3박4일; 연도 미표기.",
+      "craft": "카약 5척·6명",
+      "launch": {
+        "name": "보트셰드만(Boat Shed Bay)",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "보트셰드만(Boat Shed Bay)",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "핫워터비치(Hot Water Beach)",
+          "로토마하나호(Lake Rotomahana) 육상 운반 왕복",
+          "타라웨라 아웃렛(Tarawera Outlet)",
+          "험프리스만(Humphries Bay)"
+        ],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "첫날 저녁 비. 셋째 날 도착 시 서풍·파도가 강해짐. 마지막 날 일행 한 명은 어선으로 귀환.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "카약 바퀴로 언덕을 넘어 호수 간 육상 운반. 마지막 날 08~12시 귀환 기록.",
+      "limitations": "9km는 셋째 날 구간. 전체거리·연도·육상 통행 허가는 미확정.",
+      "source_locators": [
+        "Lake Tarawera Multi-Day Trip · Day 1~4"
+      ],
+      "current_permission_verified": false,
+      "duration_days": 4,
+      "portage_reported": true,
+      "waterbody": "타라웨라호(Lake Tarawera)",
+      "map_url": "https://canoe.crowdbase.kr/nz/#site=4"
+    },
+    {
+      "id": "NZ-R003",
+      "country": "NZ",
+      "waterbody_id": 29,
+      "author_display_name": "Yakity Yak Club · 필자 미표기",
+      "source_url": "https://www.yakityyak.co.nz/Upcoming/Trip%2Breviews.html",
+      "source_title": "Trip Review- Lake Maraetai & the Mangakino Stream",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": null,
+      "activity_date": null,
+      "activity_date_note": "활동일·게시일 미표기.",
+      "craft": "카약·19명",
+      "launch": {
+        "name": "마라에타이호 호반 · 진수시설명 미표기",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "같은 호반으로 복귀 · 정밀지점 미표기",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "망가키노천(Mangakino Stream) 합류부",
+          "작은 해변 점심",
+          "작은 폭포 부근 회항"
+        ],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "출발 전 소나기가 있었으나 활동 중 비가 없고 호수는 잔잔했다고 기록. 지류는 바람을 막아주고 흐름이 약했음.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "해변에 내려 점심. 호반 카페 쪽으로 귀환했다는 기록.",
+      "limitations": "호반 카페 언급만으로 특정 보트램프 좌표를 확정하지 않음.",
+      "source_locators": [
+        "Trip Review- Lake Maraetai & the Mangakino Stream"
+      ],
+      "current_permission_verified": false,
+      "waterbody": "마라에타이호(Lake Maraetai)",
+      "map_url": "https://canoe.crowdbase.kr/nz/#site=29"
+    },
+    {
+      "id": "NZ-R004",
+      "country": "NZ",
+      "waterbody_id": 22,
+      "author_display_name": "John Potter",
+      "source_url": "https://johnp.co.nz/2016/01/lake-mapourika/",
+      "source_title": "Lake Mapourika",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2016-01-10",
+      "activity_date": null,
+      "activity_date_note": "게시일 2016-01-10, 수정일 01-11; 실제 활동일 미표기.",
+      "craft": "개인 카약",
+      "launch": {
+        "name": "마포우리카호 북단 DOC 캠핑장 수로 끝 보트램프",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "같은 수로 끝 보트램프",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "서쪽 호안",
+          "호수 머리 쪽",
+          "동쪽 해변 합류"
+        ],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "수로를 벗어나 강풍·백파를 만남. 귀환은 뒤에서 오는 큰 파도로 옆으로 돌아 전복될 위험을 느꼈다고 서술.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "캠핑 위치가 램프 가까워 차량을 옮기지 않고 하역했다고 기록.",
+      "limitations": "시설명 미표기. 기존 오토·맥도널즈 캠핑장과의 동일성은 추정이므로 좌표를 가져오지 않음.",
+      "source_locators": [
+        "본문 첫 문단: 북단 캠핑·램프",
+        "수로 밖 바람 및 귀환 문단"
+      ],
+      "current_permission_verified": false,
+      "waterbody": "마포우리카호(Lake Mapourika)",
+      "map_url": "https://canoe.crowdbase.kr/nz/#site=22"
+    },
+    {
+      "id": "NZ-R005",
+      "country": "NZ",
+      "waterbody_id": 8,
+      "author_display_name": "John Potter",
+      "source_url": "https://johnp.co.nz/2016/04/easter-at-rotoiti/",
+      "source_title": "Easter at Rotoiti",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2016-04-01",
+      "activity_date": null,
+      "activity_date_note": "2016년 부활절 연휴로 서술; 여러 날의 활동.",
+      "craft": "개인 카약·인플레터블 포함",
+      "launch": {
+        "name": "호숫가 임대한 별장 · 오케레 인렛(Okere Inlet) 권역",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "복귀 지점은 명시하지 않음",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "와이푸나만(Waipuna Bay)",
+          "테아카우반도(Te Akau Peninsula)",
+          "테웨타만(Te Weta Bay)",
+          "마나피루아 온천(Manapirua Hot Pools)",
+          "호안 동굴"
+        ],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "잔잔한 조건에서 활동하기로 했다는 선택을 서술. 수련·백조와 호안 동굴을 관찰. 바람·기온 수치 없음.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "개인 일행이 빌린 별장 출발. 온천과 동굴 방문 기록.",
+      "limitations": "별장은 공공 진수장이 아니므로 추천 발착지로 등록하지 않음. 서로 다른 날의 방문지를 단일 항적으로 연결하지 않음.",
+      "source_locators": [
+        "Good Friday·Okere Inlet 문단",
+        "The next day·Monday 문단"
+      ],
+      "current_permission_verified": false,
+      "public_launch_candidate": false,
+      "waterbody": "로토이티호·로토루아(Lake Rotoiti, Rotorua)",
+      "map_url": "https://canoe.crowdbase.kr/nz/#site=8"
+    },
+    {
+      "id": "JP-R001",
+      "country": "JP",
+      "waterbody_id": 5,
+      "author_display_name": "Rob Thomson / HokkaidoWilds",
+      "source_url": "https://hokkaidowilds.org/water/bibi-river-canoeing",
+      "source_title": "Bibi River Canoeing",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2019-07-08",
+      "activity_date": "2019-06-30",
+      "activity_date_note": "원문 visited 날짜.",
+      "craft": "오픈 카누",
+      "launch": {
+        "name": "마쓰비비교 상류 카누 포트(松美々橋 カヌーポート)",
+        "coordinates": [
+          141.7180595,
+          42.7658081
+        ],
+        "coordinate_basis": "author_linked_map_pin",
+        "coordinate_source": "https://www.google.com/maps/place/42%C2%B045'56.9%22N+141%C2%B043'05.0%22E/@42.765808,141.7158713,17z/data=!3m1!4b1!4m15!1m8!3m7!1s0x0:0x0!2zNDLCsDQ1JzU2LjkiTiAxNDHCsDQzJzA1LjIiRQ!3b1!7e2!8m2!3d42.7658178!4d141.7180989!3m5!1s0x0:0x0!7e2!8m2!3d42.7658081!4d141.7180595",
+        "coordinate_note": "후기 작성자가 연결한 지도 핀. 실제 진수 호안의 측량 좌표가 아님.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "비비강 탓푸코프 친수공원(美々川タップコップ親水公園)",
+        "coordinates": [
+          141.7107072,
+          42.7235604
+        ],
+        "coordinate_basis": "author_linked_map_pin",
+        "coordinate_source": "https://www.google.com/maps/place/Bibigawa+Tap+Koppu+Water+Park/@42.7238584,141.7103147,18.03z/data=!4m19!1m13!4m12!1m3!2m2!1d141.7096949!2d42.7400964!1m6!1m2!1s0x5f751fe4f167009f:0x570cf5e78e927728!2z44CSMDU5LTEzNjEgSG9ra2FpZMWNLCBUb21ha29tYWktc2hpLCBNaXNhd2EsIOesrO-8kue-juOAheapi-ODnOODvOODiOeZuuedgOWgtO-8ku-8lO-9iOODiOOCpOODrA!2m2!1d141.7144365!2d42.7410993!3e2!3m4!1s0x5f751ee8a325036d:0x517428852cc55e9b!8m2!3d42.7235604!4d141.7107072",
+        "coordinate_note": "작성자 링크는 공원 대표핀. 기존 물가 핀과 다른 좌표이며 덮어쓰지 않음.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "제2 카누 포트(第2カヌーポート)"
+        ],
+        "distance_km": 6.4,
+        "distance_basis": "published_route_distance_not_activity_gps",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "상류 수초 때문에 예상보다 1~2시간 더 걸렸고 어망에서 실제로 내려 카누를 운반함. 하류는 넓고 흐름이 약했음.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음.",
+        "guide_advice": "맞바람은 하류 진행을 어렵게 할 수 있다는 작성자의 일반 안내."
+      },
+      "access_reported": "3개 카누 포트 주차장·화장실을 안내. 제3포트 아래 우토나이호(ウトナイ湖) 진입 금지를 명시.",
+      "limitations": "2~2.5시간은 작성자 코스 안내 예상시간이며 실측 항해시간으로 저장하지 않음. 현재 어망·운영 상태는 미확인.",
+      "source_locators": [
+        "Location",
+        "Route description",
+        "Route Trip Notes"
+      ],
+      "current_permission_verified": false,
+      "portage_reported": true,
+      "waterbody": "비비강(美々川)",
+      "map_url": "https://canoe.crowdbase.kr/japan/#site=5"
+    },
+    {
+      "id": "JP-R002",
+      "country": "JP",
+      "waterbody_id": 2,
+      "author_display_name": "Rob Thomson / HokkaidoWilds",
+      "source_url": "https://hokkaidowilds.org/water/lake-kussharo-steam-vents-canoeing",
+      "source_title": "Lake Kussharo Steam Vents Canoeing",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2019-11-12",
+      "activity_date": "2019-10-17",
+      "activity_date_note": "원문 visited 날짜.",
+      "craft": "오픈 카누",
+      "launch": {
+        "name": "와코토반도 서쪽 호안(和琴半島 西側浜) · 정밀지점 미표기",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "반도 목을 건너 동쪽 호안(和琴半島 東側浜)으로 이동 후 출항·같은 길 귀환",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "서쪽 일주 시도 후 포기",
+          "반도 목 육상 운반",
+          "동쪽 호안 출항",
+          "오야코쓰 지옥(オヤコツ地獄) 상륙",
+          "동쪽으로 되돌아옴"
+        ],
+        "distance_km": null,
+        "distance_basis": "actual_distance_not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "강한 북서풍과 파도로 서쪽 일주를 포기. 동쪽은 잔잔했으나 북쪽 끝 분기공 부근에서는 다시 강풍·파도를 만남.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "반도 목을 육상 운반한 뒤 동쪽에서 재출항. 분기공 해변에 실제 상륙.",
+      "limitations": "3.3km·1.5시간은 안내된 반도 일주 코스이며 실제 기록에 대입하지 않음. 작성자는 동쪽 왕복으로 변경.",
+      "source_locators": [
+        "Route Trip Notes: 서쪽 포기·육상 운반·동쪽 왕복"
+      ],
+      "current_permission_verified": false,
+      "published_route_reference": {
+        "distance_km": 3.3,
+        "kind": "peninsula_loop_guide_not_completed_activity",
+        "start": {
+          "name": "와코토호반 캠핑장(和琴半島湖畔キャンプ場)",
+          "coordinates": [
+            144.3071251,
+            43.5770396
+          ],
+          "coordinate_basis": "author_linked_map_pin",
+          "coordinate_source": "https://www.google.com/maps/place/Wakotohantokohan+Camping+Ground/@43.5771262,144.307692,462m/data=!3m1!1e3!4m5!3m4!1s0x5f6d7b380d0b5a97:0x430f27b86b4debe3!8m2!3d43.5770396!4d144.3071251",
+          "coordinate_note": "작성자가 출발지로 링크한 캠핑장 대표핀. 호안 정밀점은 아님.",
+          "public_access_current": "unverified"
+        },
+        "end": {
+          "name": "와코토반도 도로변 동쪽 해변(和琴半島 東側浜)",
+          "coordinates": [
+            144.3112721,
+            43.5780882
+          ],
+          "coordinate_basis": "author_linked_map_pin",
+          "coordinate_source": "https://www.google.com/maps/place/43%C2%B034'41.1%22N+144%C2%B018'40.6%22E/@43.578088,144.3106203,186m/data=!3m2!1e3!4b1!4m6!3m5!1s0x0:0x0!7e2!8m2!3d43.5780882!4d144.3112721",
+          "coordinate_note": "후기 작성자가 연결한 지도 핀. 실제 진수 호안의 측량 좌표가 아님.",
+          "public_access_current": "unverified"
+        }
+      },
+      "portage_reported": true,
+      "waterbody": "굿샤로호(屈斜路湖)",
+      "map_url": "https://canoe.crowdbase.kr/japan/#site=2"
+    },
+    {
+      "id": "JP-R003",
+      "country": "JP",
+      "waterbody_id": 3,
+      "author_display_name": "Rob Thomson / HokkaidoWilds",
+      "source_url": "https://hokkaidowilds.org/water/lake-shikotsu-circumnavigation",
+      "source_title": "Lake Shikotsu Circumnavigation",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2024-07-17",
+      "activity_date": "2023-09-22",
+      "activity_date_note": "원문 visited 날짜. 전날 밤 이동을 포함할 수 있어 실제 패들링 일자와 구분.",
+      "craft": "시카약",
+      "launch": {
+        "name": "포로피나이 해변(ポロピナイ)",
+        "coordinates": [
+          141.327168,
+          42.801552
+        ],
+        "coordinate_basis": "author_linked_map_pin",
+        "coordinate_source": "https://www.google.com/maps/place/42%C2%B048'05.6%22N+141%C2%B019'37.8%22E/@42.801554,141.3258805,417m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d42.801552!4d141.327168?entry=ttu",
+        "coordinate_note": "후기 작성자가 연결한 지도 핀. 실제 진수 호안의 측량 좌표가 아님.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "포로피나이 해변(ポロピナイ)",
+        "coordinates": [
+          141.327168,
+          42.801552
+        ],
+        "coordinate_basis": "author_linked_map_pin",
+        "coordinate_source": "https://www.google.com/maps/place/42%C2%B048'05.6%22N+141%C2%B019'37.8%22E/@42.801554,141.3258805,417m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d42.801552!4d141.327168?entry=ttu",
+        "coordinate_note": "후기 작성자가 연결한 지도 핀. 실제 진수 호안의 측량 좌표가 아님.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "시코쓰호반 마을(支笏湖温泉)",
+          "모라프(モラップ)",
+          "비후에(美笛)",
+          "오코탄페강 하구(オコタンペ川河口)",
+          "마루코마(丸駒)"
+        ],
+        "distance_km": 41,
+        "distance_basis": "published_route_distance_not_activity_gps",
+        "elapsed_minutes": null,
+        "moving_minutes": 420,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "새벽은 잔잔했으나 이후 뒤·측면 바람과 파도를 만남. 후반 소나기와 무지개를 기록.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "05시 무렵 출발·총 10시간 조금 넘게 소요. 저자는 GPS상 최소 7시간 패들링으로 서술.",
+      "limitations": "41km는 페이지 코스거리. moving 420분은 최소치. 총시간은 범위 표현이라 수치화하지 않음. 일반 안내와 달리 실제 후기는 비후에 캠핑장이 카약 방문자에게도 만석이었다고 서술.",
+      "source_locators": [
+        "Put-in / Take-out Location",
+        "Route Trip Notes 마지막 문단"
+      ],
+      "current_permission_verified": false,
+      "moving_time_qualifier": "at_least",
+      "waterbody": "시코쓰호(支笏湖)",
+      "map_url": "https://canoe.crowdbase.kr/japan/#site=3"
+    },
+    {
+      "id": "JP-R004",
+      "country": "JP",
+      "waterbody_id": 63,
+      "author_display_name": "ここに行きたい！ · 필자 미표기",
+      "source_url": "https://kokoniikitai.com/domestic/koushinetsu-domestic/motosuko/2",
+      "source_title": "本栖湖で自艇カヌー",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2025-11-14",
+      "activity_date": null,
+      "activity_date_note": "2026-08-18 수정. 활동일은 미표기, 단풍철 경험.",
+      "craft": "개인 카누",
+      "launch": {
+        "name": "고안 캠핑장 텐트 앞 호안(浩庵キャンプ場)",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "상륙지 미표기",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": null,
+        "moving_minutes": null,
+        "time_basis": "not_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "단풍철 바람과 젖은 손발의 추위를 서술. 기온·수온 수치 없음.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "텐트 앞에서 조립·출항했고 당시 별도 카누 반입료는 내지 않았다고 기록.",
+      "limitations": "과거 요금 경험으로 현재 무료 반입을 확정하지 않음. 상륙지·거리·시간 미표기.",
+      "source_locators": [
+        "カヌーの出艇場所",
+        "紅葉の本栖湖の気温"
+      ],
+      "current_permission_verified": false,
+      "waterbody": "모토스호(本栖湖)",
+      "map_url": "https://canoe.crowdbase.kr/japan/#site=63"
+    },
+    {
+      "id": "JP-R005",
+      "country": "JP",
+      "waterbody_id": 63,
+      "author_display_name": "chacoco_sira_fukuro",
+      "source_url": "https://chacoco-sira-fukuro.hatenablog.com/entry/2025/08/17/200000",
+      "source_title": "本栖湖でカヌー＆デイキャンプ",
+      "source_type": "first_person_trip_report",
+      "review_status": "full_text_read",
+      "collected_at": "2026-11-29",
+      "published_date": "2025-08-17",
+      "activity_date": null,
+      "activity_date_note": "게시일만 확인. 무더운 주말 활동으로 서술.",
+      "craft": "카누",
+      "launch": {
+        "name": "스미카 캠프필드에서 도보 수분 호안(SUMIKA CAMP FIELD)",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "landing": {
+        "name": "같은 출발 호안 복귀",
+        "coordinates": null,
+        "coordinate_basis": "name_only",
+        "coordinate_source": null,
+        "coordinate_note": "후기에서 장소명만 확인. 정밀 발착 좌표 미확정.",
+        "public_access_current": "unverified"
+      },
+      "route": {
+        "via": [
+          "용암 호안(溶岩帯)"
+        ],
+        "distance_km": null,
+        "distance_basis": "not_reported",
+        "elapsed_minutes": 60,
+        "moving_minutes": null,
+        "time_basis": "author_reported",
+        "geometry": null
+      },
+      "environment": {
+        "observed_summary": "맑은 물과 상쾌한 바람, 정오 이후 강해진 바람을 서술.",
+        "wind_speed_ms": null,
+        "air_temperature_c": null,
+        "water_temperature_c": null,
+        "water_level_m": null,
+        "measurement_note": "후기의 정성적 관찰. 관측소 수치와 연결하지 않았으며 현재 환경을 뜻하지 않음."
+      },
+      "access_reported": "전날 데이캠프 예약. 캠핑장에서 호수까지 수분 걸어 이동하고 약 1시간 후 복귀.",
+      "limitations": "시설은 원문에서 CANP로 표기. 정확한 호안·공공 통행 여부는 미확정.",
+      "source_locators": [
+        "캠핑장 예약·湖畔 문단",
+        "１ｈほど漕いで 문단"
+      ],
+      "current_permission_verified": false,
+      "elapsed_time_qualifier": "approximately",
+      "waterbody": "모토스호(本栖湖)",
+      "map_url": "https://canoe.crowdbase.kr/japan/#site=63"
+    }
+  ]
+}

@@ -162,10 +162,16 @@
       "sources": [
         "https://www.boprc.govt.nz/living-in-the-bay/boating-in-the-bay/recreational-boating/boating-maps/",
         "https://www.mpi.govt.nz/biosecurity/exotic-pests-and-diseases-in-new-zealand/long-term-biosecurity-management-programmes/invasive-freshwater-clam-corbicula/how-you-can-help-stop-the-spread-of-freshwater-clams-corbicula",
-        "https://www.doc.govt.nz/link/aea8e1a0ef874998967e486e29807f3b.aspx"
+        "https://www.doc.govt.nz/link/aea8e1a0ef874998967e486e29807f3b.aspx",
+        "https://community.nrs.com/duct-tape/2023/07/16/exploring-the-magic-of-lake-tarawera/",
+        "https://www.yakityyak.co.nz/Upcoming/Trip%2Breviews.html"
       ],
       "permission_note": "카누·카약 활동 안내와 개인 보트 반입·진수시설 사용 허용은 구분합니다. 개인 카누 반입과 당일 개방은 미확인입니다. 아웃렛 캠핑장은 도로 접근이 없고 보트·도보 접근입니다. 차량 진수장으로 표시하지 않습니다. 호수에서 타라웨라강으로 임의 진입하지 마세요.",
-      "checked_at": "2026-11-28"
+      "checked_at": "2026-11-28",
+      "trip_report_ids": [
+        "NZ-R001",
+        "NZ-R002"
+      ]
     },
     {
       "id": 5,
@@ -293,10 +299,14 @@
       ],
       "sources": [
         "https://www.boprc.govt.nz/living-in-the-bay/boating-in-the-bay/recreational-boating/boating-maps/",
-        "https://www.mpi.govt.nz/biosecurity/exotic-pests-and-diseases-in-new-zealand/long-term-biosecurity-management-programmes/invasive-freshwater-clam-corbicula/how-you-can-help-stop-the-spread-of-freshwater-clams-corbicula"
+        "https://www.mpi.govt.nz/biosecurity/exotic-pests-and-diseases-in-new-zealand/long-term-biosecurity-management-programmes/invasive-freshwater-clam-corbicula/how-you-can-help-stop-the-spread-of-freshwater-clams-corbicula",
+        "https://johnp.co.nz/2016/04/easter-at-rotoiti/"
       ],
       "permission_note": "카누·카약 활동 안내와 개인 보트 반입·진수시설 사용 허용은 구분합니다. 개인 카누 반입과 당일 개방은 미확인입니다. 남섬 넬슨의 동명 호수와 다른 곳입니다. 지역 보팅 지도·통제구역 규칙 확인. 시설별 개인 반입 미확인.",
-      "checked_at": "2026-11-28"
+      "checked_at": "2026-11-28",
+      "trip_report_ids": [
+        "NZ-R005"
+      ]
     },
     {
       "id": 9,
@@ -798,10 +808,14 @@
       ],
       "sources": [
         "https://westcoast.co.nz/visit/discover/ideas-and-inspiration/six-luscious-lakes-to-love/",
-        "https://www.doc.govt.nz/link/b372a1f0ccb9402585e3f354ee53730e.aspx"
+        "https://www.doc.govt.nz/link/b372a1f0ccb9402585e3f354ee53730e.aspx",
+        "https://johnp.co.nz/2016/01/lake-mapourika/"
       ],
       "permission_note": "카누·카약 활동 안내와 개인 보트 반입·진수시설 사용 허용은 구분합니다. 개인 카누 반입과 당일 개방은 미확인입니다. DOC 호반 시설과 지역 관광기관 카약 활동 자료 확인. 캠핑장 중심 좌표이며 물가 진수 지점은 별도 확인.",
-      "checked_at": "2026-11-28"
+      "checked_at": "2026-11-28",
+      "trip_report_ids": [
+        "NZ-R004"
+      ]
     },
     {
       "id": 23,
@@ -997,10 +1011,14 @@
       "sources": [
         "https://www.fishandgame.org.nz/assets/Fishing/Where-to-fish/Locations/Eastern/Waikato-Hydro-Lakes-fishery-brochure-2020-WEB-VERSION.pdf",
         "https://gazetteer.linz.govt.nz/place/25990",
-        "https://www.mpi.govt.nz/biosecurity/exotic-pests-and-diseases-in-new-zealand/long-term-biosecurity-management-programmes/invasive-freshwater-clam-corbicula/how-you-can-help-stop-the-spread-of-freshwater-clams-corbicula"
+        "https://www.mpi.govt.nz/biosecurity/exotic-pests-and-diseases-in-new-zealand/long-term-biosecurity-management-programmes/invasive-freshwater-clam-corbicula/how-you-can-help-stop-the-spread-of-freshwater-clams-corbicula",
+        "https://www.yakityyak.co.nz/Upcoming/Trip%2Breviews.html"
       ],
       "permission_note": "Fish & Game의 2020년 안내는 작은 보트·카약의 진수를 설명합니다. 다리 아래 보트 통과가 불가능한 구간이 있으며 호수 전체 통과 가능을 의미하지 않습니다. 댐 배제구역·최근 접근 공지 및 담수조개 통제조건을 확인하세요.",
-      "checked_at": "2026-11-28"
+      "checked_at": "2026-11-28",
+      "trip_report_ids": [
+        "NZ-R003"
+      ]
     },
     {
       "id": 30,
@@ -1304,7 +1322,11 @@
     "https://www.southwaikato.govt.nz/our-district/sport-and-recreation/parks-and-reserves/lake-whakamaru-reserve": "www.southwaikato.govt.nz · 수상활동·시설 안내",
     "https://www.rotorualakescouncil.nz/parks-lakes-recreation/lake-reserves/matahi-spit-rotoma": "www.rotorualakescouncil.nz · 수상활동·시설 안내",
     "https://westcoast.co.nz/visit/see-do/outdoors-and-adventure/walks-and-hikes/lake-brunner-moana-walks/": "westcoast.co.nz · 수상활동·시설 안내",
-    "https://www.doc.govt.nz/globalassets/documents/parks-and-recreation/tracks-and-walks/canterbury/arthurs-pass-brochure.pdf": "www.doc.govt.nz · 수상활동·시설 안내"
+    "https://www.doc.govt.nz/globalassets/documents/parks-and-recreation/tracks-and-walks/canterbury/arthurs-pass-brochure.pdf": "www.doc.govt.nz · 수상활동·시설 안내",
+    "https://community.nrs.com/duct-tape/2023/07/16/exploring-the-magic-of-lake-tarawera/": "실제 이용 후기 · Mike Dawson",
+    "https://www.yakityyak.co.nz/Upcoming/Trip%2Breviews.html": "실제 이용 후기 · Yakity Yak Club · 필자 미표기",
+    "https://johnp.co.nz/2016/01/lake-mapourika/": "실제 이용 후기 · John Potter",
+    "https://johnp.co.nz/2016/04/easter-at-rotoiti/": "실제 이용 후기 · John Potter"
   },
   "scope": "북섬·남섬 내수면 1차 조사. 호수 대표점·시설 좌표는 실제 발착 좌표와 구분. 현장 개방·안전 검증 아님.",
   "coordinate_dataset_source": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/DOC_Campsites/FeatureServer/0; LINZ / NZGB Gazetteer (https://gazetteer.linz.govt.nz/gaz.csv)",

@@ -107,6 +107,9 @@
       "region_label": "홋카이도(北海道)",
       "course_ids": [
         "J03"
+      ],
+      "trip_report_ids": [
+        "JP-R002"
       ]
     },
     {
@@ -140,7 +143,10 @@
       "waterbody_ja": "支笏湖",
       "region_ja": "北海道",
       "region_ko": "홋카이도",
-      "region_label": "홋카이도(北海道)"
+      "region_label": "홋카이도(北海道)",
+      "trip_report_ids": [
+        "JP-R003"
+      ]
     },
     {
       "id": 4,
@@ -340,6 +346,9 @@
       "course_ids": [
         "J04",
         "J05"
+      ],
+      "trip_report_ids": [
+        "JP-R001"
       ]
     },
     {
@@ -2360,14 +2369,20 @@
         "https://kouan-motosuko.com/",
         "https://kouan-motosuko.com/activity/index.html",
         "https://www.yamanashi-kankou.jp/kankou/spot/p1_4614.html",
-        "https://eco-motosuko.jp/tour_kayac.php"
+        "https://eco-motosuko.jp/tour_kayac.php",
+        "https://kokoniikitai.com/domestic/koushinetsu-domestic/motosuko/2",
+        "https://chacoco-sira-fukuro.hatenablog.com/entry/2025/08/17/200000"
       ],
       "permission_note": "후지산(富士山)을 바라보며 카누·카약을 탈 수 있는 수역. 북안의 고안 캠핑장(浩庵キャンプ場) 일대를 조망 장소로 기록. 날씨에 따라 후지산이 보이지 않을 수 있음. 캠핑장 호반 개인 카누 이용 사례. 본장과 텐트촌의 반입 규정 구별·예약 조건 확인.",
       "waterbody_ja": "本栖湖",
       "region_ja": "甲信北陸",
       "region_ko": "고신·호쿠리쿠",
       "region_label": "고신·호쿠리쿠(甲信北陸)",
-      "checked_at": "2026-11-27"
+      "checked_at": "2026-11-27",
+      "trip_report_ids": [
+        "JP-R004",
+        "JP-R005"
+      ]
     },
     {
       "id": 64,
@@ -5948,7 +5963,12 @@
     "https://www.youtube.com/watch?v=4nKTVfD_84c": "활동 영상: 모미지노사토공원 오쿠이세호 카약 투어(奥伊勢湖ツーリングshort video)",
     "https://www.odaitown.jp/soshiki/yakuba/7/1/2272.html": "오쿠이세 미야가와호·발착장 이용 안내(奥伊勢宮川湖)",
     "https://web-odai.info/information/information-10161.html": "오쿠이세 미야가와호·발착장 이용 안내(奥伊勢宮川湖)",
-    "https://web-odai.info/look/look-4789.html": "오쿠이세 미야가와호·발착장 이용 안내(奥伊勢宮川湖)"
+    "https://web-odai.info/look/look-4789.html": "오쿠이세 미야가와호·발착장 이용 안내(奥伊勢宮川湖)",
+    "https://hokkaidowilds.org/water/bibi-river-canoeing": "실제 이용 후기 · Rob Thomson / HokkaidoWilds",
+    "https://hokkaidowilds.org/water/lake-kussharo-steam-vents-canoeing": "실제 이용 후기 · Rob Thomson / HokkaidoWilds",
+    "https://hokkaidowilds.org/water/lake-shikotsu-circumnavigation": "실제 이용 후기 · Rob Thomson / HokkaidoWilds",
+    "https://kokoniikitai.com/domestic/koushinetsu-domestic/motosuko/2": "실제 이용 후기 · ここに行きたい！ · 필자 미표기",
+    "https://chacoco-sira-fukuro.hatenablog.com/entry/2025/08/17/200000": "실제 이용 후기 · chacoco_sira_fukuro"
   },
   "source_titles_original": {
     "https://www.town.teshikaga.hokkaido.jp/kurashi/soshikiichiran/kankyoseikatsuka/3/1/896.html": "屈斜路ウォータースポーツ交流公園／摩周湖 屈斜路湖 川湯温泉のまちてしかが ～ 弟子屈町公式ホームページ",
