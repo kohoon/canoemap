@@ -873,10 +873,15 @@
       "sources": [
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/southland/places/mavora-lakes-conservation-park/",
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/know-before-you-go/kayaking-packrafting-in-fiordland/",
-        "https://www.doc.govt.nz/link/07540cfcf9404be8bb256d49ef81d0d9.aspx"
+        "https://www.doc.govt.nz/link/07540cfcf9404be8bb256d49ef81d0d9.aspx",
+        "https://www.doc.govt.nz/globalassets/documents/parks-and-recreation/places-to-visit/southland/mavora-lakes-brochure.pdf"
       ],
-      "permission_note": "카누·카약 활동 안내와 개인 보트 반입·진수시설 사용 허용은 구분합니다. 개인 카누 반입과 당일 개방은 미확인입니다. DOC는 북·남 마보라호 카약 및 마라로아강 카누 활동을 안내합니다. 북쪽 호수의 동력선 허용을 남쪽 호수에 적용하지 않습니다. 현장 도로·문 개방과 캠핑 조건 확인.",
-      "checked_at": "2026-11-28"
+      "permission_note": "DOC 안내: 북·남 마보라호 모두 카약 이용을 안내합니다. 남마보라호는 동력선 금지, 북마보라호는 소형 동력선 조건부 허용입니다. 제트스키·호버크래프트는 두 호수 모두 금지입니다. 전기모터에 대한 별도 예외는 확인되지 않아 무동력 허용을 모터 부착 카누에 적용하지 않습니다. 장비 세척·진입·시설 사용·현장 공지를 별도 확인하세요.",
+      "checked_at": "2026-11-28",
+      "propulsion_rule_ids": [
+        "NZ-P002",
+        "NZ-P003"
+      ]
     },
     {
       "id": 25,
@@ -1154,10 +1159,14 @@
       "sources": [
         "https://www.doc.govt.nz/globalassets/documents/parks-and-recreation/tracks-and-walks/canterbury/arthurs-pass-brochure.pdf",
         "https://gazetteer.linz.govt.nz/place/26096",
-        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/craigieburn-forest-park/things-to-do/campsites/lake-pearson-moana-rua-campsite/"
+        "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/craigieburn-forest-park/things-to-do/campsites/lake-pearson-moana-rua-campsite/",
+        "https://www.fishandgame.org.nz/assets/Fishing/Where-to-Fish/Regional-info/North-Canterbury/North-Canterbury-Lakes/WaimakaririLakesFishingAccess.pdf"
       ],
-      "permission_note": "DOC는 카약 활동을 소개하며 캠핑장 안내에서 야생동물 보호구역의 동력선 이용 금지를 명시합니다. 고지대 저수온·강풍과 야생조류를 고려해야 합니다. 비동력 카누의 당일 접근·캠핑 예약은 별도 확인하세요.",
-      "checked_at": "2026-11-28"
+      "permission_note": "피어슨호는 무동력 카누·카약과 동력선을 구분합니다. DOC는 동력선을 금지하고, Fish & Game은 무동력 진수시설을 안내합니다. 전기모터에 대한 별도 예외는 확인되지 않아 허용으로 표시하지 않습니다. 2025-10-01 기준 Fish & Game 안내는 주차·램프 이용에 캠핑 예약이 필요 없고 숙박에는 예약이 필요하다고 설명합니다. 고지대 저수온·강풍·야생조류와 당일 공지를 확인하세요.",
+      "checked_at": "2026-11-28",
+      "propulsion_rule_ids": [
+        "NZ-P001"
+      ]
     }
   ],
   "courses": [
@@ -1326,7 +1335,9 @@
     "https://community.nrs.com/duct-tape/2023/07/16/exploring-the-magic-of-lake-tarawera/": "실제 이용 후기 · Mike Dawson",
     "https://www.yakityyak.co.nz/Upcoming/Trip%2Breviews.html": "실제 이용 후기 · Yakity Yak Club · 필자 미표기",
     "https://johnp.co.nz/2016/01/lake-mapourika/": "실제 이용 후기 · John Potter",
-    "https://johnp.co.nz/2016/04/easter-at-rotoiti/": "실제 이용 후기 · John Potter"
+    "https://johnp.co.nz/2016/04/easter-at-rotoiti/": "실제 이용 후기 · John Potter",
+    "https://www.fishandgame.org.nz/assets/Fishing/Where-to-Fish/Regional-info/North-Canterbury/North-Canterbury-Lakes/WaimakaririLakesFishingAccess.pdf": "Fish & Game · 피어슨호 무동력 진수시설·동력선 금지 안내",
+    "https://www.doc.govt.nz/globalassets/documents/parks-and-recreation/places-to-visit/southland/mavora-lakes-brochure.pdf": "DOC · 마보라호수군 추진방식별 보팅 안내"
   },
   "scope": "북섬·남섬 내수면 1차 조사. 호수 대표점·시설 좌표는 실제 발착 좌표와 구분. 현장 개방·안전 검증 아님.",
   "coordinate_dataset_source": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/DOC_Campsites/FeatureServer/0; LINZ / NZGB Gazetteer (https://gazetteer.linz.govt.nz/gaz.csv)",
