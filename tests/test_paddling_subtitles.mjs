@@ -28,3 +28,14 @@ stop();assert(instance.destroyed);assert.equal(timers.size,0);assert.equal(box.h
 api.attach({},'korean-native',box,text)();assert.equal(fetchCount,1,'Native captions do not fetch a replacement');
 const lateStop=api.attach({},'english',box,text);lateStop();await new Promise(setImmediate);assert.equal(box.hidden,true,'Closed videos cannot attach a late caption player');
 console.log('Subtitle synchronization: absolute time, seeks, pause, rate, silence, native captions and close races: ok');
+
+root.SCHOOL_NATIVE_CAPTIONS={'native-translated':{sourceLanguage:'en',language:'ko',kind:'asr'}};
+const nativeStop=api.attach({},'native-translated',box,text);await new Promise(setImmediate);
+const native=instance;let modules=[];const options=[];
+native.getOptions=()=>modules;native.setOption=(...args)=>options.push(args);
+native.options.events.onReady({target:native});assert.equal(options.length,0,'Wait for caption module');
+modules=['captions'];native.options.events.onApiChange({target:native});
+assert.equal(options[0][0],'captions');assert.equal(options[0][1],'track');assert.equal(options[0][2].translationLanguage.languageCode,'ko');
+native.options.events.onApiChange({target:native});assert.equal(options.length,1,'Avoid caption reload loops');
+assert.equal(box.hidden,true);assert.equal(fetchCount,2,'Native translation never downloads a replacement track');
+nativeStop();assert(native.destroyed);console.log('Native Korean caption selection, delayed module, reload guard and cleanup: ok');

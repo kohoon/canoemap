@@ -43,9 +43,29 @@
     return apiPromise;
   }
   function hasTrack(id) { return !!((root.SCHOOL_SUBTITLE_TRACKS || {})[id]); }
+  // Keep YouTube-provided translated captions inside the video player.
+  function attachNative(iframe, config, box) {
+    box.hidden = true;
+    let stopped = false, player = null, applied = false;
+    function apply(event) {
+      if (stopped || applied) return;
+      player = event.target;
+      if (!player.getOptions().includes('captions')) return;
+      player.setOption('captions', 'track', {languageCode:config.sourceLanguage, kind:config.kind, translationLanguage:{languageCode:config.language}});
+      applied = true;
+    }
+    youtubeAPI().then(function (YT) {
+      if (!stopped) player = new YT.Player(iframe, {events:{onReady:apply,onApiChange:apply}});
+    }).catch(function () { /* The embed retains its native Korean-caption preference. */ });
+    return function () { stopped = true; if (player && typeof player.destroy === 'function') player.destroy(); player = null; };
+  }
   function attach(iframe, id, box, textNode) {
     const entry = (root.SCHOOL_SUBTITLE_TRACKS || {})[id];
-    if (!entry) { box.hidden = true; return function () {}; }
+    if (!entry) {
+      const native = (root.SCHOOL_NATIVE_CAPTIONS || {})[id];
+      if (native) return attachNative(iframe, native, box);
+      box.hidden = true; return function () {};
+    }
     let stopped = false, player = null, interval = null, cues = [], last = null;
     const dialog=iframe.parentElement&&iframe.parentElement.parentElement;
     const fullscreen=box.querySelector?box.querySelector('[data-caption-fullscreen]'):null;

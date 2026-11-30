@@ -58,11 +58,11 @@ class CaptionTimingTests(unittest.TestCase):
         ids = set(re.findall(r'id:"([A-Za-z0-9_-]{11})",author:', source))
         coverage = json.loads((ROOT / 'paddling/subtitles/coverage.json').read_text())['videos']
         registry_source = (ROOT / 'paddling/subtitle-tracks.js').read_text()
-        registry = json.loads(registry_source.split('=', 1)[1].strip().rstrip(';'))
+        registry = json.loads(registry_source.split('=', 1)[1].split(';', 1)[0].strip())
         self.assertEqual(set(coverage), ids)
         self.assertEqual(set(registry), {id for id, item in coverage.items() if item['status'] == 'translated'})
         for id, item in coverage.items():
-            self.assertIn(item['status'], ['translated', 'native-korean', 'no-narration', 'unavailable'])
+            self.assertIn(item['status'], ['translated', 'native-korean', 'no-narration', 'unavailable', 'youtube-auto-translation'])
             if id in registry:
                 path = ROOT / 'paddling/subtitles' / (id + '.ko.json')
                 self.assertEqual(registry[id]['version'], hashlib.sha256(path.read_bytes()).hexdigest()[:12])

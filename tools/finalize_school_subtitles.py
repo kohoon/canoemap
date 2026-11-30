@@ -6,8 +6,11 @@ root=Path(__file__).resolve().parents[1];raw=Path(sys.argv[1]);school=root/'padd
 ids=list(dict.fromkeys(re.findall(r'id:"([A-Za-z0-9_-]{11})",author:',source)))
 no_speech={'HRr0vb-4Bfk','Bj4jh5y0HpM','0BUAVVQx6po','m4hpBhxCKeE'}
 unavailable=set()
+native_translated={'OLzu-M6K_RE':{'sourceLanguage':'en','language':'ko','kind':'asr'}}
 registry={};coverage={}
 for id in ids:
+    if id in native_translated:
+        coverage[id]={'status':'youtube-auto-translation','sourceLanguage':'en','targetLanguage':'ko','checkedOn':'2026-11-30','delivery':'YouTube player native captions','reviewStatus':'automatic-unreviewed','sourceUrl':'https://www.youtube.com/watch?v='+id};continue
     if id=='PQDLADzDI1s':coverage[id]={'status':'native-korean','sourceLanguage':'ko'};continue
     if id in unavailable:coverage[id]={'status':'unavailable','reason':'YouTube reported that the video is not available on 2026-11-19'};continue
     if id in no_speech:
@@ -25,7 +28,7 @@ for id in ids:
     version=hashlib.sha256(track.read_bytes()).hexdigest()[:12]
     registry[id]={'version':version,'cueCount':len(data['cues'])}
     coverage[id]={'status':'translated','sourceLanguage':data['sourceLanguage'],'cueCount':len(data['cues']),'version':version,'reviewStatus':data['reviewStatus']}
-(school/'subtitle-tracks.js').write_text('window.SCHOOL_SUBTITLE_TRACKS = '+json.dumps(registry,separators=(',',':'))+';\n')
+(school/'subtitle-tracks.js').write_text('window.SCHOOL_SUBTITLE_TRACKS = '+json.dumps(registry,separators=(',',':'))+';\nwindow.SCHOOL_NATIVE_CAPTIONS = '+json.dumps(native_translated,separators=(',',':'))+';\n')
 for name in ['subtitle-tracks.js','subtitles.js']:
     version=hashlib.sha256((school/name).read_bytes()).hexdigest()[:12]
     source=re.sub(r'src="\./'+re.escape(name)+r'\?v=[^"]+"', 'src="./'+name+'?v='+version+'"', source)

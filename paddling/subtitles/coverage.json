@@ -402,6 +402,15 @@
       "cueCount": 40,
       "version": "268b0547e2bd",
       "reviewStatus": "automatic"
+    },
+    "OLzu-M6K_RE": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=OLzu-M6K_RE"
     }
   }
 }
