@@ -411,6 +411,138 @@
       "delivery": "YouTube player native captions",
       "reviewStatus": "automatic-unreviewed",
       "sourceUrl": "https://www.youtube.com/watch?v=OLzu-M6K_RE"
+    },
+    "bO1fuKjLguc": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=bO1fuKjLguc"
+    },
+    "KdlvUwJE2QI": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=KdlvUwJE2QI"
+    },
+    "8ANWHCSzxXc": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=8ANWHCSzxXc"
+    },
+    "2yKyyJWUi3Q": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=2yKyyJWUi3Q"
+    },
+    "n0kAVW9aKLg": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=n0kAVW9aKLg"
+    },
+    "2DjoQmdQzO4": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=2DjoQmdQzO4"
+    },
+    "V9QSi7nRywI": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=V9QSi7nRywI"
+    },
+    "kh-xC-plgTA": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=kh-xC-plgTA"
+    },
+    "wAXcVYt971M": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=wAXcVYt971M"
+    },
+    "XMddhu384WE": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=XMddhu384WE"
+    },
+    "cgWztabzE6k": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=cgWztabzE6k"
+    },
+    "KAbv8CTZ8T0": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=KAbv8CTZ8T0"
+    },
+    "VlzmnoXUYuc": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=VlzmnoXUYuc",
+      "playbackReview": {
+        "checkedOn": "2026-11-30",
+        "embed": "unconfirmed-unavailable-in-live-test",
+        "captionSupport": "Korean auto-translation listed by YouTube metadata; in-player display not verified",
+        "fallback": "Existing YouTube original link requests Korean captions"
+      }
+    },
+    "CA0hdiaxoz4": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=CA0hdiaxoz4"
     }
   }
 }

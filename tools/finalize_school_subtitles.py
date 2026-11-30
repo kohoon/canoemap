@@ -6,11 +6,13 @@ root=Path(__file__).resolve().parents[1];raw=Path(sys.argv[1]);school=root/'padd
 ids=list(dict.fromkeys(re.findall(r'id:"([A-Za-z0-9_-]{11})",author:',source)))
 no_speech={'HRr0vb-4Bfk','Bj4jh5y0HpM','0BUAVVQx6po','m4hpBhxCKeE'}
 unavailable=set()
-native_translated={'OLzu-M6K_RE':{'sourceLanguage':'en','language':'ko','kind':'asr'}}
+native_translated={'OLzu-M6K_RE': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'bO1fuKjLguc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'KdlvUwJE2QI': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '8ANWHCSzxXc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '2yKyyJWUi3Q': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'n0kAVW9aKLg': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '2DjoQmdQzO4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'V9QSi7nRywI': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'kh-xC-plgTA': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'wAXcVYt971M': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'XMddhu384WE': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'cgWztabzE6k': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'KAbv8CTZ8T0': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'VlzmnoXUYuc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'CA0hdiaxoz4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}}
 registry={};coverage={}
 for id in ids:
     if id in native_translated:
-        coverage[id]={'status':'youtube-auto-translation','sourceLanguage':'en','targetLanguage':'ko','checkedOn':'2026-11-30','delivery':'YouTube player native captions','reviewStatus':'automatic-unreviewed','sourceUrl':'https://www.youtube.com/watch?v='+id};continue
+        coverage[id]={'status':'youtube-auto-translation','sourceLanguage':'en','targetLanguage':'ko','checkedOn':'2026-11-30','delivery':'YouTube player native captions','reviewStatus':'automatic-unreviewed','sourceUrl':'https://www.youtube.com/watch?v='+id}
+        if id=='VlzmnoXUYuc':coverage[id]['playbackReview']={'checkedOn': '2026-11-30', 'embed': 'unconfirmed-unavailable-in-live-test', 'captionSupport': 'Korean auto-translation listed by YouTube metadata; in-player display not verified', 'fallback': 'Existing YouTube original link requests Korean captions'}
+        continue
     if id=='PQDLADzDI1s':coverage[id]={'status':'native-korean','sourceLanguage':'ko'};continue
     if id in unavailable:coverage[id]={'status':'unavailable','reason':'YouTube reported that the video is not available on 2026-11-19'};continue
     if id in no_speech:

@@ -51,7 +51,7 @@
       if (stopped || applied) return;
       player = event.target;
       if (!player.getOptions().includes('captions')) return;
-      player.setOption('captions', 'track', {languageCode:config.sourceLanguage, kind:config.kind, translationLanguage:{languageCode:config.language}});
+      player.setOption('captions', 'track', {languageCode:config.sourceLanguage, kind:config.kind, translationLanguage:{languageCode:config.language,languageName:'한국어'}});
       applied = true;
     }
     youtubeAPI().then(function (YT) {

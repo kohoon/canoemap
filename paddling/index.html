@@ -319,10 +319,24 @@
   </section>
 
   <script src="./auth-gate.js"></script>
-  <script src="./subtitle-tracks.js?v=529d3c1995ad"></script>
-  <script src="./subtitles.js?v=9e482d9b2ec2"></script>
+  <script src="./subtitle-tracks.js?v=a37960db6a79"></script>
+  <script src="./subtitles.js?v=a7c7da648a28"></script>
   <script>
     const videos = {
+      ciIntro:{id:"bO1fuKjLguc",author:"Canoe Instruction",title:"5가지 스트로크로 카누 제어하기",tags:["기초 조작"]},
+      ciSolo1:{id:"KdlvUwJE2QI",author:"Canoe Instruction",title:"솔로 직진 ① 짧고 수직인 전진 스트로크",tags:["전진·직진"]},
+      ciSolo2:{id:"8ANWHCSzxXc",author:"Canoe Instruction",title:"솔로 직진 ② 시계 개념",tags:["직진 보정"]},
+      ciForward:{id:"2yKyyJWUi3Q",author:"Canoe Instruction",title:"전진·크로스 전진 스트로크 육상 시연",tags:["전진·크로스 전진"]},
+      ciJPitch:{id:"n0kAVW9aKLg",author:"Canoe Instruction",title:"J 스트로크와 피치",tags:["J 스트로크"]},
+      ciSculling:{id:"2DjoQmdQzO4",author:"Canoe Instruction",title:"스컬링: 드로우·프라이·크로스 보우 드로우",tags:["스컬링"]},
+      ciBowDraw:{id:"V9QSi7nRywI",author:"Canoe Instruction",title:"보우 드로우 · 선수 당기기",tags:["보우 드로우"]},
+      ciSternDraw:{id:"kh-xC-plgTA",author:"Canoe Instruction",title:"선미 드로우",tags:["선미 드로우"]},
+      ciDrills:{id:"wAXcVYt971M",author:"Canoe Instruction",title:"솔로 카누 실력 향상을 위한 평수 연습 5가지",tags:["스트로크 연결"]},
+      ciSelfRescue:{id:"XMddhu384WE",author:"Canoe Instruction",title:"카누 셀프레스큐 워크숍",tags:["자가 구조"]},
+      ciTRescue:{id:"cgWztabzE6k",author:"Canoe Instruction",title:"카누 오버 카누 구조",tags:["동료 구조"]},
+      ciReentry:{id:"KAbv8CTZ8T0",author:"Canoe Instruction",title:"깊은 물에서 카누에 다시 타기",tags:["재승선"]},
+      ciPortage:{id:"VlzmnoXUYuc",author:"Canoe Instruction",title:"포티지를 위해 카누 들어 올리기",tags:["카누 운반"]},
+      ciCrossStern:{id:"CA0hdiaxoz4",author:"Canoe Instruction",title:"크로스 선미 드로우",tags:["크로스 선미 드로우"]},
       mycanoeStroke:{id:"PQDLADzDI1s",author:"MYCANOE · 한영수",title:"마이카누 패들링 강습 · Mycanoe Paddling Stroke",tags:["전진","후진","스윕","드로우","프라이","C 스트로크","J 스트로크","인디언","캐나디언","정지"],starts:{"전진 스트로크":59,"백 스트로크":211,"하프 스윕":253,"풀 스윕":253,"드로우":336,"프라이":419,"C 스트로크":511,"정지":589,"J 스트로크":634,"인디언 스트로크":691,"캐나디언 스트로크":729}},
       paddleHold:{id:"kXY4x4lwUcw",author:"Buffalo Outdoor Center",title:"How to Hold a Canoe Paddle",tags:["패들 잡는 법","그립","샤프트"]},
       linked:{id:"OROqEy_M6dk",author:"Ray Goodwin",title:"Paddling a Canoe: Linking Strokes",tags:["캐치·추진·회수","연결 동작","선체 기울기"]},
@@ -410,6 +424,8 @@
         ["전진 스컬링","Forward sculling","블레이드를 앞뒤로 움직이며 각도 변화로 전진 성분을 만듭니다.","약간의 측방 이동은 자연스러우며 힘의 방향 변화를 느끼는 것이 목적입니다."]
       ]},
       {id:"reverse",name:"후진, 정지, 방향전환",desc:"감속·후진과 선미 스트로크를 이용한 방향 전환",video:["reverse","rudder","sternpry","sternpryInstruction","sculling"],skills:[
+        ["선미 드로우","Stern draw","선미 옆의 물을 당겨 선미를 패들 쪽으로 이동시키며 방향을 조절합니다.","몸통을 돌려 동작하고 블레이드가 선체에 닿기 전에 회수합니다."],
+        ["크로스 선미 드로우","Cross stern draw","손을 바꾸지 않고 패들 반대쪽 선미에서 드로우를 사용해 회전과 진행 각도를 조절하는 고급 기술입니다.","크로스 동작과 몸통 회전이 익숙해진 뒤 작은 범위부터 연습합니다.","warn"],
         ["백 스트로크","Back stroke","몸통을 회전해 블레이드로 앞쪽을 밀며 감속하거나 후진합니다.","팔로 물만 밀지 말고 몸통과 선체가 함께 움직이게 합니다."],
         ["러더","Rudder","선미 쪽에 블레이드를 세워 진행 중인 카누의 방향을 유지하거나 미세하게 바꿉니다.","오래 끌면 속도가 줄어드므로 짧은 방향 보정에 사용합니다."],
         ["리버스 J 스트로크","Reverse J stroke","선수 또는 솔로 패들러가 후진 추진과 방향 보정을 한 동작으로 연결할 때 사용합니다. 후진 페리(Back ferry) 중에는 선수를 패들 반대쪽으로 움직이는 데에도 사용합니다.","백 스트로크가 끝날 때 그립 잡은 손의 엄지를 뒤쪽 아래로 돌리고, 블레이드를 선체와 평행하게 만든 뒤 샤프트 잡은 손을 카누 바깥으로 밀어 보정합니다."],
@@ -419,6 +435,7 @@
         ["정지","Stopping","짧고 대칭적인 백 스트로크로 속도를 줄이며 선체가 한쪽으로 돌지 않게 합니다.","급정지보다 여러 번의 제어된 스트로크가 안정적입니다."]
       ]},
       {id:"turning",name:"회전·피벗",desc:"스윕과 정적 블레이드로 선수를 전환",video:["sweep","pivot","pivotturn","duffek","cstroke"],skills:[
+        ["보우 드로우","Bow draw","선수 옆의 물을 당겨 선수를 패들 쪽으로 회전시키는 기술입니다.","몸통을 돌려 블레이드를 선수 옆에 놓고 어깨만 뻗어 힘을 주지 않습니다."],
         ["하프 스윕","Half Sweep","선수 또는 선미 쪽 절반만 큰 원으로 쓸어 필요한 쪽의 회전만 만듭니다.","블레이드를 선체에서 멀리 두어 회전 레버를 확보합니다."],
         ["풀 스윕","Full Sweep","보우부터 스턴까지 넓은 원으로 쓸어 큰 회전을 만듭니다.","전진력이 아니라 회전력이 목적임을 분명히 합니다."],
         ["로우·수평 스윕","Low / Horizontal Sweep","낮은 블레이드 각도로 수평에 가깝게 쓸어 안정적인 회전을 만듭니다.","낮은 자세와 블레이드 지지를 함께 유지합니다."],
@@ -447,6 +464,7 @@
         ["라이팅 프라이","Righting pry","카누가 패들 반대쪽으로 넘어가려 할 때 깊게 잠긴 블레이드와 거널(Gunwale)을 이용해 선체를 다시 세우는 복원 기술입니다.","블레이드를 엉덩이 옆에 선체와 평행하게 완전히 담그고 샤프트 잡은 손을 거널 위에 둔 뒤, 그립 잡은 손을 바깥쪽 허벅지 방향으로 당겨 선체를 세웁니다.","warn"]
       ]},
       {id:"rescue",name:"전복·재승선",desc:"전복 직후 판단부터 카누 배수와 안전한 재승선까지",video:["fullTRescue","paddleTVRescue","dryBagReentry","soloReentry"],skills:[
+        ["카누 들어 올리기·포티지","Lifting a canoe for portaging","물길 사이를 연결하거나 장애물을 우회하기 위해 카누를 육상으로 들어 옮기는 방법을 익힙니다.","카누 무게와 자신의 상태에 맞는 방법을 선택하고 무리하면 동료와 함께 운반합니다.","warn"],
         ["카누 장비·안전장비","Canoe safety equipment","출항 전 구명조끼와 호루라기를 착용하고, 예비 패들·배수 도구·구조 로프·통신 수단·구급 및 보온 장비를 수역과 일정에 맞게 준비합니다.","장비는 전복 시 흩어지지 않도록 고정하되 패들링과 탈출을 방해하지 않아야 하며, 구조 장비는 사용법을 연습한 사람만 즉시 꺼낼 수 있는 위치에 둡니다.","warn"],
         ["전복 직후 대응","After a capsize","구명조끼의 부력을 유지한 채 인원과 부상을 확인하고, 가능하면 카누와 패들을 놓치지 않습니다. 가까운 안전한 물가로 이동할 수 있으면 재승선보다 탈출을 우선합니다.","움직이는 물에서는 카누보다 사람의 안전과 하류 장애물 회피가 먼저입니다. 차가운 물에서는 호흡을 통제하고 구조 요청 수단을 즉시 확보합니다.","warn"],
         ["카누 오버 카누 구조","Canoe-over-canoe / T rescue","다른 카누가 전복된 카누를 직각으로 받아 거널 위로 끌어올려 물을 비운 뒤 바로 세우고, 두 카누를 나란히 안정시켜 전복자를 재승선시키는 동료 구조입니다.","구조자는 전복자와 계속 소통하며 카누를 들어 올릴 때 손가락·허리 부상을 피하고, 재승선할 때 두 카누의 거널을 단단히 잡아 아웃리거처럼 지지합니다.","warn"],
@@ -462,29 +480,33 @@
     ];
 
     const skillVideos = {
+      "선미 드로우":["ciSternDraw", "ciIntro"],
+      "크로스 선미 드로우":["ciCrossStern"],
+      "보우 드로우":["ciBowDraw", "ciIntro"],
+      "카누 들어 올리기·포티지":["ciPortage"],
       "패들 구성":["paddleHold"],"스트로크의 3단계":["forward","linked","goodTechnique"],
-      "패들 쪽":[],"패들 반대쪽·크로스 동작":["offside"],
+      "패들 쪽":[],"패들 반대쪽·크로스 동작":["offside","ciForward"],
       "카누 기울이기":["edge"],"기울기로 선체 제어":["edge"],"퍼치 자세":[],"무릎 꿇은 자세":["kneeling"],
       "패들 쪽으로 기울여 회전하기":["onsideTurns"],"패들 반대쪽 제어":["offside"],
-      "전진 스트로크":["forward","goodTechnique","topCanoeTips","mycanoeStroke"],"J 스트로크":["j","beckyJ","beckyCanadian","threeStrokes","mycanoeStroke"],"캐나디언 스트로크":["canadian","beckyCanadian","mycanoeStroke"],
+      "전진 스트로크":["forward","goodTechnique","topCanoeTips","mycanoeStroke","ciIntro","ciSolo1","ciSolo2","ciForward"],"J 스트로크":["j","beckyJ","beckyCanadian","threeStrokes","mycanoeStroke","ciJPitch","ciSolo2"],"캐나디언 스트로크":["canadian","beckyCanadian","mycanoeStroke"],
       "인디언 스트로크":["indian","mycanoeStroke"],"사일런트 스트로크":["silent"],"C 스트로크":["cstroke","mycanoeStroke"],
       "전진 스컬링":["forwardScull"],
       "백 스트로크":["reverse","mycanoeStroke"],"러더":["rudder"],"리버스 J 스트로크":["reverse"],
-      "강한 후진 후 러더":[],"후진 스컬링":[],"선미 프라이":["sternpry","sternpryInstruction"],"정지":["stopping","mycanoeStroke"],
+      "강한 후진 후 러더":[],"후진 스컬링":[],"선미 프라이":["sternpry","sternpryInstruction","ciIntro"],"정지":["stopping","mycanoeStroke"],
       "하프 스윕":["sweep","beckyFrontSweep","mycanoeStroke"],"풀 스윕":["sweep","mycanoeStroke"],"로우·수평 스윕":["sweep"],
       "더펙":["sideDuffek","regularDuffek"],"크로스 보우 더펙":["duffek"],"C-프라이 회전 연습":[],
       "스퀘어 피벗 연습":[],
-      "드로우":["sideways","crossdraw","mycanoeStroke"],"드로우의 슬라이스 회수":["sideways"],"스컬링 드로우":["beckyScullDraw","scull"],
-      "프라이":["sideways","mycanoeStroke"],"스컬링 프라이":["beckyScullPry"],"러닝 보우 프라이":["bowpry"],
+      "드로우":["sideways","crossdraw","mycanoeStroke"],"드로우의 슬라이스 회수":["sideways"],"스컬링 드로우":["beckyScullDraw","scull","ciSculling"],
+      "프라이":["sideways","mycanoeStroke"],"스컬링 프라이":["beckyScullPry","ciSculling"],"러닝 보우 프라이":["bowpry"],
       "행잉 드로우 사이드슬립":["hanging","sideslip"],"프라이 사이드슬립":["pryslip","sideslip"],
-      "크로스 보우 드로우":["crossdraw"],
+      "크로스 보우 드로우":["crossdraw","ciSculling","ciIntro"],
       "로우 브레이스":["rapidLowBrace","beckyLowBrace","brace","braceSafety","rightingPry"],"하이 브레이스":["brace","braceSafety"],"고정 브레이스":["braceSafety"],
       "행잉 드로우를 이용한 지지":["hanging"],"스컬링 로우 브레이스":[],"라이팅 프라이":["rightingPry"],
-      "카누 장비·안전장비":["essentialGear","riverGear","goldenRules"],"전복 직후 대응":["flipResponse","goldenRules"],"카누 오버 카누 구조":["fullTRescue","paddleTVRescue","flipResponse"],
-      "솔로 셀프레스큐":["dryBagReentry","soloReentry"],
+      "카누 장비·안전장비":["essentialGear","riverGear","goldenRules"],"전복 직후 대응":["flipResponse","goldenRules","ciSelfRescue"],"카누 오버 카누 구조":["fullTRescue","paddleTVRescue","flipResponse","ciTRescue","ciSelfRescue"],
+      "솔로 셀프레스큐":["dryBagReentry","soloReentry","ciSelfRescue","ciReentry"],
       "급류 읽기":["readingWaterLevel","readingRocks","readingSpey","readingVyrnwy","readingTryweryn","readingArdeche"],
-      "에디 턴":["eddy"],"페리 글라이드":["ferry"],"크로스 전진 스트로크":["crossForward"],
-      "스트로크 연결":["linked"]
+      "에디 턴":["eddy"],"페리 글라이드":["ferry"],"크로스 전진 스트로크":["crossForward","ciForward"],
+      "스트로크 연결":["linked","ciDrills"]
     };
 
     const categoryMeta={
@@ -624,9 +646,10 @@
 
     function videoHTML(key,skillName){
       const v=videos[key],start=Number((v.starts||{})[skillName])||0;
+      const captionQuery=(window.SCHOOL_NATIVE_CAPTIONS||{})[v.id]?"&amp;cc_load_policy=1&amp;cc_lang_pref=ko&amp;hl=ko":"";
       return `<article class="video">
         <div class="frame"><button class="video-load" type="button" data-video="${v.id}" data-start="${start}" data-title="${esc(v.title)}" style="background-image:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.22)),url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" aria-label="${esc(v.title)} 재생"></button></div>
-        <div class="video-meta"><strong title="${esc(v.title)}">${esc(v.title)}</strong><small>직접 설명 · ${esc(v.author)} · <a href="https://www.youtube.com/watch?v=${v.id}${start?`&amp;t=${start}s`:""}" target="_blank" rel="noopener">YouTube</a></small></div>
+        <div class="video-meta"><strong title="${esc(v.title)}">${esc(v.title)}</strong><small>직접 설명 · ${esc(v.author)} · <a href="https://www.youtube.com/watch?v=${v.id}${start?`&amp;t=${start}s`:""}${captionQuery}" target="_blank" rel="noopener">YouTube</a></small></div>
       </article>`;
     }
 
