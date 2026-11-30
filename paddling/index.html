@@ -319,10 +319,16 @@
   </section>
 
   <script src="./auth-gate.js"></script>
-  <script src="./subtitle-tracks.js?v=a37960db6a79"></script>
+  <script src="./subtitle-tracks.js?v=c402ee65af11"></script>
   <script src="./subtitles.js?v=a7c7da648a28"></script>
   <script>
     const videos = {
+      paddlingPositions:{id:"SqAplozMBz4",author:"Rugged Outdoors Guide",title:"실제 카누 자세 비교 · 좌석에 기대 무릎으로 지지하기",tags:["퍼치 자세","무릎 지지"],starts:{"퍼치 자세":187}},
+      scullingBrace:{id:"X_3ZNNkYHgU",author:"Charles Burchill",title:"스컬링 브레이스로 카누 안정시키기",tags:["스컬링 로우 브레이스"],starts:{"스컬링 로우 브레이스":32}},
+      insideBox:{id:"NEorVpI01zs",author:"Charles Burchill",title:"인사이드 박스 스트로크 · 피벗 시연",tags:["스퀘어 피벗","제자리 회전"]},
+      outsideBox:{id:"lPUqELc8Rm8",author:"Charles Burchill",title:"아웃사이드 박스 스트로크 · 피벗 시연",tags:["스퀘어 피벗","제자리 회전"]},
+      cVariations:{id:"5F8e3306Oqw",author:"Charles Burchill",title:"C 스트로크 연결과 변형 시연",tags:["C 스트로크","연결 동작"]},
+      compoundBack:{id:"MbGcugv2m9E",author:"Charles Burchill",title:"복합 후진 시연 · 블레이드 전환 참고",tags:["복합 후진","후진 추진 참고"]},
       ciIntro:{id:"bO1fuKjLguc",author:"Canoe Instruction",title:"5가지 스트로크로 카누 제어하기",tags:["기초 조작"]},
       ciSolo1:{id:"KdlvUwJE2QI",author:"Canoe Instruction",title:"솔로 직진 ① 짧고 수직인 전진 스트로크",tags:["전진·직진"]},
       ciSolo2:{id:"8ANWHCSzxXc",author:"Canoe Instruction",title:"솔로 직진 ② 시계 개념",tags:["직진 보정"]},
@@ -485,23 +491,23 @@
       "보우 드로우":["ciBowDraw", "ciIntro"],
       "카누 들어 올리기·포티지":["ciPortage"],
       "패들 구성":["paddleHold"],"스트로크의 3단계":["forward","linked","goodTechnique"],
-      "패들 쪽":[],"패들 반대쪽·크로스 동작":["offside","ciForward"],
-      "카누 기울이기":["edge"],"기울기로 선체 제어":["edge"],"퍼치 자세":[],"무릎 꿇은 자세":["kneeling"],
+      "패들 쪽":["paddleHold","linked"],"패들 반대쪽·크로스 동작":["offside","ciForward"],
+      "카누 기울이기":["edge"],"기울기로 선체 제어":["edge"],"퍼치 자세":["paddlingPositions"],"무릎 꿇은 자세":["kneeling"],
       "패들 쪽으로 기울여 회전하기":["onsideTurns"],"패들 반대쪽 제어":["offside"],
       "전진 스트로크":["forward","goodTechnique","topCanoeTips","mycanoeStroke","ciIntro","ciSolo1","ciSolo2","ciForward"],"J 스트로크":["j","beckyJ","beckyCanadian","threeStrokes","mycanoeStroke","ciJPitch","ciSolo2"],"캐나디언 스트로크":["canadian","beckyCanadian","mycanoeStroke"],
       "인디언 스트로크":["indian","mycanoeStroke"],"사일런트 스트로크":["silent"],"C 스트로크":["cstroke","mycanoeStroke"],
       "전진 스컬링":["forwardScull"],
       "백 스트로크":["reverse","mycanoeStroke"],"러더":["rudder"],"리버스 J 스트로크":["reverse"],
-      "강한 후진 후 러더":[],"후진 스컬링":[],"선미 프라이":["sternpry","sternpryInstruction","ciIntro"],"정지":["stopping","mycanoeStroke"],
+      "강한 후진 후 러더":["reverse","rudder"],"후진 스컬링":["compoundBack"],"선미 프라이":["sternpry","sternpryInstruction","ciIntro"],"정지":["stopping","mycanoeStroke"],
       "하프 스윕":["sweep","beckyFrontSweep","mycanoeStroke"],"풀 스윕":["sweep","mycanoeStroke"],"로우·수평 스윕":["sweep"],
-      "더펙":["sideDuffek","regularDuffek"],"크로스 보우 더펙":["duffek"],"C-프라이 회전 연습":[],
-      "스퀘어 피벗 연습":[],
+      "더펙":["sideDuffek","regularDuffek"],"크로스 보우 더펙":["duffek"],"C-프라이 회전 연습":["cVariations","sternpry"],
+      "스퀘어 피벗 연습":["insideBox","outsideBox"],
       "드로우":["sideways","crossdraw","mycanoeStroke"],"드로우의 슬라이스 회수":["sideways"],"스컬링 드로우":["beckyScullDraw","scull","ciSculling"],
       "프라이":["sideways","mycanoeStroke"],"스컬링 프라이":["beckyScullPry","ciSculling"],"러닝 보우 프라이":["bowpry"],
       "행잉 드로우 사이드슬립":["hanging","sideslip"],"프라이 사이드슬립":["pryslip","sideslip"],
       "크로스 보우 드로우":["crossdraw","ciSculling","ciIntro"],
       "로우 브레이스":["rapidLowBrace","beckyLowBrace","brace","braceSafety","rightingPry"],"하이 브레이스":["brace","braceSafety"],"고정 브레이스":["braceSafety"],
-      "행잉 드로우를 이용한 지지":["hanging"],"스컬링 로우 브레이스":[],"라이팅 프라이":["rightingPry"],
+      "행잉 드로우를 이용한 지지":["hanging"],"스컬링 로우 브레이스":["scullingBrace"],"라이팅 프라이":["rightingPry"],
       "카누 장비·안전장비":["essentialGear","riverGear","goldenRules"],"전복 직후 대응":["flipResponse","goldenRules","ciSelfRescue"],"카누 오버 카누 구조":["fullTRescue","paddleTVRescue","flipResponse","ciTRescue","ciSelfRescue"],
       "솔로 셀프레스큐":["dryBagReentry","soloReentry","ciSelfRescue","ciReentry"],
       "급류 읽기":["readingWaterLevel","readingRocks","readingSpey","readingVyrnwy","readingTryweryn","readingArdeche"],
@@ -649,7 +655,7 @@
       const captionQuery=(window.SCHOOL_NATIVE_CAPTIONS||{})[v.id]?"&amp;cc_load_policy=1&amp;cc_lang_pref=ko&amp;hl=ko":"";
       return `<article class="video">
         <div class="frame"><button class="video-load" type="button" data-video="${v.id}" data-start="${start}" data-title="${esc(v.title)}" style="background-image:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.22)),url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" aria-label="${esc(v.title)} 재생"></button></div>
-        <div class="video-meta"><strong title="${esc(v.title)}">${esc(v.title)}</strong><small>직접 설명 · ${esc(v.author)} · <a href="https://www.youtube.com/watch?v=${v.id}${start?`&amp;t=${start}s`:""}${captionQuery}" target="_blank" rel="noopener">YouTube</a></small></div>
+        <div class="video-meta"><strong title="${esc(v.title)}">${esc(v.title)}</strong><small>${["강한 후진 후 러더","후진 스컬링","C-프라이 회전 연습"].includes(skillName)?"동작 참고":"직접 설명"} · ${esc(v.author)} · <a href="https://www.youtube.com/watch?v=${v.id}${start?`&amp;t=${start}s`:""}${captionQuery}" target="_blank" rel="noopener">YouTube</a></small></div>
       </article>`;
     }
 
@@ -887,35 +893,34 @@
         <p class="equipment-rule">장비를 카누에 고정하되 느슨한 줄이나 스트랩이 발·손에 걸리지 않게 정리하고, 전복 시 카누에서 즉시 빠져나오는 동선을 막지 마세요.</p>
       </section>`;
     }
-    // These original schematics cover lessons without a verified demonstration video.
-    // Keep assets local so learning cards do not depend on third-party image hosting.
-    const skillIllustrations={
-      "퍼치 자세":{file:"perched-seating",alt:"옆에서 본 퍼치 자세. 골반을 좌석 앞끝에 기대고 무릎으로 선체 바닥을 지지하며 두 손으로 패들을 잡습니다.",caption:"골반·무릎의 지지점을 보여주는 개념도입니다. 발이 좌석 아래에 끼지 않도록 여유를 확보하세요."},
-      "강한 후진 후 러더":{file:"power-back-and-rudder",alt:"위에서 본 카누의 후진 추진 방향과 선미 러더 위치",caption:"후진 추진을 만든 뒤 선미 옆에서 러더로 방향을 보정합니다."},
-      "후진 스컬링":{file:"power-back-scull",alt:"후진 추진, 수중 회수, 블레이드 각도 전환을 연결하는 개념도",caption:"추진과 수중 회수를 구분한 개념도입니다. 블레이드 각도를 작게 바꾸며 연결합니다."},
-      "C-프라이 회전 연습":{file:"c-to-pry-turn-drill",alt:"선수 드로우, 전진 스트로크, 선미 프라이를 순서대로 연결한 패들 궤적",caption:"선수 드로우 → 전진 → 선미 프라이로 연결합니다. 초록 화살표는 블레이드 이동 방향입니다."},
-      "스퀘어 피벗 연습":{file:"square-stroke-pivot-drill",alt:"회전 중심 앞의 드로우와 뒤의 프라이를 사각 경로로 연결하는 개념도",caption:"초록 실선은 힘을 쓰는 동작, 회색 점선은 날을 세워 회수하는 동작입니다."},
-      "스컬링 로우 브레이스":{file:"sculling-low-brace",alt:"수면 가까이에서 블레이드를 앞뒤로 움직이고 작게 아래로 지지하는 개념도",caption:"움직이는 방향의 앞날을 살짝 올리고, 왕복 방향이 바뀔 때 기울기를 전환합니다."}
+    const skillVideoContext={
+      "패들 쪽":"패들을 넣은 쪽이 패들 쪽(온사이드)입니다. 아래 영상에서 손과 패들의 위치를 확인하세요.",
+      "퍼치 자세":"3분 7초의 무릎 지지 자세부터 재생됩니다. 좌석 앞끝에 골반을 기대고 무릎을 내려 지지하는 모습을 확인하세요.",
+      "강한 후진 후 러더":"구성 동작 참고 영상입니다. 후진 추진과 러더를 각각 보여주며, 두 동작을 연속으로 시연하는 영상은 아닙니다.",
+      "후진 스컬링":"후진 추진과 블레이드 전환을 살펴보는 복합 후진 참고 영상입니다. 후진 스컬링 전체 동작과 동일한 시연으로 확인된 영상은 아닙니다.",
+      "C-프라이 회전 연습":"구성 동작 참고 영상입니다. C 스트로크의 연결과 선미 프라이를 각각 확인할 수 있습니다.",
+      "스퀘어 피벗 연습":"인사이드·아웃사이드 박스 스트로크로 제자리 회전을 시연합니다. 선수·선미의 드로우와 프라이 연결을 확인하세요.",
+      "스컬링 로우 브레이스":"수면 가까이에서 블레이드를 앞뒤로 움직이는 실제 시연입니다. 스컬링 브레이스 구간부터 재생됩니다."
     };
-    function skillIllustrationHTML(s){
-      const visual=skillIllustrations[s.name];
-      if(s.videos.length||!visual)return "";
-      return `<figure class="paddle-anatomy skill-illustration"><img src="assets/techniques/${visual.file}.svg" width="760" height="500" alt="${esc(visual.alt)}"><figcaption>${esc(visual.caption)}</figcaption></figure>`;
+    function skillVideosHTML(s){
+      if(!s.videos.length)return "";
+      const reference=["강한 후진 후 러더","후진 스컬링","C-프라이 회전 연습"].includes(s.name);
+      return `<section class="detail-section"><h3>${reference?"구성 동작 참고 영상":"직접 설명 영상"}</h3>${skillVideoContext[s.name]?`<p style="margin-bottom:12px">${esc(skillVideoContext[s.name])}</p>`:""}<div class="detail-videos">${s.videos.map(key=>videoHTML(key,s.name)).join("")}</div></section>`;
     }
     function detailHTML(s){
       const required=prerequisites[s.name]||[];
       const related=relatedSkills(s);
       return `
+        ${skillVideoContext[s.name]?skillVideosHTML(s):""}
         ${s.name==="패들 구성"?paddleAnatomyHTML():""}
         ${s.name==="패들 쪽"||s.name==="패들 반대쪽·크로스 동작"?sideReferenceHTML():""}
         ${s.name==="카누 장비·안전장비"?equipmentChecklistHTML():""}
-        ${skillIllustrationHTML(s)}
         <section class="detail-section"><h3>언제 쓰는가</h3><p>${esc(s.summary)}</p></section>
         <section class="detail-section"><h3>동작 핵심</h3><p>${esc(s.cue)}</p></section>
         <section class="detail-section"><h3>연습 순서</h3><ol class="detail-steps">${practiceSteps(s).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>
         ${s.name==="급류 읽기"?riverReadingGuideHTML():""}
         ${required.length?`<section class="detail-section"><h3>먼저 익힐 기술</h3><div class="related">${required.map(n=>`<button type="button" data-related="${byName[n].slug}">${esc(n)}</button>`).join("")}</div></section>`:""}
-        ${s.videos.length?`<section class="detail-section"><h3>직접 설명 영상</h3><div class="detail-videos">${s.videos.map(key=>videoHTML(key,s.name)).join("")}</div></section>`:""}
+        ${!skillVideoContext[s.name]?skillVideosHTML(s):""}
         ${related.length?`<section class="detail-section"><h3>관련 기술</h3><div class="related">${related.map(n=>`<button type="button" data-related="${byName[n].slug}">${esc(n)}</button>`).join("")}</div></section>`:""}
       `;
     }

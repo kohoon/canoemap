@@ -62,7 +62,11 @@ class CaptionTimingTests(unittest.TestCase):
         self.assertEqual(set(coverage), ids)
         self.assertEqual(set(registry), {id for id, item in coverage.items() if item['status'] == 'translated'})
         for id, item in coverage.items():
-            self.assertIn(item['status'], ['translated', 'native-korean', 'no-narration', 'unavailable', 'youtube-auto-translation'])
+            self.assertIn(item['status'], ['translated', 'native-korean', 'no-narration', 'unavailable', 'youtube-auto-translation', 'visual-reference-no-caption-track'])
+            if item['status'] == 'visual-reference-no-caption-track':
+                self.assertNotIn(id, registry)
+                self.assertIn('No YouTube caption track', item['note'])
+                self.assertIn('sourceUrl', item)
             if id in registry:
                 path = ROOT / 'paddling/subtitles' / (id + '.ko.json')
                 self.assertEqual(registry[id]['version'], hashlib.sha256(path.read_bytes()).hexdigest()[:12])

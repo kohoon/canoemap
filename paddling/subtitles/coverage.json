@@ -543,6 +543,68 @@
       "delivery": "YouTube player native captions",
       "reviewStatus": "automatic-unreviewed",
       "sourceUrl": "https://www.youtube.com/watch?v=CA0hdiaxoz4"
+    },
+    "SqAplozMBz4": {
+      "status": "youtube-auto-translation",
+      "checkedOn": "2026-11-30",
+      "sourceUrl": "https://www.youtube.com/watch?v=SqAplozMBz4",
+      "sourceTitle": "Canoe Paddling Positions Crash Course!",
+      "playbackVerified": "YouTube embedded playback on service HTTPS origin",
+      "referenceSource": "Author-provided chapter: 03:07 Kneeling Position",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "captionPlaybackReview": "Korean translated caption response verified in embedded player on 2026-11-30"
+    },
+    "X_3ZNNkYHgU": {
+      "status": "youtube-auto-translation",
+      "checkedOn": "2026-11-30",
+      "sourceUrl": "https://www.youtube.com/watch?v=X_3ZNNkYHgU",
+      "sourceTitle": "Adding Stability - sculling brace or deep brace (dropped skeg)",
+      "playbackVerified": "YouTube embedded playback on service HTTPS origin",
+      "referenceSource": "https://manuals.paddlecanada.com/print/en/canoe/canoe-strokes-resource-document/",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "captionPlaybackReview": "Korean translated caption response verified in embedded player on 2026-11-30"
+    },
+    "NEorVpI01zs": {
+      "status": "visual-reference-no-caption-track",
+      "checkedOn": "2026-11-30",
+      "sourceUrl": "https://www.youtube.com/watch?v=NEorVpI01zs",
+      "sourceTitle": "Inside Box Stroke and Derivative",
+      "playbackVerified": "YouTube embedded playback on service HTTPS origin",
+      "referenceSource": "https://manuals.paddlecanada.com/print/en/canoe/canoe-strokes-resource-document/",
+      "note": "No YouTube caption track is published. Visual demonstration; no translation claimed."
+    },
+    "lPUqELc8Rm8": {
+      "status": "visual-reference-no-caption-track",
+      "checkedOn": "2026-11-30",
+      "sourceUrl": "https://www.youtube.com/watch?v=lPUqELc8Rm8",
+      "sourceTitle": "Outside Box Stroke and Derivative",
+      "playbackVerified": "YouTube embedded playback on service HTTPS origin",
+      "referenceSource": "https://manuals.paddlecanada.com/print/en/canoe/canoe-strokes-resource-document/",
+      "note": "No YouTube caption track is published. Visual demonstration; no translation claimed."
+    },
+    "5F8e3306Oqw": {
+      "status": "visual-reference-no-caption-track",
+      "checkedOn": "2026-11-30",
+      "sourceUrl": "https://www.youtube.com/watch?v=5F8e3306Oqw",
+      "sourceTitle": "Variations on a C Stroke.",
+      "playbackVerified": "YouTube embedded playback on service HTTPS origin",
+      "referenceSource": "https://manuals.paddlecanada.com/print/en/canoe/canoe-strokes-resource-document/",
+      "note": "No YouTube caption track is published. Visual demonstration; no translation claimed."
+    },
+    "MbGcugv2m9E": {
+      "status": "visual-reference-no-caption-track",
+      "checkedOn": "2026-11-30",
+      "sourceUrl": "https://www.youtube.com/watch?v=MbGcugv2m9E",
+      "sourceTitle": "Compound Back Stroke - 2.",
+      "playbackVerified": "YouTube embedded playback on service HTTPS origin",
+      "referenceSource": "https://manuals.paddlecanada.com/print/en/canoe/canoe-strokes-resource-document/",
+      "note": "No YouTube caption track is published. Visual demonstration; no translation claimed."
     }
   }
 }
