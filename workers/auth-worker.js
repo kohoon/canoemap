@@ -1,3 +1,4 @@
+import { notifyNewMember } from './signup-notification.mjs';
 import { renderRoutePreview } from './route-preview-png.mjs';
 import { placeShareHtml } from './place-share.mjs';
 import {
@@ -878,6 +879,7 @@ export default {
           visitCount: Math.max(0, Number(current && current.visitCount) || 0), updatedAt: now,
         };
         await KV.put(nk, memberId); await _memberPut(env, uid, current);
+        if (env.LOG_WEBHOOK) ctx.waitUntil(notifyNewMember(env, { ...current }));
         await _recordMemberAccess(env, uid, "login", b.dev, current);
         return J({ ok: true, profile: memberProfile(current) });
       }

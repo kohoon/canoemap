@@ -38,6 +38,9 @@ jobs:
       - name: Verify nickname change cooldown
         run: node tests/test_member_nickname.mjs
 
+      - name: Verify new member email notifications
+        run: node tests/test_signup_notifications.mjs
+
       - name: Verify Bongyang course direction
         run: node tests/test_bongyang_direction.mjs
 

@@ -9,6 +9,7 @@
  *   3) 액세스: "나"(소유자) 실행 / "모든 사용자"(익명 포함) 접근 허용
  *
  * 받는 type:
+ *   signup {notify, memberId, nick, joinedAt}          → 신규 가입 메일
  *   visit / paddling_visit {id, nick, type, dev}         → logins
  *   comment {notify, cid, place, nick, text, stars, img} → comments
  *   suggest {notify, cat, place, nick, text, lat, lng, img} → suggestions
@@ -25,7 +26,10 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var now = new Date();
 
-    if (d.type === "comment") {
+    if (d.type === "signup") {
+      notifyNewMember_(d);
+
+    } else if (d.type === "comment") {
       appendRow_(ss, "comments",
         ["시각", "ID", "장소", "닉네임", "별점", "코멘트", "사진"],
         [now, d.cid || "", d.place || "", d.nick || "", d.stars || "", d.text || "", d.img || ""]);
@@ -154,4 +158,44 @@ function authorizeNotifications() {
 // (선택) GET 테스트용 — 브라우저로 열면 동작 확인
 function doGet() {
   return ContentService.createTextOutput("mycanoe webhook ok");
+}
+
+// 가입 완료 이벤트만 알린다. 로그인/닉네임 변경은 이 함수로 보내지 않는다.
+function notifyNewMember_(d) {
+  if (d.notify !== true) return;
+  var memberId = String(d.memberId || "");
+  var nick = cleanText_(d.nick, 40);
+  var joinedAt = Number(d.joinedAt);
+  if (!/^[a-f0-9]{16}$/.test(memberId) || !nick || !isFinite(joinedAt) || joinedAt <= 0) {
+    throw new Error("invalid-signup-notification");
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var key = "signup_mail_" + memberId;
+    if (props.getProperty(key)) return;
+    if (MailApp.getRemainingDailyQuota() < 1) throw new Error("signup-mail-quota-exhausted");
+    var joined = Utilities.formatDate(new Date(joinedAt), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+    var adminUrl = "https://canoe.crowdbase.kr/admin/";
+    MailApp.sendEmail({
+      to: INPUT_NOTIFY_EMAIL,
+      subject: "[카누맵] 신규 가입 — " + nick,
+      body: "카누맵에 신규 회원이 가입했습니다.\n\n닉네임: " + nick + "\n가입 시각: " + joined + " (한국 시간)\n\n회원관리: " + adminUrl,
+      htmlBody: "<h2>카누맵 신규 가입</h2><p>닉네임: <strong>" + htmlEscape_(nick) + "</strong></p><p>가입 시각: " + htmlEscape_(joined) + " (한국 시간)</p><p><a href=\"" + adminUrl + "\">회원관리에서 확인</a></p>",
+      name: "카누맵 알림"
+    });
+    props.setProperty(key, "1");
+  } finally { lock.releaseLock(); }
+}
+
+// 운영자가 수신 여부를 확인할 때만 편집기에서 직접 실행한다.
+function testSignupNotification() {
+  MailApp.sendEmail({
+    to: INPUT_NOTIFY_EMAIL,
+    subject: "[카누맵] 신규 가입 알림 발송 테스트",
+    body: "신규 가입 알림 설정 확인용 테스트 메일입니다. 실제 신규 가입이 아닙니다.\n\n앞으로 가입이 완료되면 회원의 닉네임과 가입 시각을 이 주소로 알려드립니다.",
+    name: "카누맵 알림"
+  });
+  return "가입 알림 테스트 메일 발송 완료";
 }
