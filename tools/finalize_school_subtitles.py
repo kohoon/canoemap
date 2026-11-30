@@ -11,7 +11,7 @@ registry={};coverage={}
 for id in ids:
     if id in native_translated:
         coverage[id]={'status':'youtube-auto-translation','sourceLanguage':'en','targetLanguage':'ko','checkedOn':'2026-11-30','delivery':'YouTube player native captions','reviewStatus':'automatic-unreviewed','sourceUrl':'https://www.youtube.com/watch?v='+id}
-        if id=='VlzmnoXUYuc':coverage[id]['playbackReview']={'checkedOn': '2026-11-30', 'embed': 'unconfirmed-unavailable-in-live-test', 'captionSupport': 'Korean auto-translation listed by YouTube metadata; in-player display not verified', 'fallback': 'Existing YouTube original link requests Korean captions'}
+        if id=='VlzmnoXUYuc':coverage[id]['playbackReview']={'checkedOn': '2026-11-30', 'embed': 'verified-on-service-https-origin', 'captionSupport': 'Korean translated caption response and visible in-player captions confirmed', 'testOrigin': 'https://canoe.crowdbase.kr'}
         continue
     if id=='PQDLADzDI1s':coverage[id]={'status':'native-korean','sourceLanguage':'ko'};continue
     if id in unavailable:coverage[id]={'status':'unavailable','reason':'YouTube reported that the video is not available on 2026-11-19'};continue

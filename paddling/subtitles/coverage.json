@@ -530,9 +530,9 @@
       "sourceUrl": "https://www.youtube.com/watch?v=VlzmnoXUYuc",
       "playbackReview": {
         "checkedOn": "2026-11-30",
-        "embed": "unconfirmed-unavailable-in-live-test",
-        "captionSupport": "Korean auto-translation listed by YouTube metadata; in-player display not verified",
-        "fallback": "Existing YouTube original link requests Korean captions"
+        "embed": "verified-on-service-https-origin",
+        "captionSupport": "Korean translated caption response and visible in-player captions confirmed",
+        "testOrigin": "https://canoe.crowdbase.kr"
       }
     },
     "CA0hdiaxoz4": {
