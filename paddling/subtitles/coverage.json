@@ -605,6 +605,30 @@
       "playbackVerified": "YouTube embedded playback on service HTTPS origin",
       "referenceSource": "https://manuals.paddlecanada.com/print/en/canoe/canoe-strokes-resource-document/",
       "note": "No YouTube caption track is published. Visual demonstration; no translation claimed."
+    },
+    "4KSwa6J3Jfw": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=4KSwa6J3Jfw",
+      "sourceTitle": "Parts of a Canoe Paddle Explained",
+      "referenceType": "real equipment demonstration",
+      "captionPlaybackReview": "Korean translated caption response verified in embedded player on 2026-11-30"
+    },
+    "yKg7UPmhv1w": {
+      "status": "youtube-auto-translation",
+      "sourceLanguage": "en",
+      "targetLanguage": "ko",
+      "checkedOn": "2026-11-30",
+      "delivery": "YouTube player native captions",
+      "reviewStatus": "automatic-unreviewed",
+      "sourceUrl": "https://www.youtube.com/watch?v=yKg7UPmhv1w",
+      "sourceTitle": "Parts of a Canoe",
+      "referenceType": "real equipment demonstration",
+      "captionPlaybackReview": "Korean translated caption response verified in embedded player on 2026-11-30"
     }
   }
 }

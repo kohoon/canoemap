@@ -8,14 +8,14 @@
   <meta property="og:title" content="카누 패들링 스쿨">
   <meta property="og:description" content="카누 스트로크를 원리부터 응용까지 익히는 패들링 학습 페이지">
   <meta property="og:url" content="https://canoe.crowdbase.kr/paddling/">
-  <meta property="og:image" content="https://canoe.crowdbase.kr/paddling/assets/paddling-school-preview.jpg">
-  <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
-  <meta property="og:image:alt" content="잔잔한 산악 호수에서 오픈 카누 스트로크를 연습하는 카누이스트">
+  <meta property="og:image" content="https://canoe.crowdbase.kr/paddling/assets/paddling-school-photo.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="960">
+  <meta property="og:image:alt" content="구명조끼를 입고 원패들로 카누를 젓는 사람의 실제 사진">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="카누 패들링 스쿨">
   <meta name="twitter:description" content="카누 스트로크를 원리부터 응용까지">
-<meta name="twitter:image" content="https://canoe.crowdbase.kr/paddling/assets/paddling-school-preview.jpg">
+<meta name="twitter:image" content="https://canoe.crowdbase.kr/paddling/assets/paddling-school-photo.jpg">
   <title>카누 패들링 스쿨</title>
 <link rel="icon" href="../favicon.ico?v=20261120b" sizes="any">
 <link rel="icon" href="../favicon-32.png?v=20261120b" type="image/png" sizes="32x32">
@@ -79,6 +79,7 @@
     .path-start{margin-top:auto;border:0;border-radius:5px;padding:9px 10px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:900;cursor:pointer}
     .progress-badge{background:#edf0f8;color:#47537d}.progress-badge.done{background:#dbf2e7;color:#126143}.progress-badge.doing{background:#fff1cf;color:#80530b}
     .school-visual{position:relative;aspect-ratio:2.35/1;margin:0 0 16px;overflow:hidden;background:#dce7e3}
+    .photo-credit{position:absolute;right:0;bottom:0;margin:0;padding:4px 8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px}.photo-credit a{color:inherit}
     .school-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%}
     .category{margin-bottom:42px}
     .cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:2px solid #aac9c1;padding-bottom:10px;margin-bottom:14px}
@@ -144,9 +145,6 @@
     .detail-section{margin-bottom:24px}
     .detail-section h3{margin:0 0 9px;font-size:14px;color:#294740}
     .detail-section p{margin:0;color:#425852;font-size:14px;line-height:1.7}
-    .paddle-anatomy{margin:0 0 24px;border:1px solid #bfd1cc;background:#fff}
-    .paddle-anatomy svg,.paddle-anatomy img{display:block;width:100%;height:auto}
-    .paddle-anatomy figcaption{padding:10px 14px;border-top:1px solid var(--line);color:#526963;font-size:12px;line-height:1.6}
     .equipment-groups{margin:0 0 24px;border-top:2px solid #aac9c1}
     .equipment-group{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:13px 2px;border-bottom:1px solid var(--line)}
     .equipment-group h3{margin:0;color:var(--green);font-size:13px;line-height:1.5}
@@ -210,7 +208,6 @@
       .skill-panel-close{right:12px;top:12px}
       .skill-detail{padding:16px 14px 38px}
       .detail-videos{grid-template-columns:1fr}
-      .paddle-anatomy figcaption{padding:9px 11px;font-size:11px}
       .equipment-group{grid-template-columns:1fr;gap:4px;padding:11px 2px}
       .school-visual{aspect-ratio:1.65/1;border-radius:8px}
       .school-visual img{object-position:58% center}
@@ -256,7 +253,8 @@
 
     <main>
       <figure class="school-visual">
-        <img src="./assets/paddling-school-preview.jpg" width="1672" height="941" alt="잔잔한 산악 호수에서 비버테일 패들로 오픈 카누 스트로크를 연습하는 카누이스트">
+        <img src="./assets/paddling-school-photo.jpg" width="1280" height="960" alt="호수에서 구명조끼를 입고 원패들로 카누를 젓는 사람의 실제 사진">
+        <figcaption class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Canoer_(856650241).jpg" target="_blank" rel="noopener">사진: Gerry Thomasen</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
       </figure>
       <section class="intro">
         <strong>모든 스트로크는 캐치(Catch) → 추진(Power) → 회수(Recovery)로 연결됩니다.</strong>
@@ -319,10 +317,11 @@
   </section>
 
   <script src="./auth-gate.js"></script>
-  <script src="./subtitle-tracks.js?v=c402ee65af11"></script>
+  <script src="./subtitle-tracks.js?v=982b4cce7310"></script>
   <script src="./subtitles.js?v=a7c7da648a28"></script>
   <script>
     const videos = {
+      paddleParts:{id:"4KSwa6J3Jfw",author:"Rugged Outdoors Guide",title:"실물로 보는 카누 패들 각 부분의 이름",tags:["패들 구성"],starts:{"패들 구성":65}},
       paddlingPositions:{id:"SqAplozMBz4",author:"Rugged Outdoors Guide",title:"실제 카누 자세 비교 · 좌석에 기대 무릎으로 지지하기",tags:["퍼치 자세","무릎 지지"],starts:{"퍼치 자세":187}},
       scullingBrace:{id:"X_3ZNNkYHgU",author:"Charles Burchill",title:"스컬링 브레이스로 카누 안정시키기",tags:["스컬링 로우 브레이스"],starts:{"스컬링 로우 브레이스":32}},
       insideBox:{id:"NEorVpI01zs",author:"Charles Burchill",title:"인사이드 박스 스트로크 · 피벗 시연",tags:["스퀘어 피벗","제자리 회전"]},
@@ -490,7 +489,7 @@
       "크로스 선미 드로우":["ciCrossStern"],
       "보우 드로우":["ciBowDraw", "ciIntro"],
       "카누 들어 올리기·포티지":["ciPortage"],
-      "패들 구성":["paddleHold"],"스트로크의 3단계":["forward","linked","goodTechnique"],
+      "패들 구성":["paddleParts","paddleHold"],"스트로크의 3단계":["forward","linked","goodTechnique"],
       "패들 쪽":["paddleHold","linked"],"패들 반대쪽·크로스 동작":["offside","ciForward"],
       "카누 기울이기":["edge"],"기울기로 선체 제어":["edge"],"퍼치 자세":["paddlingPositions"],"무릎 꿇은 자세":["kneeling"],
       "패들 쪽으로 기울여 회전하기":["onsideTurns"],"패들 반대쪽 제어":["offside"],
@@ -798,77 +797,6 @@
           <li>전복에 대비해 적재물은 카누에 고정하고 방수 장비 내부의 중요 물품은 이중 방수합니다.</li>
         </ul></section>`;
     }
-    function paddleAnatomyHTML(){
-      return `<figure class="paddle-anatomy" aria-labelledby="paddleAnatomyCaption">
-        <svg viewBox="0 0 680 300" role="img" aria-label="카누 패들의 그립, 샤프트, 스로트, 블레이드, 팁과 블레이드 면을 표시한 그림">
-          <defs>
-            <linearGradient id="paddleWood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#b96d2e"/><stop offset=".18" stop-color="#e5ad62"/><stop offset=".52" stop-color="#f2cc87"/><stop offset=".82" stop-color="#d69249"/><stop offset="1" stop-color="#9b5627"/>
-            </linearGradient>
-            <style>
-              .part{fill:url(#paddleWood);stroke:#754823;stroke-width:2}
-              .grain{fill:none;stroke:#a86530;stroke-width:1.2;opacity:.55}
-              .guide{fill:none;stroke:#6a817b;stroke-width:1.4}
-              .dot{fill:#116a58}
-              .label{fill:#18302c;font:700 13px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-              .sub{fill:#61736f;font:11px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-            </style>
-          </defs>
-          <path class="part" d="M20 142 C20 127 31 119 45 123 L62 129 C71 132 76 136 77 142 C76 148 71 152 62 155 L45 161 C31 165 20 157 20 142 Z"/>
-          <path class="part" d="M70 137 C172 136 280 136 386 137 L386 147 C280 148 172 148 70 147 Z"/>
-          <path class="part" d="M379 136 C414 136 440 130 469 118 C507 102 552 98 592 103 C626 106 653 119 660 142 C653 165 626 178 592 181 C552 186 507 182 469 166 C440 154 414 148 379 148 Z"/>
-          <path class="grain" d="M88 140 C184 139 282 139 378 140 M88 145 C184 146 282 146 378 145 M414 139 C474 123 544 113 625 136 M414 145 C474 161 544 171 625 148 M469 118 C486 132 488 152 469 166 M518 103 C535 125 536 160 518 181 M565 100 C580 124 580 162 565 184 M607 106 C621 126 622 157 607 177"/>
-          <path d="M387 139 C432 140 460 130 490 117 C519 105 548 104 572 108 C545 122 531 134 529 141 C531 150 545 163 572 177 C548 181 519 178 490 167 C460 154 432 144 387 145 Z" fill="#8f4e24" opacity=".14"/>
-
-          <path class="guide" d="M48 124 V72 H86"/><circle class="dot" cx="48" cy="124" r="3"/>
-          <text class="label" x="91" y="69">그립</text><text class="sub" x="91" y="85">Grip</text>
-
-          <path class="guide" d="M236 137 V72 H275"/><circle class="dot" cx="236" cy="137" r="3"/>
-          <text class="label" x="280" y="69">샤프트</text><text class="sub" x="280" y="85">Shaft</text>
-
-          <path class="guide" d="M405 129 V72 H438"/><circle class="dot" cx="405" cy="129" r="3"/>
-          <text class="label" x="443" y="69">스로트</text><text class="sub" x="443" y="85">Throat</text>
-
-          <path class="guide" d="M545 183 V229 H479"/><circle class="dot" cx="545" cy="183" r="3"/>
-          <text class="label" x="424" y="232">블레이드</text><text class="sub" x="437" y="248">Blade</text>
-
-          <path class="guide" d="M660 142 V229 H620"/><circle class="dot" cx="660" cy="142" r="3"/>
-          <text class="label" x="587" y="232">팁</text><text class="sub" x="593" y="248">Tip</text>
-
-          <g transform="translate(34 224)">
-            <rect x="0" y="0" width="260" height="50" rx="4" fill="#eef5f2" stroke="#bfd1cc"/>
-            <path d="M15 24 C25 24 32 21 41 17 C49 13 57 14 63 19 C68 23 68 27 63 31 C57 36 49 37 41 33 C32 29 25 26 15 26 Z" fill="#d99b50" stroke="#754823"/>
-            <text class="label" x="70" y="20">파워 페이스</text><text class="sub" x="70" y="36">물을 밀어 추진력을 만드는 앞면</text>
-          </g>
-        </svg>
-        <figcaption id="paddleAnatomyCaption">그립에서 팁까지 이어지는 각 부위. 비파워 페이스(Back face)는 그림에 보이는 파워 페이스의 반대쪽 면입니다.</figcaption>
-      </figure>`;
-    }
-    function sideReferenceHTML(){
-      return `<figure class="paddle-anatomy" aria-labelledby="sideReferenceCaption">
-        <svg viewBox="0 0 680 300" role="img" aria-label="위에서 본 솔로 카누의 온사이드와 오프사이드">
-          <defs><style>
-            .canoeOuter{fill:#c88442;stroke:#70451f;stroke-width:2}.canoeInner{fill:#f7e7cd;stroke:#986838;stroke-width:1.5}
-            .sideGuide{stroke-width:2;stroke-dasharray:6 5}.sideText{font:800 15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-            .sideSub{font:11px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-          </style></defs>
-          <rect x="24" y="34" width="632" height="232" rx="5" fill="#f8fbfa" stroke="#d7e2df"/>
-          <path d="M340 57 C280 82 266 115 266 150 C266 185 280 218 340 243 C400 218 414 185 414 150 C414 115 400 82 340 57 Z" class="canoeOuter"/>
-          <path d="M340 78 C300 98 291 122 291 150 C291 178 300 202 340 222 C380 202 389 178 389 150 C389 122 380 98 340 78 Z" class="canoeInner"/>
-          <rect x="286" y="132" width="108" height="10" rx="2" fill="#9d6737" transform="rotate(90 340 137)"/>
-          <circle cx="340" cy="151" r="18" fill="#244d45"/><path d="M340 169 V205" stroke="#244d45" stroke-width="12" stroke-linecap="round"/>
-          <path d="M376 102 L500 214" stroke="#8a552b" stroke-width="7" stroke-linecap="round"/>
-          <path d="M493 205 C516 215 526 229 518 241 C500 243 483 232 478 215 Z" fill="#d99b50" stroke="#754823" stroke-width="2"/>
-          <path d="M430 65 H615 V213" fill="none" stroke="#116a58" class="sideGuide"/>
-          <circle cx="430" cy="65" r="4" fill="#116a58"/><text x="494" y="91" fill="#116a58" class="sideText">온사이드</text><text x="502" y="108" fill="#116a58" class="sideSub">Onside · 패들 쪽</text>
-          <path d="M250 65 H65 V213" fill="none" stroke="#185e8c" class="sideGuide"/>
-          <circle cx="250" cy="65" r="4" fill="#185e8c"/><text x="91" y="91" fill="#185e8c" class="sideText">오프사이드</text><text x="88" y="108" fill="#185e8c" class="sideSub">Offside · 패들 반대쪽</text>
-          <path d="M340 46 V252" stroke="#9caeaa" stroke-width="1" stroke-dasharray="3 5"/>
-          <text x="315" y="42" fill="#61736f" class="sideSub">선수</text><text x="315" y="269" fill="#61736f" class="sideSub">선미</text>
-        </svg>
-        <figcaption id="sideReferenceCaption">그림은 패들을 오른쪽에 넣은 경우입니다. 패들을 왼쪽으로 바꾸면 온사이드와 오프사이드도 함께 바뀝니다.</figcaption>
-      </figure>`;
-    }
     function equipmentChecklistHTML(){
       return `<section aria-label="카누 탑승 장비 체크리스트">
         <div class="equipment-groups">
@@ -894,6 +822,8 @@
       </section>`;
     }
     const skillVideoContext={
+      "패들 구성":"실제 패들로 그립·샤프트·스로트·블레이드·팁을 설명합니다. 1분 5초부터 재생됩니다.",
+      "패들 반대쪽·크로스 동작":"패들을 잡은 손을 바꾸지 않고 반대쪽에서 젓는 실제 동작을 확인하세요.",
       "패들 쪽":"패들을 넣은 쪽이 패들 쪽(온사이드)입니다. 아래 영상에서 손과 패들의 위치를 확인하세요.",
       "퍼치 자세":"3분 7초의 무릎 지지 자세부터 재생됩니다. 좌석 앞끝에 골반을 기대고 무릎을 내려 지지하는 모습을 확인하세요.",
       "강한 후진 후 러더":"구성 동작 참고 영상입니다. 후진 추진과 러더를 각각 보여주며, 두 동작을 연속으로 시연하는 영상은 아닙니다.",
@@ -912,8 +842,6 @@
       const related=relatedSkills(s);
       return `
         ${skillVideoContext[s.name]?skillVideosHTML(s):""}
-        ${s.name==="패들 구성"?paddleAnatomyHTML():""}
-        ${s.name==="패들 쪽"||s.name==="패들 반대쪽·크로스 동작"?sideReferenceHTML():""}
         ${s.name==="카누 장비·안전장비"?equipmentChecklistHTML():""}
         <section class="detail-section"><h3>언제 쓰는가</h3><p>${esc(s.summary)}</p></section>
         <section class="detail-section"><h3>동작 핵심</h3><p>${esc(s.cue)}</p></section>

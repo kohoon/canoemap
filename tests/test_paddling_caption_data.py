@@ -54,7 +54,7 @@ class CaptionTimingTests(unittest.TestCase):
     def test_catalog_registry_and_coverage_are_complete(self):
         import re
         import hashlib
-        source = (ROOT / 'paddling/index.html').read_text()
+        source = (ROOT / 'paddling/index.html').read_text() + (ROOT / 'paddling/glossary/index.html').read_text()
         ids = set(re.findall(r'id:"([A-Za-z0-9_-]{11})",author:', source))
         coverage = json.loads((ROOT / 'paddling/subtitles/coverage.json').read_text())['videos']
         registry_source = (ROOT / 'paddling/subtitle-tracks.js').read_text()

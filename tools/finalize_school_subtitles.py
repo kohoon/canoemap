@@ -3,10 +3,11 @@
 import hashlib,json,re,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];raw=Path(sys.argv[1]);school=root/'paddling';source=(school/'index.html').read_text()
-ids=list(dict.fromkeys(re.findall(r'id:"([A-Za-z0-9_-]{11})",author:',source)))
+catalog_source=source+(school/'glossary'/'index.html').read_text()
+ids=list(dict.fromkeys(re.findall(r'id:"([A-Za-z0-9_-]{11})",author:',catalog_source)))
 no_speech={'HRr0vb-4Bfk','Bj4jh5y0HpM','0BUAVVQx6po','m4hpBhxCKeE'}
 unavailable=set()
-native_translated={'OLzu-M6K_RE': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'bO1fuKjLguc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'KdlvUwJE2QI': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '8ANWHCSzxXc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '2yKyyJWUi3Q': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'n0kAVW9aKLg': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '2DjoQmdQzO4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'V9QSi7nRywI': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'kh-xC-plgTA': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'wAXcVYt971M': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'XMddhu384WE': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'cgWztabzE6k': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'KAbv8CTZ8T0': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'VlzmnoXUYuc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'CA0hdiaxoz4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'SqAplozMBz4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'X_3ZNNkYHgU': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}}
+native_translated={'OLzu-M6K_RE': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'bO1fuKjLguc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'KdlvUwJE2QI': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '8ANWHCSzxXc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '2yKyyJWUi3Q': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'n0kAVW9aKLg': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '2DjoQmdQzO4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'V9QSi7nRywI': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'kh-xC-plgTA': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'wAXcVYt971M': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'XMddhu384WE': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'cgWztabzE6k': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'KAbv8CTZ8T0': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'VlzmnoXUYuc': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'CA0hdiaxoz4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'SqAplozMBz4': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'X_3ZNNkYHgU': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, '4KSwa6J3Jfw': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}, 'yKg7UPmhv1w': {'sourceLanguage': 'en', 'language': 'ko', 'kind': 'asr'}}
 visual_references={'NEorVpI01zs','lPUqELc8Rm8','5F8e3306Oqw','MbGcugv2m9E'}
 published_coverage=json.loads((school/'subtitles'/'coverage.json').read_text())['videos']
 registry={};coverage={}
@@ -41,5 +42,11 @@ for name in ['subtitle-tracks.js','subtitles.js']:
     version=hashlib.sha256((school/name).read_bytes()).hexdigest()[:12]
     source=re.sub(r'src="\./'+re.escape(name)+r'\?v=[^"]+"', 'src="./'+name+'?v='+version+'"', source)
 (school/'index.html').write_text(source)
+glossary_path=school/'glossary'/'index.html'
+glossary_source=glossary_path.read_text()
+for name in ['subtitle-tracks.js','subtitles.js']:
+    version=hashlib.sha256((school/name).read_bytes()).hexdigest()[:12]
+    glossary_source=re.sub(r'src="\.\./'+re.escape(name)+r'\?v=[^"]+"', 'src="../'+name+'?v='+version+'"', glossary_source)
+glossary_path.write_text(glossary_source)
 (school/'subtitles'/'coverage.json').write_text(json.dumps({'checkedOn':'2026-11-20','videos':coverage},ensure_ascii=False,indent=2)+'\n')
 print('Published subtitle registry:',len(registry),'tracks;',sum(v['cueCount'] for v in registry.values()),'cues')

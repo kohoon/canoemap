@@ -39,9 +39,13 @@
     .intro{margin-bottom:28px;padding:15px 17px;border-left:4px solid var(--green);background:#fff;color:#425852;font-size:13px;line-height:1.7}
     .group{margin-bottom:34px}
     .group h2{margin:0 0 8px;padding-bottom:9px;border-bottom:2px solid #aac9c1;font-size:19px;letter-spacing:0}
-    .anatomy{margin:14px 0 18px;border:1px solid #bfd1cc;background:#fff;overflow:auto}
-    .anatomy svg{display:block;width:100%;min-width:620px;height:auto}
-    .anatomy figcaption{padding:9px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.6}
+    .reference-media{margin:14px 0 18px;border:1px solid #bfd1cc;background:#fff}
+    .reference-frame{position:relative;aspect-ratio:16/9;background:#101715}
+    .reference-frame iframe{width:100%;height:100%;border:0;display:block}
+    .reference-play{position:absolute;inset:0;width:100%;border:0;background:#101715 center/cover no-repeat;cursor:pointer}
+    .reference-play::after{content:"▶";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);padding:9px 17px;border-radius:7px;background:#d62922;color:#fff;font-size:19px}
+    .reference-media figcaption{padding:10px 12px;color:var(--muted);font-size:12px;line-height:1.6}
+    .reference-media figcaption a{color:var(--blue)}
     dl{margin:0}
     .term{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:20px;padding:12px 4px;border-bottom:1px solid var(--line)}
     dt{margin:0;font-size:13px;font-weight:900;line-height:1.5}
@@ -84,6 +88,8 @@
   </div>
   <footer>교육 자료마다 번역이 다를 수 있어 영문 용어를 함께 표기합니다.</footer>
   <script src="../auth-gate.js"></script>
+  <script src="../subtitle-tracks.js?v=982b4cce7310"></script>
+  <script src="../subtitles.js?v=a7c7da648a28"></script>
   <script>
     const groups=[
       {id:"direction",name:"방향 기준",terms:[
@@ -219,46 +225,30 @@
     ];
     const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const norm=s=>s.toLowerCase().replace(/\s+/g,"");
-    function anatomyHTML(id){
-      if(id==="paddle")return `<figure class="anatomy"><svg viewBox="0 0 760 280" role="img" aria-label="카누 패들 부분별 명칭">
-        <defs><linearGradient id="realWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b96d2e"/><stop offset=".18" stop-color="#e5ad62"/><stop offset=".52" stop-color="#f2cc87"/><stop offset=".82" stop-color="#d69249"/><stop offset="1" stop-color="#9b5627"/></linearGradient><style>.p{fill:url(#realWood);stroke:#754823;stroke-width:2}.g{fill:none;stroke:#a86530;stroke-width:1.2;opacity:.55}.l{fill:none;stroke:#61736f;stroke-width:1.2}.d{fill:#116a58}.t{fill:#18302c;font:700 12px sans-serif}.e{fill:#185e8c;font:10px sans-serif}</style></defs>
-        <path class="p" d="M12 136 C12 121 23 113 37 117 L56 123 C66 126 71 131 72 136 C71 142 66 146 56 149 L37 155 C23 159 12 151 12 136 Z"/>
-        <path class="p" d="M65 131 C175 130 288 130 410 131 L410 141 C288 142 175 142 65 141 Z"/>
-        <path class="p" d="M402 130 C445 130 477 122 513 107 C559 88 615 84 664 90 C706 94 735 111 743 136 C735 161 706 178 664 182 C615 188 559 184 513 165 C477 150 445 142 402 142 Z"/>
-        <path class="g" d="M82 134 C190 133 300 133 402 134 M82 139 C190 140 300 140 402 139 M444 133 C516 114 601 102 704 127 M444 139 C516 158 601 170 704 145 M513 107 C534 124 536 148 513 165 M574 87 C595 114 596 157 574 185 M632 86 C650 116 650 157 632 185 M684 94 C701 118 702 153 684 178"/>
-        <path d="M412 133 C467 134 501 121 538 105 C573 91 609 90 638 95 C605 113 588 128 586 136 C588 147 605 162 638 178 C609 183 573 180 538 166 C501 150 467 138 412 139 Z" fill="#8f4e24" opacity=".14"/>
-        <path class="l" d="M38 117V46h25"/><circle class="d" cx="38" cy="117" r="3"/><text class="t" x="69" y="44">그립</text><text class="e" x="69" y="58">Grip</text>
-        <path class="l" d="M235 131V46h30"/><circle class="d" cx="235" cy="131" r="3"/><text class="t" x="271" y="44">샤프트</text><text class="e" x="271" y="58">Shaft</text>
-        <path class="l" d="M420 120V46h28"/><circle class="d" cx="420" cy="120" r="3"/><text class="t" x="454" y="44">스로트</text><text class="e" x="454" y="58">Throat</text>
-        <path class="l" d="M464 91V46h42"/><circle class="d" cx="464" cy="91" r="3"/><text class="t" x="512" y="44">숄더</text><text class="e" x="512" y="58">Shoulder</text>
-        <path class="l" d="M612 187v50h-72"/><circle class="d" cx="612" cy="187" r="3"/><text class="t" x="486" y="240">블레이드</text><text class="e" x="505" y="254">Blade</text>
-        <path class="l" d="M743 136v101h-34"/><circle class="d" cx="743" cy="136" r="3"/><text class="t" x="681" y="240">팁</text><text class="e" x="685" y="254">Tip</text>
-      </svg><figcaption>가로로 밀어 패들의 각 부분을 확인할 수 있습니다. 블레이드 반대쪽 면은 비파워 페이스입니다.</figcaption></figure>`;
-      if(id==="canoe")return `<figure class="anatomy"><svg viewBox="0 0 760 330" role="img" aria-label="오픈 카누 부분별 명칭">
-        <defs><style>.c{fill:#d7a05b;stroke:#6d4828;stroke-width:2}.i{fill:#f6e4c7;stroke:#8f6238;stroke-width:1.4}.l{fill:none;stroke:#61736f;stroke-width:1.2}.d{fill:#116a58}.t{fill:#18302c;font:700 12px sans-serif}.e{fill:#185e8c;font:10px sans-serif}</style></defs>
-        <path class="c" d="M28 164Q93 76 380 76t352 88q-65 88-352 88T28 164z"/>
-        <path class="i" d="M55 164q76-63 325-63t325 63q-76 63-325 63T55 164z"/>
-        <path class="c" d="M28 164Q93 76 380 76t352 88" fill="none" stroke-width="7"/>
-        <path class="c" d="M28 164q65 88 352 88t352-88" fill="none" stroke-width="7"/>
-        <rect class="c" x="148" y="110" width="12" height="108" rx="2"/><rect class="c" x="600" y="110" width="12" height="108" rx="2"/>
-        <rect class="c" x="265" y="92" width="14" height="144" rx="2"/><rect class="c" x="481" y="92" width="14" height="144" rx="2"/>
-        <path class="c" d="M358 83h44l12 162h-68z"/>
-        <path class="l" d="M31 160V35h34"/><circle class="d" cx="31" cy="160" r="3"/><text class="t" x="71" y="33">보우·선수</text><text class="e" x="71" y="47">Bow</text>
-        <path class="l" d="M729 160V35h-48"/><circle class="d" cx="729" cy="160" r="3"/><text class="t" x="623" y="33">스턴·선미</text><text class="e" x="647" y="47">Stern</text>
-        <path class="l" d="M154 108V35h32"/><circle class="d" cx="154" cy="108" r="3"/><text class="t" x="192" y="33">캐리 핸들</text><text class="e" x="192" y="47">Carry handle</text>
-        <path class="l" d="M272 92V35h28"/><circle class="d" cx="272" cy="92" r="3"/><text class="t" x="306" y="33">보우 시트</text><text class="e" x="306" y="47">Bow seat</text>
-        <path class="l" d="M380 82V35"/><circle class="d" cx="380" cy="82" r="3"/><text class="t" x="358" y="20">요크</text><text class="e" x="364" y="33">Yoke</text>
-        <path class="l" d="M488 235v58h-35"/><circle class="d" cx="488" cy="235" r="3"/><text class="t" x="397" y="296">스턴 시트</text><text class="e" x="418" y="310">Stern seat</text>
-        <path class="l" d="M605 217v76h-30"/><circle class="d" cx="605" cy="217" r="3"/><text class="t" x="531" y="296">스워트</text><text class="e" x="543" y="310">Thwart</text>
-        <path class="l" d="M380 251v42"/><circle class="d" cx="380" cy="251" r="3"/><text class="t" x="350" y="307">거널</text><text class="e" x="353" y="321">Gunwale</text>
-      </svg><figcaption>위에서 본 탠덤 오픈 카누의 주요 부분입니다. 선수·선미 좌석 방향은 카누 설계에 따라 형태가 다를 수 있습니다.</figcaption></figure>`;
-      return "";
+    const equipmentVideos={
+      paddle:{id:"4KSwa6J3Jfw",author:"Rugged Outdoors Guide",title:"실물로 보는 카누 패들 구조",start:65},
+      canoe:{id:"yKg7UPmhv1w",author:"Rugged Outdoors Guide",title:"실물로 보는 오픈 카누 구조",start:89}
+    };
+    const stopMedia=[];
+    function equipmentVideoHTML(id){
+      const v=equipmentVideos[id];
+      if(!v)return "";
+      return `<figure class="reference-media"><div class="reference-frame"><button type="button" class="reference-play" data-equipment="${id}" aria-label="${esc(v.title)} 재생" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')"></button></div><figcaption>${esc(v.title)} · ${esc(v.author)} · <a href="https://www.youtube.com/watch?v=${v.id}&amp;t=${v.start}s&amp;cc_load_policy=1&amp;cc_lang_pref=ko&amp;hl=ko" target="_blank" rel="noopener">YouTube</a></figcaption></figure>`;
     }
+    document.getElementById("content").addEventListener("click",event=>{
+      const button=event.target.closest("[data-equipment]");
+      if(!button)return;
+      const v=equipmentVideos[button.dataset.equipment];
+      const frame=button.parentElement;
+      frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&amp;start=${v.start}&amp;cc_load_policy=1&amp;cc_lang_pref=ko&amp;hl=ko&amp;playsinline=1&amp;enablejsapi=1&amp;origin=${encodeURIComponent(location.origin)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      if(window.schoolSubtitles)stopMedia.push(window.schoolSubtitles.attach(frame.querySelector("iframe"),v.id,document.createElement("div"),document.createElement("span")));
+    });
     document.getElementById("nav").innerHTML=groups.map(g=>`<a href="#${g.id}">${g.name}</a>`).join("");
     function render(){
+      stopMedia.splice(0).forEach(stop=>stop());
       const q=norm(document.getElementById("search").value);
       const matched=groups.map(g=>({...g,terms:g.terms.filter(t=>!q||norm(t.join(" ")).includes(q))})).filter(g=>g.terms.length);
-      document.getElementById("content").innerHTML=matched.map(g=>`<section id="${g.id}" class="group"><h2>${esc(g.name)}</h2>${anatomyHTML(g.id)}<dl>${g.terms.map(t=>`<div class="term"><dt>${esc(t[0])}<span>${esc(t[1])}</span></dt><dd>${esc(t[2])}</dd></div>`).join("")}</dl></section>`).join("");
+      document.getElementById("content").innerHTML=matched.map(g=>`<section id="${g.id}" class="group"><h2>${esc(g.name)}</h2>${equipmentVideoHTML(g.id)}<dl>${g.terms.map(t=>`<div class="term"><dt>${esc(t[0])}<span>${esc(t[1])}</span></dt><dd>${esc(t[2])}</dd></div>`).join("")}</dl></section>`).join("");
       document.getElementById("empty").style.display=matched.length?"none":"block";
     }
     document.getElementById("search").addEventListener("input",render);

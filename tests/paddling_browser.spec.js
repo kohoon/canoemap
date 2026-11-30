@@ -33,7 +33,7 @@ test.afterAll(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
 });
 
-test('beavertail paddle anatomy stays visible on desktop and mobile', async () => {
+test('real equipment videos replace every school and glossary diagram on desktop and mobile', async () => {
   const browser = await chromium.launch(process.platform === 'darwin'
     ? { headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }
     : { headless: true });
@@ -42,15 +42,29 @@ test('beavertail paddle anatomy stays visible on desktop and mobile', async () =
     const page = await context.newPage();
     await signInMock(page);
     const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`${baseURL}/paddling/?skill=paddle-anatomy`, { waitUntil: 'domcontentloaded' });
-    const figure = page.locator('.paddle-anatomy');
-    await expect(figure).toBeVisible();
-    const box = await figure.boundingBox();
-    expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
-    const blade = figure.locator('svg > path.part').nth(2);
-    await expect(blade).toHaveAttribute('d', /C414 136 440 130 469 118.*C626 106 653 119 660 142/);
+    page.on('pageerror', error => errors.push(error.message));
+    for (const [slug, video] of [['paddle-anatomy','4KSwa6J3Jfw'],['onside','kXY4x4lwUcw'],['offside-cross-deck','7ZjmtmPji5k']]) {
+      await page.goto(`${baseURL}/paddling/?skill=${slug}`);
+      const reference = page.locator(`#skillModal [data-video="${video}"]`);
+      await expect(reference).toBeVisible();
+      await expect(page.locator('#skillModal svg')).toHaveCount(0);
+      const box = await reference.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+    }
+    await page.goto(`${baseURL}/paddling/glossary/`);
+    await expect(page.locator('.reference-play')).toHaveCount(2);
+    await expect(page.locator('main svg')).toHaveCount(0);
+    for (const id of ['paddle','canoe']) {
+      const reference = page.locator(`[data-equipment="${id}"]`);
+      const box = await reference.boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+      await reference.click();
+      await expect(page.locator(`#${id} iframe`)).toHaveAttribute('src', /youtube-nocookie\.com\/embed\//);
+    }
+    await page.locator('#search').fill('거널');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await expect(page.locator('#canoe')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect(errors).toEqual([]);
     await context.close();
