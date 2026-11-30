@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import worker from '../workers/auth-worker.js';
-import { accessDay, accessDayWindow, appendMemberAccess, dailyMemberAccess } from '../workers/access-history.mjs';
+import { accessDay, accessDayWindow, appendMemberAccess, dailyMemberAccess, groupMemberAccess } from '../workers/access-history.mjs';
 
 const dayMs = 86400000;
 const today = accessDay(Date.now());
@@ -69,6 +69,40 @@ assert.equal(after.nextOffset, 1);
 const next = await (await request({ key: secret, day: today, offset: 1, limit: 1 })).json();
 assert.equal(next.items[0].type, 'login');
 assert.equal(next.nextOffset, null);
+
+// A member's repeated events must be combined before pagination, never by nickname.
+const sameNameOther = { memberId: 'pseudonym-2', nick: member.nick, accessHistory: [
+  { at: now - 10, type: 'visit', device: 'mobile' },
+] };
+store.set('member:second-member', JSON.stringify(sameNameOther));
+const rawToday = dailyMemberAccess([JSON.parse(store.get(memberKey)), sameNameOther], accessDayWindow(today));
+const groupedRows = groupMemberAccess(rawToday);
+assert.equal(groupedRows.length, 2, 'different IDs sharing a nickname must stay separate');
+assert.equal(groupedRows.find(row => row.memberId === member.memberId).count, 2);
+assert.deepEqual(groupedRows.find(row => row.memberId === member.memberId).typeCounts, { login: 1, visit: 0, paddling_visit: 1 });
+assert.deepEqual(new Set(groupedRows.find(row => row.memberId === member.memberId).devices), new Set(['mobile', 'pc']));
+const unsorted = groupMemberAccess([
+  { memberId: 'same', nick: '옛 이름', at: 20, type: 'login', device: 'pc' },
+  { memberId: 'same', nick: '새 이름', at: 40, type: 'visit', device: 'mobile' },
+  { memberId: 'same', nick: '옛 이름', at: 10, type: 'visit', device: 'pc' },
+])[0];
+assert.equal(unsorted.at, 40);
+assert.equal(unsorted.firstAt, 10);
+assert.equal(unsorted.nick, '새 이름');
+assert.equal(unsorted.count, 3);
+const groupedPage = await (await request({ key: secret, day: today, groupBy: 'member', limit: 1 })).json();
+assert.equal(groupedPage.groupBy, 'member');
+assert.equal(groupedPage.total, 2);
+assert.equal(groupedPage.totalEvents, 3);
+assert.equal(groupedPage.items.length, 1);
+assert.equal(groupedPage.items[0].count, 2);
+assert.equal(groupedPage.nextOffset, 1);
+const groupedNext = await (await request({ key: secret, day: today, groupBy: 'member', limit: 1, offset: 1 })).json();
+assert.notEqual(groupedNext.items[0].memberId, groupedPage.items[0].memberId);
+assert.equal(groupedNext.items[0].count, 1);
+assert.equal(groupedNext.nextOffset, null);
+assert.equal((await (await request({ key: secret, day: yesterday, groupBy: 'member' })).json()).items[0].count, 1);
+assert.equal((await (await request({ key: secret, day: today })).json()).total, 3, 'raw event endpoint must retain all records');
 
 let activeGets = 0, peakGets = 0;
 const manyEnv = { ...env, PLACES: {

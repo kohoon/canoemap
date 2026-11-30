@@ -22,7 +22,7 @@ import { coursePreviewKey, courseShareHtml, normalizeCourseShareId } from "./cou
 import { applyCourseCorrection, coursePreviewVersionIsCurrent } from "./course-corrections.mjs";
 import { EXPEDITIONS, EXPEDITION_STICKERS, expeditionNumber, normalizeExpedition, isSoyangTraverseCourse } from "./expedition.mjs";
 import { STATIC_COURSE_SHARE } from "./static-course-share.mjs";
-import { accessDayWindow, appendMemberAccess, dailyMemberAccess } from "./access-history.mjs";
+import { accessDayWindow, appendMemberAccess, dailyMemberAccess, groupMemberAccess } from "./access-history.mjs";
 import { handleDiaryApi } from "./diary-api.mjs";
 
 // 배포에 포함된 전체 경로 JPEG. KV 미리보기가 없는 기존 공개 코스의 공유 카드에 사용한다.
@@ -762,10 +762,13 @@ export default {
         }
         cursor = page.list_complete ? null : page.cursor;
       } while (cursor && members.length < 5000);
-      const rows = dailyMemberAccess(members, window);
+      const events = dailyMemberAccess(members, window);
+      const grouped = b.groupBy === "member";
+      const rows = grouped ? groupMemberAccess(events) : events;
       const offset = Math.min(100000, Math.max(0, Math.floor(Number(b.offset) || 0)));
       const limit = Math.min(200, Math.max(1, Math.floor(Number(b.limit) || 100)));
       return J({ ok: true, day: b.day, today: window.today, oldest: window.oldest,
+        ...(grouped ? { groupBy: "member", totalEvents: events.length } : {}),
         total: rows.length, items: rows.slice(offset, offset + limit), nextOffset: offset + limit < rows.length ? offset + limit : null });
     }
 

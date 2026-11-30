@@ -121,11 +121,16 @@ for (const width of [1280, 390]) {
       if (accessFail) return route.fulfill({ status: 503, json: { ok: false, error: 'member-read-failed' } });
       const body = route.request().postDataJSON();
       expect(body.key).toBe('test-key');
+      expect(body.groupBy).toBe('member');
       const rows = body.day === today ? [
-        { memberId: 'member-1', nick: '첫 번째', at: Date.now() - 1000, type: 'login', device: 'pc' },
+        { memberId: 'member-1', nick: '첫 번째', at: Date.now() - 1000, firstAt: Date.now() - 3600000, type: 'login', device: 'pc', count: 4, typeCounts: {login:1,visit:2,paddling_visit:1}, devices:['pc','mobile'] },
         { memberId: 'member-2', nick: '두 번째', at: Date.now() - 60000, type: 'paddling_visit', device: 'mobile' },
       ] : [{ memberId: 'member-3', nick: '어제 회원', at: Date.now() - 86400000, type: 'visit', device: 'mobile' }];
-      route.fulfill({ json: { ok: true, day: body.day, today, oldest: '2026-09-07', total: rows.length, items: rows, nextOffset: null } });
+      if(body.day===today&&body.offset){
+        rows[0]={...rows[0],count:6,typeCounts:{login:1,visit:4,paddling_visit:1}};
+        rows[1]={memberId:'member-3',nick:'추가 회원',at:Date.now()-90000,type:'visit',device:'pc',count:1};
+      }
+      route.fulfill({ json: { ok: true, groupBy: 'member', totalEvents: body.day===today?(body.offset?8:6):1, day: body.day, today, oldest: '2026-09-07', total: body.day===today?3:1, items: rows, nextOffset: body.day===today&&!body.offset?2:null } });
     });
     await page.route('**/admin-members', (route) => route.fulfill({ json: { ok: true, active: [
       { memberId: 'member-1', nick: '첫 번째', lastAt: Date.now() - 1000, lastAccessType: 'login', device: 'pc' },
@@ -142,8 +147,19 @@ for (const width of [1280, 390]) {
     await expect(page.locator('#accessList .access-row')).toHaveCount(2);
     await expect(page.locator('#accessList .access-row').first()).toContainText('첫 번째');
     await expect(page.locator('#accessList')).toContainText('패들링 스쿨 방문');
+    await expect(page.locator('#accessCount')).toContainText('3명 · 접속 기록 6건');
+    await expect(page.locator('#accessList .access-row').first()).toContainText('접속 기록 4건');
+    await expect(page.locator('#accessList .access-row').first()).toContainText('첫 접속');
+    await expect(page.locator('#accessList .access-row').first()).toContainText('PC · 모바일');
     await expect(page.locator('#accessDay')).toHaveValue(today);
     await expect(page.locator('#accessNext')).toBeDisabled();
+    await page.locator('#accessMore').click();
+    await expect(page.locator('#accessList .access-row')).toHaveCount(3);
+    await expect(page.locator('#accessList .access-row').filter({hasText:'첫 번째'})).toHaveCount(1);
+    await expect(page.locator('#accessList .access-row').first()).toContainText('접속 기록 6건');
+    await expect(page.locator('#accessCount')).toContainText('접속 기록 8건');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if(process.env.CANOEMAP_CAPTURE_ACCESS){fs.mkdirSync(path.join(root,'output'),{recursive:true});await page.locator('#accessPanel').screenshot({path:path.join(root,'output',`grouped-access-${width}.png`)});}
     const pagerBounds = await page.locator('#accessPrev, #accessDay, #accessNext').evaluateAll((elements) => elements.map((element) => {
       const box = element.getBoundingClientRect();
       return { top: box.top, bottom: box.bottom };

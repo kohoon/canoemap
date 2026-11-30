@@ -41,3 +41,30 @@ export function dailyMemberAccess(members, window) {
   rows.sort((a, b) => b.at - a.at || a.memberId.localeCompare(b.memberId));
   return rows;
 }
+
+// Group the complete day's events before pagination, using stable member IDs.
+// Raw events remain available through dailyMemberAccess and the sheet log.
+export function groupMemberAccess(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    const key = row.memberId || Symbol('unknown-member');
+    let group = groups.get(key);
+    if (!group) {
+      group = { memberId: row.memberId, nick: row.nick, at: row.at, firstAt: row.at,
+        type: row.type, device: row.device, count: 0,
+        typeCounts: { login: 0, visit: 0, paddling_visit: 0 }, devices: [] };
+      groups.set(key, group);
+    }
+    group.count++;
+    group.typeCounts[row.type]++;
+    if (!group.devices.includes(row.device)) group.devices.push(row.device);
+    group.firstAt = Math.min(group.firstAt, row.at);
+    if (row.at > group.at) {
+      group.at = row.at;
+      group.type = row.type;
+      group.device = row.device;
+      group.nick = row.nick;
+    }
+  }
+  return [...groups.values()].sort((a, b) => b.at - a.at || a.memberId.localeCompare(b.memberId));
+}
