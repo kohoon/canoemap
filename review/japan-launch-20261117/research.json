@@ -1481,26 +1481,63 @@
           "name": "사사지구 호반공원 진수점(笹地区湖畔公園 出艇ポイント)",
           "lat": 35.224377,
           "lng": 140.0761986,
-          "coordinate_type": "reported_water_access",
-          "coordinate_source": "https://kayak.diy39.com/kameyamako/",
-          "access": "현장 카약 보고서가 지정 발항점으로 좌표 명시. 최신 시설 이용 규칙 별도 확인.",
+          "coordinate_type": "imagery_water_access",
+          "coordinate_source": "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html",
+          "access": "공원 진입도로와 동쪽 호안 물가를 기존 공개 진수 좌표·두 항공사진과 대조했습니다. 댐 관리사무소가 카누 진수 위치로 지정한 사사지구 호반공원을 이용합니다. 물 이용·어업 규칙과 PFD 착용을 준수하고, 주차·행사·당일 출입 조건을 확인하세요.",
           "imagery_checked": [
             "Esri World Imagery",
-            "GSI seamlessphoto"
+            "GSI seamlessphoto",
+            "GSI standard"
           ],
-          "coordinate_note": "공개 자료 및 지도 판독 기준의 대략 위치",
-          "name_ja": "笹地区湖畔公園 出艇ポイント"
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 40m). 수위에 따라 실제 입수선이 달라집니다.",
+          "name_ja": "笹地区湖畔公園 出艇ポイント",
+          "id": "tokyo-personal-20261201-35224377-1400761986",
+          "personal_boat": "conditional",
+          "permission_note": "댐 관리사무소가 카누 진수 위치로 지정한 사사지구 호반공원을 이용합니다. 물 이용·어업 규칙과 PFD 착용을 준수하고, 주차·행사·당일 출입 조건을 확인하세요.",
+          "uncertainty_m": 40,
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "공원 진입도로와 동쪽 호안 물가를 기존 공개 진수 좌표·두 항공사진과 대조했습니다.",
+            "gsi_photo": "공원 진입도로와 동쪽 호안 물가를 기존 공개 진수 좌표·두 항공사진과 대조했습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing": {
+            "status": "documented_conditional",
+            "roles": [
+              "launch",
+              "landing"
+            ],
+            "label": "런칭·랜딩 · 조건부",
+            "facility_type": "호반공원 물가 진수점",
+            "trip_note": "댐 관리사무소가 카누 진수 위치로 지정한 사사지구 호반공원을 이용합니다. 물 이용·어업 규칙과 PFD 착용을 준수하고, 주차·행사·당일 출입 조건을 확인하세요.",
+            "source": "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html",
+            "checked_at": "2026-12-01",
+            "verification": "운영사·관리기관 발착 안내와 두 항공사진의 물가 접근부 대조. 당일 개방·통행 상태와 수위는 출발 전에 확인하세요. 현장 답사는 하지 않았습니다."
+          },
+          "previous_coordinates": {
+            "lat": 35.224377,
+            "lng": 140.0761986,
+            "reason": "공식 반입 안내·물가 재확인"
+          }
         }
       ],
       "sources": [
         "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html",
         "https://kayak.diy39.com/kameyamako/"
       ],
-      "permission_note": "댐 관리사무소 공식 보트·카누 발항 안내 장소. 공원 이용 규칙 준수.",
+      "permission_note": "댐 관리사무소가 카누 진수 위치로 지정한 사사지구 호반공원을 이용합니다. 물 이용·어업 규칙과 PFD 착용을 준수하고, 주차·행사·당일 출입 조건을 확인하세요.",
       "waterbody_ja": "亀山湖",
       "region_ja": "関東",
       "region_ko": "간토",
-      "region_label": "간토(関東)"
+      "region_label": "간토(関東)",
+      "checked_at": "2026-12-01"
     },
     {
       "id": 39,
@@ -1510,29 +1547,67 @@
       "personal_boat": "conditional",
       "sites": [
         {
-          "name": "가나가와현립 미야가세호 카누장(神奈川県立宮ヶ瀬湖カヌー場)",
-          "lat": 35.52782722488098,
-          "lng": 139.2210757023773,
+          "name": "미야가세호 카누장 잔교(宮ヶ瀬湖カヌー場 浮桟橋)",
+          "lat": 35.52796,
+          "lng": 139.22031,
           "coordinate_type": "imagery_water_access",
-          "coordinate_source": "https://cocospo.go.jp/facility/22166",
-          "access": "공식·시설 안내 위치 주변에서 Esri·국토지리원 항공사진의 물가 접근부를 대조한 후보. 현장 진입·시설 사용 조건 확인 필요.",
+          "coordinate_source": "https://www.pref.kanagawa.jp/osirase/0802/enjoy-sports/assets/files/cycle_tourism/01_routemap.pdf",
+          "access": "기존 핀은 잔교 동쪽 육상에 있어, 두 항공사진에서 확인되는 카누장 계단형 호안의 북쪽 잔교 진입부로 이동했습니다. 개인 카나디안 카누·카약 반입 가능. 카누장 사전 예약·호면 이용 신청 및 관리자의 승인·지정 수역 준수 조건입니다. 동행정 수 등 이용 요건과 대회·저수위에 따른 중단 여부를 관리사무소에 확인하세요.",
           "imagery_checked": [
             "Esri World Imagery",
-            "GSI seamlessphoto"
+            "GSI seamlessphoto",
+            "GSI standard"
           ],
-          "coordinate_note": "공개 자료 및 지도 판독 기준의 대략 위치",
-          "name_ja": "神奈川県立宮ヶ瀬湖カヌー場"
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 40m). 수위에 따라 실제 입수선이 달라집니다.",
+          "name_ja": "宮ヶ瀬湖カヌー場 浮桟橋",
+          "id": "tokyo-personal-20261201-3552796-13922031",
+          "personal_boat": "conditional",
+          "permission_note": "개인 카나디안 카누·카약 반입 가능. 카누장 사전 예약·호면 이용 신청 및 관리자의 승인·지정 수역 준수 조건입니다. 동행정 수 등 이용 요건과 대회·저수위에 따른 중단 여부를 관리사무소에 확인하세요.",
+          "uncertainty_m": 40,
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "기존 핀은 잔교 동쪽 육상에 있어, 두 항공사진에서 확인되는 카누장 계단형 호안의 북쪽 잔교 진입부로 이동했습니다.",
+            "gsi_photo": "기존 핀은 잔교 동쪽 육상에 있어, 두 항공사진에서 확인되는 카누장 계단형 호안의 북쪽 잔교 진입부로 이동했습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://www.pref.kanagawa.jp/osirase/0802/enjoy-sports/assets/files/cycle_tourism/01_routemap.pdf"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing": {
+            "status": "documented_conditional",
+            "roles": [
+              "launch",
+              "landing"
+            ],
+            "label": "런칭·랜딩 · 조건부",
+            "facility_type": "카누장 부유 잔교·진입 슬로프",
+            "trip_note": "개인 카나디안 카누·카약 반입 가능. 카누장 사전 예약·호면 이용 신청 및 관리자의 승인·지정 수역 준수 조건입니다. 동행정 수 등 이용 요건과 대회·저수위에 따른 중단 여부를 관리사무소에 확인하세요.",
+            "source": "https://www.pref.kanagawa.jp/osirase/0802/enjoy-sports/assets/files/cycle_tourism/01_routemap.pdf",
+            "checked_at": "2026-12-01",
+            "verification": "운영사·관리기관 발착 안내와 두 항공사진의 물가 접근부 대조. 당일 개방·통행 상태와 수위는 출발 전에 확인하세요. 현장 답사는 하지 않았습니다."
+          },
+          "previous_coordinates": {
+            "lat": 35.52782722488098,
+            "lng": 139.2210757023773,
+            "reason": "공식 반입 안내·물가 재확인"
+          }
         }
       ],
       "sources": [
         "https://www.pref.kanagawa.jp/docs/u5r/cnt/f550/tabi-016.html",
-        "https://cocospo.go.jp/facility/22166"
+        "https://cocospo.go.jp/facility/22166",
+        "https://www.pref.kanagawa.jp/osirase/0802/enjoy-sports/assets/files/cycle_tourism/01_routemap.pdf"
       ],
-      "permission_note": "현 공식 안내에 캐나디안 카누·카약·SUP 반입 가능. 신청·시설 이용 절차 필요.",
+      "permission_note": "개인 카나디안 카누·카약 반입 가능. 카누장 사전 예약·호면 이용 신청 및 관리자의 승인·지정 수역 준수 조건입니다. 동행정 수 등 이용 요건과 대회·저수위에 따른 중단 여부를 관리사무소에 확인하세요.",
       "waterbody_ja": "宮ヶ瀬湖",
       "region_ja": "関東",
       "region_ko": "간토",
-      "region_label": "간토(関東)"
+      "region_label": "간토(関東)",
+      "checked_at": "2026-12-01"
     },
     {
       "id": 40,
@@ -2284,33 +2359,71 @@
       "region": "甲信北陸",
       "waterbody": "사이호(西湖)",
       "research_status": "waterside_located",
-      "personal_boat": "unverified",
+      "personal_boat": "conditional",
       "sites": [
         {
-          "name": "사이호 자유 캠핑장(西湖 自由キャンプ場)",
+          "name": "사이호 자유 캠핑장 물가 진수점(西湖 自由キャンプ場 水際)",
           "lat": 35.502155663877154,
           "lng": 138.684351,
           "coordinate_type": "imagery_water_access",
-          "coordinate_source": "https://saiko-jiyuu.camp/",
-          "access": "공식·시설 안내 위치 주변에서 Esri·국토지리원 항공사진의 물가 접근부를 대조한 후보. 현장 진입·시설 사용 조건 확인 필요.",
+          "coordinate_source": "https://saiko-jiyuu.camp/page/facility",
+          "access": "공식 시설 배치와 두 항공사진에서 캠핑장 남쪽의 카누가 놓인 호숫가 해변을 대조했습니다. 운영사 시설 안내에서 개인 카누·카약 반입 이용 확인. 캠핑장 사전 예약·시설 이용 조건을 따르며 무료 공공 진수점이 아닙니다. 수위·낚시 구역·영업 일정과 당일 물가 접근 상태를 확인하세요.",
           "imagery_checked": [
             "Esri World Imagery",
-            "GSI seamlessphoto"
+            "GSI seamlessphoto",
+            "GSI standard"
           ],
-          "coordinate_note": "공개 자료 및 지도 판독 기준의 대략 위치",
-          "name_ja": "西湖 自由キャンプ場"
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 40m). 수위에 따라 실제 입수선이 달라집니다.",
+          "name_ja": "西湖 自由キャンプ場 水際",
+          "id": "tokyo-personal-20261201-35502155663877154-138684351",
+          "personal_boat": "conditional",
+          "permission_note": "운영사 시설 안내에서 개인 카누·카약 반입 이용 확인. 캠핑장 사전 예약·시설 이용 조건을 따르며 무료 공공 진수점이 아닙니다. 수위·낚시 구역·영업 일정과 당일 물가 접근 상태를 확인하세요.",
+          "uncertainty_m": 40,
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "공식 시설 배치와 두 항공사진에서 캠핑장 남쪽의 카누가 놓인 호숫가 해변을 대조했습니다.",
+            "gsi_photo": "공식 시설 배치와 두 항공사진에서 캠핑장 남쪽의 카누가 놓인 호숫가 해변을 대조했습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://saiko-jiyuu.camp/page/facility"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing": {
+            "status": "documented_conditional",
+            "roles": [
+              "launch",
+              "landing"
+            ],
+            "label": "런칭·랜딩 · 조건부",
+            "facility_type": "캠핑장 호변 완경사 해변",
+            "trip_note": "운영사 시설 안내에서 개인 카누·카약 반입 이용 확인. 캠핑장 사전 예약·시설 이용 조건을 따르며 무료 공공 진수점이 아닙니다. 수위·낚시 구역·영업 일정과 당일 물가 접근 상태를 확인하세요.",
+            "source": "https://saiko-jiyuu.camp/page/facility",
+            "checked_at": "2026-12-01",
+            "verification": "운영사·관리기관 발착 안내와 두 항공사진의 물가 접근부 대조. 당일 개방·통행 상태와 수위는 출발 전에 확인하세요. 현장 답사는 하지 않았습니다."
+          },
+          "previous_coordinates": {
+            "lat": 35.502155663877154,
+            "lng": 138.684351,
+            "reason": "공식 반입 안내·물가 재확인"
+          }
         }
       ],
       "sources": [
         "https://www.pica-resort.jp/saiko/activity/canoe/index.html",
         "https://www.pica-resort.jp/funtastic_camp_2026/activity/canoe.html",
-        "https://saiko-jiyuu.camp/"
+        "https://saiko-jiyuu.camp/",
+        "https://saiko-jiyuu.camp/page/facility"
       ],
-      "permission_note": "호수 카누 이용 사례 확인. 개인 반입·진수 범위의 공식 최신 규정 확인 필요.",
+      "permission_note": "운영사 시설 안내에서 개인 카누·카약 반입 이용 확인. 캠핑장 사전 예약·시설 이용 조건을 따르며 무료 공공 진수점이 아닙니다. 수위·낚시 구역·영업 일정과 당일 물가 접근 상태를 확인하세요.",
       "waterbody_ja": "西湖",
       "region_ja": "甲信北陸",
       "region_ko": "고신·호쿠리쿠",
-      "region_label": "고신·호쿠리쿠(甲信北陸)"
+      "region_label": "고신·호쿠리쿠(甲信北陸)",
+      "checked_at": "2026-12-01"
     },
     {
       "id": 62,
@@ -5696,18 +5809,244 @@
         "https://web-odai.info/look/look-4789.html"
       ],
       "checked_at": "2026-11-23"
+    },
+    {
+      "id": 140,
+      "region": "関東",
+      "region_ja": "関東",
+      "region_ko": "간토",
+      "region_label": "간토(関東)",
+      "waterbody": "다마요도호(玉淀湖)",
+      "waterbody_ja": "玉淀湖",
+      "research_status": "waterside_located",
+      "personal_boat": "conditional",
+      "permission_note": "운영사 개인 보트 진수 서비스 이용·사전 연락 조건. 1인 1회 2,500엔, 주차 500엔. 지정 접수 시간에 방문하고 17시까지 종료. 임의 무료 진수점이 아닙니다.",
+      "sites": [
+        {
+          "id": "tokyo-personal-20261201-3612868-1391573",
+          "name": "카누테 다마요도 베이스 물가 진수점(カヌーテ玉淀ベース 出艇場所)",
+          "name_ja": "カヌーテ玉淀ベース 出艇場所",
+          "lat": 36.12868,
+          "lng": 139.1573,
+          "coordinate_type": "imagery_water_access",
+          "coordinate_source": "https://www.kanute.co.jp/activity/",
+          "access": "공식 접근 안내의 도로·하구레역 북쪽 베이스와 동쪽 강안의 계단·물가 접근부를 Esri·GSI로 대조했습니다. 운영사 개인 보트 진수 서비스 이용·사전 연락 조건. 1인 1회 2,500엔, 주차 500엔. 지정 접수 시간에 방문하고 17시까지 종료. 임의 무료 진수점이 아닙니다.",
+          "personal_boat": "conditional",
+          "permission_note": "운영사 개인 보트 진수 서비스 이용·사전 연락 조건. 1인 1회 2,500엔, 주차 500엔. 지정 접수 시간에 방문하고 17시까지 종료. 임의 무료 진수점이 아닙니다.",
+          "uncertainty_m": 30,
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 30m). 수위에 따라 실제 입수선이 달라집니다.",
+          "imagery_checked": [
+            "Esri World Imagery",
+            "GSI seamlessphoto",
+            "GSI standard"
+          ],
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "공식 접근 안내의 도로·하구레역 북쪽 베이스와 동쪽 강안의 계단·물가 접근부를 Esri·GSI로 대조했습니다.",
+            "gsi_photo": "공식 접근 안내의 도로·하구레역 북쪽 베이스와 동쪽 강안의 계단·물가 접근부를 Esri·GSI로 대조했습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://www.kanute.co.jp/activity/",
+            "https://www.kanute.co.jp/access/",
+            "https://www.kanute.co.jp/"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing": {
+            "status": "documented_conditional",
+            "roles": [
+              "launch",
+              "landing"
+            ],
+            "label": "런칭·랜딩 · 조건부",
+            "facility_type": "운영사 관리 물가 진수점",
+            "trip_note": "운영사 개인 보트 진수 서비스 이용·사전 연락 조건. 1인 1회 2,500엔, 주차 500엔. 지정 접수 시간에 방문하고 17시까지 종료. 임의 무료 진수점이 아닙니다.",
+            "source": "https://www.kanute.co.jp/activity/",
+            "checked_at": "2026-12-01",
+            "verification": "운영사·관리기관 발착 안내와 두 항공사진의 물가 접근부 대조. 당일 개방·통행 상태와 수위는 출발 전에 확인하세요. 현장 답사는 하지 않았습니다."
+          }
+        }
+      ],
+      "sources": [
+        "https://www.kanute.co.jp/activity/",
+        "https://www.kanute.co.jp/access/",
+        "https://www.kanute.co.jp/"
+      ],
+      "checked_at": "2026-12-01",
+      "collection": "tokyo-personal-20261201"
+    },
+    {
+      "id": 141,
+      "region": "関東",
+      "region_ja": "関東",
+      "region_ko": "간토",
+      "region_label": "간토(関東)",
+      "waterbody": "사와라 후레아이 수로(佐原・ふれあい水路)",
+      "waterbody_ja": "佐原・ふれあい水路",
+      "research_status": "waterside_located",
+      "personal_boat": "conditional",
+      "permission_note": "개인 카누 반입 가능, 대여 없음. 당일 종합안내소 신청·귀항 절차, 9시~17시(일몰이 빠르면 일몰까지), 무료·구명조끼 필수. 후레아이 수로에서 도네강 본류 진출 금지. 순환 수로는 상급자 또는 지도자 감독하 이용. 휴관·기상에 따른 이용 중단 확인.",
+      "sites": [
+        {
+          "id": "tokyo-personal-20261201-3589662-14050863",
+          "name": "미즈노사토 사와라 카누 전용 슬로프(水の郷さわら カヌー専用スロープ)",
+          "name_ja": "水の郷さわら カヌー専用スロープ",
+          "lat": 35.89662,
+          "lng": 140.50863,
+          "coordinate_type": "imagery_water_access",
+          "coordinate_source": "https://www.e-sawara.com/activity/canoe/",
+          "access": "마리나의 넓은 보트 슬로프 동쪽에 있는 좁은 후레아이 수로의 남쪽 끝 진수면입니다. 카누 승선장 POI와 두 항공사진을 대조했으며 본류 마리나 슬로프와 구별했습니다. 개인 카누 반입 가능, 대여 없음. 당일 종합안내소 신청·귀항 절차, 9시~17시(일몰이 빠르면 일몰까지), 무료·구명조끼 필수. 후레아이 수로에서 도네강 본류 진출 금지. 순환 수로는 상급자 또는 지도자 감독하 이용. 휴관·기상에 따른 이용 중단 확인.",
+          "personal_boat": "conditional",
+          "permission_note": "개인 카누 반입 가능, 대여 없음. 당일 종합안내소 신청·귀항 절차, 9시~17시(일몰이 빠르면 일몰까지), 무료·구명조끼 필수. 후레아이 수로에서 도네강 본류 진출 금지. 순환 수로는 상급자 또는 지도자 감독하 이용. 휴관·기상에 따른 이용 중단 확인.",
+          "uncertainty_m": 25,
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 25m). 수위에 따라 실제 입수선이 달라집니다.",
+          "imagery_checked": [
+            "Esri World Imagery",
+            "GSI seamlessphoto",
+            "GSI standard"
+          ],
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "마리나의 넓은 보트 슬로프 동쪽에 있는 좁은 후레아이 수로의 남쪽 끝 진수면입니다. 카누 승선장 POI와 두 항공사진을 대조했으며 본류 마리나 슬로프와 구별했습니다.",
+            "gsi_photo": "마리나의 넓은 보트 슬로프 동쪽에 있는 좁은 후레아이 수로의 남쪽 끝 진수면입니다. 카누 승선장 POI와 두 항공사진을 대조했으며 본류 마리나 슬로프와 구별했습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://www.e-sawara.com/activity/canoe/",
+            "https://map.yahoo.co.jp/v3/place/HpVl1FQ6E8Q",
+            "https://www.e-sawara.com/wp-content/uploads/2026/10/mizunosato-pamphlet_JN_EN.pdf"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing": {
+            "status": "documented_conditional",
+            "roles": [
+              "launch",
+              "landing"
+            ],
+            "label": "런칭·랜딩 · 조건부",
+            "facility_type": "카누 전용 슬로프",
+            "trip_note": "개인 카누 반입 가능, 대여 없음. 당일 종합안내소 신청·귀항 절차, 9시~17시(일몰이 빠르면 일몰까지), 무료·구명조끼 필수. 후레아이 수로에서 도네강 본류 진출 금지. 순환 수로는 상급자 또는 지도자 감독하 이용. 휴관·기상에 따른 이용 중단 확인.",
+            "source": "https://www.e-sawara.com/activity/canoe/",
+            "checked_at": "2026-12-01",
+            "verification": "운영사·관리기관 발착 안내와 두 항공사진의 물가 접근부 대조. 당일 개방·통행 상태와 수위는 출발 전에 확인하세요. 현장 답사는 하지 않았습니다."
+          }
+        }
+      ],
+      "sources": [
+        "https://www.e-sawara.com/activity/canoe/",
+        "https://map.yahoo.co.jp/v3/place/HpVl1FQ6E8Q",
+        "https://www.e-sawara.com/wp-content/uploads/2026/10/mizunosato-pamphlet_JN_EN.pdf"
+      ],
+      "checked_at": "2026-12-01",
+      "collection": "tokyo-personal-20261201"
+    },
+    {
+      "id": 142,
+      "region": "関東",
+      "region_ja": "関東",
+      "region_ko": "간토",
+      "region_label": "간토(関東)",
+      "waterbody": "에도가와강(江戸川)",
+      "waterbody_ja": "江戸川",
+      "research_status": "waterside_located",
+      "personal_boat": "conditional",
+      "permission_note": "국토교통성 안내상 개인 카누의 하천 이용은 별도 절차 불필요. 다수 인원 행사는 일시사용 신고 확인. 이 지점은 카누협회가 공개한 강안 진수 위치이며 공적으로 지정된 유료 슬로프가 아닙니다. 둔치 차량 진입·주차는 별도 규정 적용, 출입 통제·증수 시 이용하지 않습니다.",
+      "sites": [
+        {
+          "id": "tokyo-personal-20261201-357969153-1398907575",
+          "name": "가미카쓰시카교 강안 진수·회수점(上葛飾橋 乗艇場所)",
+          "name_ja": "上葛飾橋 乗艇場所",
+          "lat": 35.7969153,
+          "lng": 139.8907575,
+          "coordinate_type": "reported_water_access",
+          "coordinate_source": "https://canoe.main.jp/edogawa/",
+          "access": "협회 공개 지도 승선점의 동쪽 강안과 교량 아래 둔치 접근로를 두 항공사진에서 대조했습니다. 핀은 교량 하부 물가 권역이며 교량 차도·주차장을 뜻하지 않습니다. 국토교통성 안내상 개인 카누의 하천 이용은 별도 절차 불필요. 다수 인원 행사는 일시사용 신고 확인. 이 지점은 카누협회가 공개한 강안 진수 위치이며 공적으로 지정된 유료 슬로프가 아닙니다. 둔치 차량 진입·주차는 별도 규정 적용, 출입 통제·증수 시 이용하지 않습니다.",
+          "personal_boat": "conditional",
+          "permission_note": "국토교통성 안내상 개인 카누의 하천 이용은 별도 절차 불필요. 다수 인원 행사는 일시사용 신고 확인. 이 지점은 카누협회가 공개한 강안 진수 위치이며 공적으로 지정된 유료 슬로프가 아닙니다. 둔치 차량 진입·주차는 별도 규정 적용, 출입 통제·증수 시 이용하지 않습니다.",
+          "uncertainty_m": 40,
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 40m). 수위에 따라 실제 입수선이 달라집니다.",
+          "imagery_checked": [
+            "Esri World Imagery",
+            "GSI seamlessphoto",
+            "GSI standard"
+          ],
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "협회 공개 지도 승선점의 동쪽 강안과 교량 아래 둔치 접근로를 두 항공사진에서 대조했습니다. 핀은 교량 하부 물가 권역이며 교량 차도·주차장을 뜻하지 않습니다.",
+            "gsi_photo": "협회 공개 지도 승선점의 동쪽 강안과 교량 아래 둔치 접근로를 두 항공사진에서 대조했습니다. 핀은 교량 하부 물가 권역이며 교량 차도·주차장을 뜻하지 않습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://canoe.main.jp/edogawa/",
+            "https://www.ktr.mlit.go.jp/edogawa/edogawa00187.html",
+            "https://www.google.com/maps/d/kml?mid=15nRdDXsgxp4-M9gVGPPjyQ9JLzc&forcekml=1"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing_note": "협회 공개 발착 위치와 실제 항공사진 대조. 정부 지정 발착장 인증은 아님."
+        },
+        {
+          "id": "tokyo-personal-20261201-3584455-13988965",
+          "name": "미사토 무사시노선 철교 강안 진수·회수점(三郷・武蔵野線 乗艇場所)",
+          "name_ja": "三郷・武蔵野線 乗艇場所",
+          "lat": 35.84455,
+          "lng": 139.88965,
+          "coordinate_type": "reported_water_access",
+          "coordinate_source": "https://canoe.main.jp/edogawa/",
+          "access": "협회 공개 지도·실제 활동 설명의 무사시노선 철교를 대조했습니다. 서안 철교 바로 하류의 물가 계단 접근부이며 주차장 위치와 구별했습니다. 국토교통성 안내상 개인 카누의 하천 이용은 별도 절차 불필요. 다수 인원 행사는 일시사용 신고 확인. 이 지점은 카누협회가 공개한 강안 진수 위치이며 공적으로 지정된 유료 슬로프가 아닙니다. 둔치 차량 진입·주차는 별도 규정 적용, 출입 통제·증수 시 이용하지 않습니다.",
+          "personal_boat": "conditional",
+          "permission_note": "국토교통성 안내상 개인 카누의 하천 이용은 별도 절차 불필요. 다수 인원 행사는 일시사용 신고 확인. 이 지점은 카누협회가 공개한 강안 진수 위치이며 공적으로 지정된 유료 슬로프가 아닙니다. 둔치 차량 진입·주차는 별도 규정 적용, 출입 통제·증수 시 이용하지 않습니다.",
+          "uncertainty_m": 30,
+          "coordinate_note": "공개 발착 안내와 항공사진을 대조한 물가 접근 권역(약 30m). 수위에 따라 실제 입수선이 달라집니다.",
+          "imagery_checked": [
+            "Esri World Imagery",
+            "GSI seamlessphoto",
+            "GSI standard"
+          ],
+          "imagery_checked_at": "2026-12-01",
+          "imagery_capture_date": "unknown",
+          "evidence": {
+            "esri": "협회 공개 지도·실제 활동 설명의 무사시노선 철교를 대조했습니다. 서안 철교 바로 하류의 물가 계단 접근부이며 주차장 위치와 구별했습니다.",
+            "gsi_photo": "협회 공개 지도·실제 활동 설명의 무사시노선 철교를 대조했습니다. 서안 철교 바로 하류의 물가 계단 접근부이며 주차장 위치와 구별했습니다. 촬영 시점·수위 차이 있음.",
+            "general": "수역·진입도로·시설의 위치 관계 대조.",
+            "vworld": "일본 상세 항공사진 범위 밖으로 사용하지 않음."
+          },
+          "sources": [
+            "https://canoe.main.jp/edogawa/",
+            "https://www.ktr.mlit.go.jp/edogawa/edogawa00187.html",
+            "https://www.google.com/maps/d/kml?mid=15nRdDXsgxp4-M9gVGPPjyQ9JLzc&forcekml=1"
+          ],
+          "checked_at": "2026-12-01",
+          "collection": "tokyo-personal-20261201",
+          "launch_landing_note": "협회 공개 발착 위치와 실제 항공사진 대조. 정부 지정 발착장 인증은 아님."
+        }
+      ],
+      "sources": [
+        "https://canoe.main.jp/edogawa/",
+        "https://www.ktr.mlit.go.jp/edogawa/edogawa00187.html"
+      ],
+      "checked_at": "2026-12-01",
+      "collection": "tokyo-personal-20261201"
     }
   ],
   "method": "공개된 실제 발착 안내·GPS 기록과 Esri·일본 국토지리원 영상을 대조. 개인 반입 규정은 시설별 적용. 미확인·중단·제한 상태 별도 표기.",
   "counts": {
-    "waterbodies": 139,
-    "points": 158,
-    "waterside_waterbodies": 111,
+    "waterbodies": 142,
+    "points": 162,
+    "waterside_waterbodies": 114,
     "reference_waterbodies": 20,
     "unresolved_waterbodies": 8,
     "permission": {
-      "conditional": 41,
-      "unverified": 91,
+      "conditional": 45,
+      "unverified": 90,
       "allowed": 2,
       "suspended": 2,
       "restricted": 2,
@@ -5752,7 +6091,7 @@
     "https://tokyoflyfishing.com/fishery-ja/lake-ja/lake-chuzenji-ja/": "추젠지호 – 도치기현 닛코시 | Tokyo Fly Fishing & Country Club | 도쿄 플라이 낚시 & 컨트리 클럽(中禅寺湖 – 栃木県日光市 | Tokyo Fly Fishing & Country Club | 東京フライフィッシング＆カントリークラブ)",
     "https://mitakerc.net/info": "MRC 클럽 정보 및 지역 정보(MRCクラブの情報・地域の情報)",
     "https://www.j-rca.org/menu231/": "추천 필드 | 일본 레크리에이션 카누 협회 (JRCA)(おすすめのフィールド｜日本レクリエーショナルカヌー協会（JRCA）)",
-    "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html": "사무소로부터의 부탁 | 카메야마 · 카타쿠라 댐 관리 사무소 / 지바현(事務所からのお願い｜亀山・片倉ダム管理事務所／千葉県)",
+    "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html": "지바현 댐 관리사무소 진수 안내(千葉県 亀山・片倉ダム管理事務所)",
     "https://www.pref.kanagawa.jp/docs/u5r/cnt/f550/tabi-016.html": "미야가세 호반 원지 카누 체험 - 가나가와현 홈페이지(宮ヶ瀬湖畔園地カヌー体験 - 神奈川県ホームページ)",
     "https://shimacanoe.com/": "시마 카누를 만끽하는 야외 활동 | 카누 · SUP · 래프팅 · 캐니어닝이라면 시마호 카누와 SUP 시마 카누 블루 레이크(四万カヌーを満喫するアウトドアアクティビティー｜カヌー・SUP・ラフティング・キャニオニングなら四万湖カヌーとSUP 四万カヌーブルーレイク)",
     "https://samurai-member.com/%40shima-canoe": "404 오류 | SAMURAI MEMBER (사무라이 멤버)(404 エラー | SAMURAI MEMBER（サムライメンバー）)",
@@ -5968,7 +6307,13 @@
     "https://hokkaidowilds.org/water/lake-kussharo-steam-vents-canoeing": "실제 이용 후기 · Rob Thomson / HokkaidoWilds",
     "https://hokkaidowilds.org/water/lake-shikotsu-circumnavigation": "실제 이용 후기 · Rob Thomson / HokkaidoWilds",
     "https://kokoniikitai.com/domestic/koushinetsu-domestic/motosuko/2": "실제 이용 후기 · ここに行きたい！ · 필자 미표기",
-    "https://chacoco-sira-fukuro.hatenablog.com/entry/2025/08/17/200000": "실제 이용 후기 · chacoco_sira_fukuro"
+    "https://chacoco-sira-fukuro.hatenablog.com/entry/2025/08/17/200000": "실제 이용 후기 · chacoco_sira_fukuro",
+    "https://www.kanute.co.jp/activity/": "카누테 개인 보트 진수 안내(カヌーテ 自艇出艇)",
+    "https://www.e-sawara.com/activity/canoe/": "미즈노사토 사와라 카누 전용 수로 이용 안내(水の郷さわら カヌー乗り場)",
+    "https://canoe.main.jp/edogawa/": "가쓰시카구 카누협회 에도가와 발착 지도(葛飾区カヌー協会 江戸川)",
+    "https://www.ktr.mlit.go.jp/edogawa/edogawa00187.html": "국토교통성 에도가와 개인 카누 이용 안내(国土交通省 江戸川 カヌー利用)",
+    "https://www.pref.kanagawa.jp/osirase/0802/enjoy-sports/assets/files/cycle_tourism/01_routemap.pdf": "가나가와현 패들 스포츠 이용 안내(神奈川県 パドルスポーツ)",
+    "https://saiko-jiyuu.camp/page/facility": "사이호 자유 캠핑장 시설 안내(西湖 自由キャンプ場 施設紹介)"
   },
   "source_titles_original": {
     "https://www.town.teshikaga.hokkaido.jp/kurashi/soshikiichiran/kankyoseikatsuka/3/1/896.html": "屈斜路ウォータースポーツ交流公園／摩周湖 屈斜路湖 川湯温泉のまちてしかが ～ 弟子屈町公式ホームページ",
@@ -6012,7 +6357,7 @@
     "https://mitakerc.net/info": "MRCクラブの情報・地域の情報",
     "https://tamazon-canoe.shop-pro.jp/?mode=f1": "���̡�����åץ��ޥ���Ź�ޥ����ӥ�",
     "https://www.j-rca.org/menu231/": "おすすめのフィールド｜日本レクリエーショナルカヌー協会（JRCA）",
-    "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html": "事務所からのお願い｜亀山・片倉ダム管理事務所／千葉県",
+    "https://www.pref.chiba.lg.jp/d-kameyama/jimusyokaronoonegai.html": "千葉県 亀山・片倉ダム管理事務所",
     "https://www.pref.kanagawa.jp/docs/u5r/cnt/f550/tabi-016.html": "宮ヶ瀬湖畔園地カヌー体験 - 神奈川県ホームページ",
     "https://shimacanoe.com/": "四万カヌーを満喫するアウトドアアクティビティー｜カヌー・SUP・ラフティング・キャニオニングなら四万湖カヌーとSUP 四万カヌーブルーレイク",
     "https://samurai-member.com/%40shima-canoe": "404 エラー | SAMURAI MEMBER（サムライメンバー）",
@@ -6154,9 +6499,15 @@
     "https://yamap.com/activities/51249618": "屋久島・宮之浦岳-2026-09-21 / ニセコのカヤック・カヌー・パックラフトデータ | YAMAP / ヤマップ",
     "https://www.okinawastory.jp/spot/1058": "浦内川観光 | 沖縄観光情報WEBサイト おきなわ物語",
     "https://www.kagoshima-kankou.com/guide/53669": "池田湖カヤック体験（インストラクター付） | 観光スポット | 【公式】鹿児島県観光サイト かごしまの旅",
-    "https://canoetour-ikema.com/canoetour/": "宮良川マングローブカヌーアドベンチャー【約90分】 - 石垣島|マングローブツアーぱいぬ島観光"
+    "https://canoetour-ikema.com/canoetour/": "宮良川マングローブカヌーアドベンチャー【約90分】 - 石垣島|マングローブツアーぱいぬ島観光",
+    "https://www.kanute.co.jp/activity/": "カヌーテ 自艇出艇",
+    "https://www.e-sawara.com/activity/canoe/": "水の郷さわら カヌー乗り場",
+    "https://canoe.main.jp/edogawa/": "葛飾区カヌー協会 江戸川",
+    "https://www.ktr.mlit.go.jp/edogawa/edogawa00187.html": "国土交通省 江戸川 カヌー利用",
+    "https://www.pref.kanagawa.jp/osirase/0802/enjoy-sports/assets/files/cycle_tourism/01_routemap.pdf": "神奈川県 パドルスポーツ",
+    "https://saiko-jiyuu.camp/page/facility": "西湖 自由キャンプ場 施設紹介"
   },
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-12-01",
   "collections": [
     {
       "id": "japan-video-20261123",
@@ -6197,13 +6548,34 @@
           "reason": "발견한 영상만으로 카누 활동·발착 위치의 대응이 충분하지 않아 이번 등록에서 제외."
         }
       ]
+    },
+    {
+      "id": "tokyo-personal-20261201",
+      "date": "2026-12-01",
+      "new_waterbodies": 3,
+      "new_sites": 4,
+      "updated_waterbodies": [
+        38,
+        39,
+        61
+      ],
+      "duplicate_skipped": [
+        132
+      ],
+      "excluded": [
+        {
+          "name": "시로마루호(白丸湖)·구 나카가와(旧中川)",
+          "reason": "개인 반입과 실제 진수 접근 조건을 충분히 확인하지 못해 이번 추가에서 제외"
+        }
+      ],
+      "verification": "운영 공개 데이터 139수역158지점과 중복 대조. 관리기관·운영사 이용 안내, 카누협회 공개 발착 지도 및 Esri·GSI 항공사진·일반지도 대조. VWorld 상세영상 일본 범위 밖. 현장 미답사."
     }
   ],
   "launch_landing_review": {
-    "date": "2026-11-23",
-    "documented_sites": 14,
-    "waterbodies": 12,
-    "scope": "지정·관리형 발착장으로 확인한 14곳. 나머지 지점은 기존 조사 상태 유지. 당일 개방 여부·현장 안전 보증이 아님."
+    "date": "2026-12-01",
+    "documented_sites": 19,
+    "waterbodies": 17,
+    "scope": "관리기관·운영사가 안내한 발착시설 확인. 협회 공개 자연 강안 진수점은 별도 일반 물가 지점으로 표시하며 공식 지정 발착장 필터에는 포함하지 않음. 현장 답사·당일 개방 보증 아님."
   },
   "courses": [
     {
