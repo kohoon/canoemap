@@ -1,0 +1,6 @@
+.channel-subscribe{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0;padding:14px;border:1px solid #ead474;border-radius:12px;background:#fffbea;color:#243b34;box-sizing:border-box}
+.channel-subscribe strong{display:block;font:700 14px/1.45 sans-serif}.channel-subscribe span{display:block;margin-top:4px;font:400 12px/1.6 sans-serif;color:#586c64}
+a.channel-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:10px 14px;border-radius:10px;border:1px solid #b8cec5;background:#fff;color:#16594f!important;font:700 13px/1.4 sans-serif;text-decoration:none!important;white-space:normal;text-align:center}
+a.channel-add{background:#fee500;border-color:#e5cf00;color:#191600!important;flex:none}.channel-action:focus-visible{outline:3px solid #0d8074;outline-offset:3px}
+#messagePanel textarea{line-height:1.6}#messagePanel #messagePreview{background:#f4f8f6}#messagePanel #messageStatus{min-height:1.6em}.admin-nav{flex-wrap:wrap}
+@media(max-width:480px){.channel-subscribe{align-items:stretch;flex-direction:column}.channel-subscribe .channel-action{width:100%}#messagePanel .row>.primary,#messagePanel .row>a.secondary{width:100%;justify-content:center}#messagePanel .fields{grid-template-columns:minmax(0,1fr)}}

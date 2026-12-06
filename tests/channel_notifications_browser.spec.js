@@ -1,0 +1,73 @@
+const {test, expect, chromium} = require('@playwright/test');
+const http = require('http'), fs = require('fs'), path = require('path');
+const root = path.resolve(__dirname, '..');
+let server, base, browser;
+test.beforeAll(async () => {
+  server = http.createServer((req, res) => {
+    let file = path.resolve(root, '.' + new URL(req.url, 'http://localhost').pathname);
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!file.startsWith(root + '/') || !fs.existsSync(file)) return res.writeHead(404).end();
+    res.setHeader('Content-Type', file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8');
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  base = 'http://127.0.0.1:' + server.address().port;
+  browser = await chromium.launch({headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+});
+test.afterAll(async () => { await browser?.close(); await new Promise(r => server.close(r)); });
+for (const width of [1280, 390]) {
+  test('channel subscription and admin handoff at width ' + width, async () => {
+    test.setTimeout(90000);
+    const page = await browser.newPage({viewport: {width, height: 844}});
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    const notices = [{id: 1, title: '<img src=x onerror=alert(1)> 행사 안내', body: '12월 섬강 모임\n상세 안내입니다.', t: Date.now()}];
+    await page.route('**/notices', r => r.fulfill({json: notices}));
+    await page.route('**/admincheck', r => r.fulfill({json: {ok: true}}));
+    await page.route('**/suggest', r => r.fulfill({json: {ok: true, items: []}}));
+    await page.goto(base + '/', {waitUntil: 'domcontentloaded'});
+    await expect.poll(() => page.evaluate(() => typeof renderNotices)).toBe('function');
+    await page.evaluate(() => { hideGate(); openNotices(); });
+    const link = page.locator('#ntBody .channel-add');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', 'https://pf.kakao.com/_UjExmX/friend');
+    expect(await link.evaluate(e => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    expect(await link.evaluate(e => e.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    await page.evaluate(() => { localStorage.setItem('mc_user', JSON.stringify({uid: 'test-user', nick: '회원'})); });
+    await page.route('**/fav?*', r => r.fulfill({json: []}));
+    await page.route('**/courses?*', r => r.fulfill({json: []}));
+    await page.route('**/trips?*', r => r.fulfill({json: []}));
+    await page.route('**/profile?*', r => r.fulfill({json: {profile: {nick:'회원'}}}));
+    await page.evaluate(() => { closeNotices(); openMyPage(); });
+    await expect(page.locator('#myBody .channel-add')).toBeVisible();
+    expect(await page.locator('#myBody .channel-add').evaluate(e => e.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    await page.goto(base + '/admin/?tab=messages', {waitUntil: 'domcontentloaded'});
+    await expect(page.locator('#messagePanel')).toBeHidden();
+    await page.locator('#adminKey').fill('local-test-key');
+    await page.locator('#loginBtn').click();
+    await expect(page.locator('#messagePanel')).toBeVisible();
+    await expect(page.locator('#messageLoadStatus')).toHaveText('공지 1건');
+    await page.locator('#messageNotice').selectOption('0');
+    await expect(page.locator('#messageTitle')).toHaveValue(notices[0].title);
+    expect(await page.locator('#messagePanel img').count()).toBe(0);
+    await page.locator('#messageKind').selectOption('행사');
+    await expect(page.locator('#messagePreview')).toHaveValue('[카누맵 행사] ' + notices[0].title + '\n\n' + notices[0].body + '\n\nhttps://canoe.crowdbase.kr/');
+    await expect(page.locator('#messageCenter')).toHaveAttribute('href', 'https://business.kakao.com/space/10823632/channel/_UjExmX/messages/new');
+    expect(await page.locator('#messageCenter').evaluate(e => e.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    // Force clipboard denial: leave selectable preview instead of claiming success.
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async()=>{throw Error('denied');}}}));
+    await page.locator('#messageCopy').click();
+    await expect(page.locator('#messageStatus')).toContainText('자동 복사가 차단');
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async(text)=>{window.testCopied=text;}}}));
+    await page.locator('#messageCopy').click();
+    await expect(page.locator('#messageStatus')).toContainText('복사했습니다');
+    expect(await page.evaluate(() => window.testCopied)).toContain('12월 섬강 모임');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await expect(page.locator('#messageBody')).toHaveValue(notices[0].body);
+    await expect(page.locator('#messagePanel')).toBeVisible();
+    await page.screenshot({path: path.join(root, 'test-results/channel-admin-' + width + '.png'), fullPage:true});
+    await page.evaluate(() => document.getElementById('logoutBtn').click());
+    await expect(page.locator('#messagePanel')).toBeHidden();
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+}

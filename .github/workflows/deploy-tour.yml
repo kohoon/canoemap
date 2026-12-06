@@ -6,6 +6,8 @@ on:
     paths:
       - "tour/**"
       - "assets/expedition/**"
+      - "assets/channel-*.js"
+      - "assets/channel-*.css"
       - "protect_polygons.geojson"
       - "wlz.geojson"
       - "waterplay.geojson"
@@ -53,6 +55,7 @@ jobs:
           cp -R admin_dong "$RUNNER_TEMP/mycanoe-tour/"
           mkdir -p "$RUNNER_TEMP/mycanoe-tour/assets"
           cp -R assets/expedition "$RUNNER_TEMP/mycanoe-tour/assets/"
+          cp assets/channel-*.js assets/channel-*.css "$RUNNER_TEMP/mycanoe-tour/assets/"
 
       - name: Deploy Cloudflare Pages
         run: npx --yes wrangler pages deploy "$RUNNER_TEMP/mycanoe-tour" --project-name mycanoe-tour --branch main --commit-dirty=true

@@ -1,9 +1,11 @@
-const APP_CACHE = 'mycanoe-app-v21';
+const APP_CACHE = 'mycanoe-app-v22';
 const LEGACY_PACK_CACHE = 'mycanoe-offline-pack-v1';
 const PACK_CACHE_PREFIX = 'mycanoe-offline-pack-v2-';
 const ESRI_IMAGERY_HOST = 'server.arcgisonline.com';
 
 const APP_SHELL = [
+  '/assets/channel-notifications.js?v=20261206',
+  '/assets/channel-notifications.css?v=20261206',
   './',
   './index.html',
   './manifest.webmanifest',

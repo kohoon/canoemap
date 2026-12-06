@@ -32,6 +32,8 @@ h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}.lead{color:#
 @media(max-width:600px){.course-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.course-controls .field{flex-basis:100%}.course-controls .field:first-child{flex-basis:100%}.course-controls button{flex:1}.admin-nav button{flex:1;padding:9px 7px}.access-row{grid-template-columns:minmax(0,1fr)}.access-row .access-time{grid-column:1/-1}}
 @media(max-width:600px){.access-pager-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}.access-pager-controls button{padding-inline:6px;font-size:13px}.access-pager-controls input{padding-inline:6px;font-size:13px}}
 </style>
+<link rel="stylesheet" href="/assets/channel-notifications.css?v=20261206">
+<script src="/assets/channel-notifications.js?v=20261206"></script>
 </head>
 <body>
 <header><strong>🛶 카누맵 관리자</strong><a href="/">← 지도로 돌아가기</a></header>
@@ -39,7 +41,7 @@ h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}.lead{color:#
   <h1>카누맵 관리자</h1>
   <p class="lead">장소 제안, 회원 코스와 최근 접속 현황을 확인합니다.</p>
   <section class="panel" id="loginPanel"><h2>관리자 인증</h2><label class="field">관리자 키<input id="adminKey" type="password" autocomplete="off" placeholder="관리자 키"></label><div class="row" style="margin-top:14px"><button id="loginBtn" class="primary" type="button">관리자 화면 열기</button></div><div id="authMsg" role="status"></div></section>
-  <nav class="admin-nav" id="adminNav" aria-label="관리자 메뉴" hidden><button type="button" data-admin-tab="review" aria-selected="true">장소 제안</button><button type="button" data-admin-tab="courses" aria-selected="false">회원 코스</button><button type="button" data-admin-tab="access" aria-selected="false">최근 접속</button></nav>
+  <nav class="admin-nav" id="adminNav" aria-label="관리자 메뉴" hidden><button type="button" data-admin-tab="review" aria-selected="true">장소 제안</button><button type="button" data-admin-tab="courses" aria-selected="false">회원 코스</button><button type="button" data-admin-tab="access" aria-selected="false">최근 접속</button><button type="button" data-admin-tab="messages" aria-selected="false">공지·행사 발송</button></nav>
   <section id="reviewPanel" hidden>
     <div class="toolbar"><div><h2 style="margin:0">제안함</h2><small id="countText">불러오는 중…</small></div><div class="row"><div class="tabs"><button data-filter="pending" aria-pressed="true" type="button">검토 대기</button><button data-filter="all" aria-pressed="false" type="button">전체</button></div><button id="refreshBtn" class="secondary" type="button">새로고침</button><button id="logoutBtn" class="secondary" type="button">관리자 해제</button></div></div>
     <div id="list" aria-live="polite"></div><div id="listMsg" role="status"></div><button id="moreBtn" class="secondary" type="button" hidden>이전 제안 더 보기</button>
@@ -58,6 +60,21 @@ h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}.lead{color:#
     <div class="access-pager"><label class="access-pager-label" for="accessDay">조회 날짜</label><div class="access-pager-controls"><button class="secondary" id="accessPrev" type="button" aria-label="전날 접속 기록">← 전날</button><input id="accessDay" type="date"><button class="secondary" id="accessNext" type="button" aria-label="다음날 접속 기록">다음날 →</button></div></div>
     <div class="access-list" id="accessList" aria-live="polite"></div><div id="accessMsg" role="status"></div><button id="accessMore" class="secondary" type="button" hidden>이 날짜의 회원 더 보기</button>
   </section>
+  <section class="panel" id="messagePanel" hidden>
+    <div class="toolbar"><h2 style="margin:0">카카오톡 공지·행사</h2><a class="secondary" href="https://pf.kakao.com/_UjExmX" target="_blank" rel="noopener noreferrer">카누맵 채널 보기 ↗</a></div>
+    <p class="access-note">카누맵 채널을 추가한 친구에게 보내는 메시지입니다. 내용을 복사한 뒤 카카오 발송 화면에 붙여넣고, 대상·비용·예약 시간을 확인해 최종 발송합니다. 이 화면에서 복사하거나 카카오 화면을 열어도 메시지는 발송되지 않습니다.</p>
+    <div class="row"><label class="field" style="flex:1;min-width:0">등록된 공지 가져오기<select id="messageNotice"><option value="">직접 작성</option></select></label><button id="messageRefresh" class="secondary" type="button">공지 새로고침</button></div>
+    <div id="messageLoadStatus" class="course-note" role="status"></div>
+    <div class="fields">
+      <label class="field">종류<select id="messageKind"><option value="공지">공지</option><option value="행사">행사</option></select></label>
+      <label class="field">제목<input id="messageTitle" maxlength="80" autocomplete="off"></label>
+      <label class="field wide">내용<textarea id="messageBody" rows="6" maxlength="2000"></textarea></label>
+      <label class="field wide">복사할 메시지<textarea id="messagePreview" rows="8" readonly></textarea></label>
+    </div>
+    <div class="row"><button class="primary" id="messageCopy" type="button">메시지 복사</button><a class="secondary" id="messageCenter" href="https://business.kakao.com/space/10823632/channel/_UjExmX/messages/new" target="_blank" rel="noopener noreferrer">카카오 발송 화면 열기 ↗</a></div>
+    <p id="messageStatus" class="course-note" role="status" aria-live="polite"></p>
+    <p class="course-note">행사 홍보 등 광고성 내용은 카카오 발송 화면에서 광고성 메시지로 설정하고 수신거부 표시를 확인해 주세요. 작성 내용은 이 브라우저에 임시 저장됩니다.</p>
+  </section>
 </main>
 <script>
 const API='https://mycanoe-map.kohoon0140.workers.dev';
@@ -69,8 +86,8 @@ let accessLoaded=false,accessBusy=false,accessSheetBusy=false,accessOffset=0,acc
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function date(ms){const d=new Date(Number(ms));return Number.isNaN(d.getTime())?'':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});}
 async function api(body){const r=await fetch(API+'/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'요청 실패');return data;}
-async function login(value){$('authMsg').textContent='확인 중…';try{const r=await fetch(API+'/admincheck',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:value})});const d=await r.json();if(!r.ok||!d.ok)throw 0;key=value;localStorage.setItem('mc_admin',value);$('loginPanel').hidden=true;$('adminNav').hidden=false;showAdminTab('review');await load(true);}catch(e){$('authMsg').textContent='관리자 키를 확인해 주세요.';}}
-function showAdminTab(tab){$('reviewPanel').hidden=tab!=='review';$('coursePanel').hidden=tab!=='courses';$('accessPanel').hidden=tab!=='access';document.querySelectorAll('[data-admin-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.adminTab===tab)));if(tab==='courses'&&!courseSummary)loadCourses(true);if(tab==='access'&&!accessLoaded)loadAccess();}
+async function login(value){$('authMsg').textContent='확인 중…';try{const r=await fetch(API+'/admincheck',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:value})});const d=await r.json();if(!r.ok||!d.ok)throw 0;key=value;localStorage.setItem('mc_admin',value);$('loginPanel').hidden=true;$('adminNav').hidden=false;showAdminTab(new URLSearchParams(location.search).get('tab')==='messages'?'messages':'review');await load(true);}catch(e){$('authMsg').textContent='관리자 키를 확인해 주세요.';}}
+function showAdminTab(tab){$('messagePanel').hidden=tab!=='messages';if(tab==='messages'&&window.CanoemapChannelAdmin)CanoemapChannelAdmin.open();$('reviewPanel').hidden=tab!=='review';$('coursePanel').hidden=tab!=='courses';$('accessPanel').hidden=tab!=='access';document.querySelectorAll('[data-admin-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.adminTab===tab)));if(tab==='courses'&&!courseSummary)loadCourses(true);if(tab==='access'&&!accessLoaded)loadAccess();}
 function accessType(type){return type==='login'?'로그인':type==='paddling_visit'?'패들링 스쿨 방문':type==='visit'?'카누맵 방문':'접속';}
 function kstDay(){return new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);}
 function shiftDay(day,amount){const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+amount);return d.toISOString().slice(0,10);}
@@ -140,7 +157,7 @@ async function load(reset){if(busy)return;busy=true;$('listMsg').textContent='�
 async function review(article,action){if(busy)return;const id=article.dataset.id,x=items.find(v=>v.id===id);if(!x)return;const val=name=>article.querySelector('[data-field="'+name+'"]')?.value||'';const name=val('name').trim();if(action==='approve'&&!name){$('listMsg').textContent='게시할 장소 이름을 입력해 주세요.';return;}if(!confirm(action==='approve'?'이 제안을 지도에 반영할까요?':'이 제안을 반려할까요?'))return;
   busy=true;article.querySelectorAll('button').forEach(b=>b.disabled=true);$('listMsg').textContent='처리 중…';try{const d=await api({action,adminKey:key,suggestionId:id,name,kind:val('kind'),type:val('type'),lat:val('lat'),lng:val('lng'),note:val('note'),reviewNote:val('reviewNote')});Object.assign(x,d.item);render();$('listMsg').textContent=action==='approve'?'승인했습니다. 지도에서 새로고침하면 반영된 장소를 볼 수 있습니다.':'반려했습니다.';}catch(e){$('listMsg').textContent='처리하지 못했습니다: '+e.message;article.querySelectorAll('button').forEach(b=>b.disabled=false);}finally{busy=false;}}
 $('loginBtn').onclick=()=>login($('adminKey').value.trim());$('adminKey').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click();};$('refreshBtn').onclick=()=>load(true);$('moreBtn').onclick=()=>load(false);
-$('logoutBtn').onclick=()=>{key='';localStorage.removeItem('mc_admin');items=[];cursor='';courseItems=[];courseSummary=null;courseOwners=[];coursePending=false;accessLoaded=false;accessRows=[];accessDay='';accessNext=null;accessOffset=0;$('courseList').replaceChildren();$('courseOwners').replaceChildren();$('courseSummary').replaceChildren();$('accessList').replaceChildren();$('accessSheet').hidden=true;$('accessSheet').removeAttribute('href');$('reviewPanel').hidden=true;$('coursePanel').hidden=true;$('accessPanel').hidden=true;$('adminNav').hidden=true;$('loginPanel').hidden=false;$('adminKey').value='';$('authMsg').textContent='관리자 인증이 해제됐습니다.';};
+$('logoutBtn').onclick=()=>{key='';localStorage.removeItem('mc_admin');items=[];cursor='';courseItems=[];courseSummary=null;courseOwners=[];coursePending=false;accessLoaded=false;accessRows=[];accessDay='';accessNext=null;accessOffset=0;$('courseList').replaceChildren();$('courseOwners').replaceChildren();$('courseSummary').replaceChildren();$('accessList').replaceChildren();$('accessSheet').hidden=true;$('accessSheet').removeAttribute('href');$('reviewPanel').hidden=true;$('coursePanel').hidden=true;$('accessPanel').hidden=true;$('messagePanel').hidden=true;$('adminNav').hidden=true;$('loginPanel').hidden=false;$('adminKey').value='';$('authMsg').textContent='관리자 인증이 해제됐습니다.';};
 document.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>showAdminTab(b.dataset.adminTab));
 $('courseRefresh').onclick=()=>loadCourses(true);$('courseMore').onclick=()=>loadCourses(false);$('courseScope').onchange=()=>loadCourses(true);$('courseSearchBtn').onclick=()=>loadCourses(true);$('courseSearch').onkeydown=e=>{if(e.key==='Enter')loadCourses(true);};
 $('accessRefresh').onclick=()=>loadAccess();$('accessMore').onclick=()=>loadAccess(true);
@@ -152,5 +169,6 @@ $('list').onchange=e=>{if(e.target.matches('[data-field="kind"]'))e.target.close
 $('list').onclick=e=>{const btn=e.target.closest('[data-action]');if(btn)review(btn.closest('.card'),btn.dataset.action);};
 const saved=localStorage.getItem('mc_admin');if(saved)login(saved);
 </script>
+<script src="/assets/channel-admin.js?v=20261206"></script>
 </body>
 </html>

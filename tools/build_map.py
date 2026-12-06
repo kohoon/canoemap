@@ -988,6 +988,8 @@ __GTAG__
   .combined-input{display:flex;gap:7px}.combined-input input{min-width:0;flex:1}.combined-input button{padding:0 12px}
   #combinedMsg{font:13px/1.5 sans-serif;color:#b54732;margin-top:7px}#combinedShow:disabled{opacity:.45}
 </style>
+<link rel="stylesheet" href="/assets/channel-notifications.css?v=20261206">
+<script src="/assets/channel-notifications.js?v=20261206"></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem('mc_user')||localStorage.getItem('mc_withdrawn_v1')==='1')document.body.classList.add('member-blocked');}catch(e){}</script>
@@ -3722,6 +3724,7 @@ function openMyPage(initialTab){ const u=getUser(); if(!u||!u.uid) return;
     const nickAvailableAt=+p.nickChangeAvailableAt||0, nickLocked=nickAvailableAt>Date.now();
     shell('<div class="my-profile"><div class="my-avatar">'+pmEsc((u.nick||'회').charAt(0))+'</div><div><b>'+pmEsc(u.nick||'회원')+'</b><span>카카오 계정 연결됨 · '+(isAdmin()?'관리자':'일반회원')+'</span></div></div>'
       +'<div class="my-section-title">기본정보</div><div class="my-info-row"><span>가입일</span><b>'+dateText(p.t)+'</b></div><div class="my-info-row"><span>닉네임</span><div class="my-nick-value"><b>'+pmEsc(u.nick||'회원')+'</b><button id="myNickEdit" class="my-icon-btn"'+(nickLocked?' disabled':'')+'>변경</button></div></div><p class="my-nick-note">'+(nickLocked?'다음 변경 가능: '+dateText(nickAvailableAt)+' (마지막 변경 후 14일)':'닉네임은 변경 후 14일이 지나야 다시 바꿀 수 있습니다.')+'</p><form id="myNickForm" class="my-nick-form" hidden><input id="myNickInput" type="text" minlength="2" maxlength="20" autocomplete="nickname" aria-label="새 닉네임" placeholder="새 닉네임 (2~20자)"><button class="my-icon-btn" type="submit">저장</button><button id="myNickCancel" class="my-icon-btn" type="button">취소</button></form><p id="myNickError" class="my-nick-error" role="status"></p><div class="my-info-row"><span>카누맵 사용 방법</span><button id="myTutorial" class="my-icon-btn">튜토리얼 다시보기</button></div>'
+      +CanoemapChannel.subscribeCard()
       +'<div class="my-section-title">활동통계</div><div class="my-stats"><div class="my-stat"><b>'+_favList.length+'</b><span>즐겨찾기</span></div><div class="my-stat"><b>'+state.mine.length+'</b><span>내 코스</span></div>'
       +'<div class="my-stat"><b>'+state.trips.length+'</b><span>패들링</span></div><div class="my-stat"><b>'+km.toFixed(1)+'</b><span>실측 km</span></div></div>'
       +(state.trips.length?'<div class="my-info-row"><span>누적 시간</span><b>'+durText(sec)+'</b></div>':'')
@@ -6584,14 +6587,15 @@ function markNoticesSeen(){ const top=(_notices||[]).reduce(function(m,n){ retur
   try{ localStorage.setItem('mc_notice_seen',String(top)); }catch(e){} updateNoticeBadge(); }
 async function openNotices(){
   _newsTab('notice');
-  document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3><div class="tm-empty">불러오는 중…</div>';
+  document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3>'+CanoemapChannel.subscribeCard()+'<div class="tm-empty">불러오는 중…</div>';
   gaEvent('notice_open');
   try{ const r=await fetch(napi()); _notices=(await r.json())||[]; renderNotices(_notices); markNoticesSeen(); }
-  catch(e){ document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3><div class="tm-empty">불러오지 못했어요</div>'; }
+  catch(e){ document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3>'+CanoemapChannel.subscribeCard()+'<div class="tm-empty">불러오지 못했어요</div>'; }
 }
 let _editingNotice=null;
 function renderNotices(list){
-  let h='<h3>📢 공지사항</h3>';
+  let h='<h3>📢 공지사항</h3>'+CanoemapChannel.subscribeCard();
+  if(isAdmin())h+='<p><a class="channel-action" href="/admin/?tab=messages" target="_blank" rel="noopener noreferrer">카카오톡 발송 준비 ↗</a></p>';
   if(isAdmin()){
     const ed=_editingNotice?(list||[]).find(function(n){return String(n.id)===String(_editingNotice);}):null;
     const tv=ed?pmEsc(ed.title||'').replace(/"/g,'&quot;'):'';

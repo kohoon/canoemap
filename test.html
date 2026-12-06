@@ -641,6 +641,8 @@
   .combined-input{display:flex;gap:7px}.combined-input input{min-width:0;flex:1}.combined-input button{padding:0 12px}
   #combinedMsg{font:13px/1.5 sans-serif;color:#b54732;margin-top:7px}#combinedShow:disabled{opacity:.45}
 </style>
+<link rel="stylesheet" href="/assets/channel-notifications.css?v=20261206">
+<script src="/assets/channel-notifications.js?v=20261206"></script>
 </head>
 <body>
 <div id="map"></div>
@@ -5710,14 +5712,15 @@ function markNoticesSeen(){ const top=(_notices||[]).reduce(function(m,n){ retur
   try{ localStorage.setItem('mc_notice_seen',String(top)); }catch(e){} updateNoticeBadge(); }
 async function openNotices(){
   document.getElementById('noticeModal').classList.add('open');
-  document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3><div class="tm-empty">불러오는 중…</div>';
+  document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3>'+CanoemapChannel.subscribeCard()+'<div class="tm-empty">불러오는 중…</div>';
   gaEvent('notice_open');
   try{ const r=await fetch(napi()); _notices=(await r.json())||[]; renderNotices(_notices); markNoticesSeen(); }
-  catch(e){ document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3><div class="tm-empty">불러오지 못했어요</div>'; }
+  catch(e){ document.getElementById('ntBody').innerHTML='<h3>📢 공지사항</h3>'+CanoemapChannel.subscribeCard()+'<div class="tm-empty">불러오지 못했어요</div>'; }
 }
 let _editingNotice=null;
 function renderNotices(list){
-  let h='<h3>📢 공지사항</h3>';
+  let h='<h3>📢 공지사항</h3>'+CanoemapChannel.subscribeCard();
+  if(isAdmin())h+='<p><a class="channel-action" href="/admin/?tab=messages" target="_blank" rel="noopener noreferrer">카카오톡 발송 준비 ↗</a></p>';
   if(isAdmin()){
     const ed=_editingNotice?(list||[]).find(function(n){return String(n.id)===String(_editingNotice);}):null;
     const tv=ed?pmEsc(ed.title||'').replace(/"/g,'&quot;'):'';
