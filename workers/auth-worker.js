@@ -1,3 +1,5 @@
+import { CHANNEL_WELCOME_VERSION } from './channel-welcome-state.mjs';
+export { ChannelWelcomeState } from './channel-welcome-state.mjs';
 import { notifyNewMember } from './signup-notification.mjs';
 import { renderRoutePreview } from './route-preview-png.mjs';
 import { placeShareHtml } from './place-share.mjs';
@@ -772,6 +774,34 @@ export default {
         total: rows.length, items: rows.slice(offset, offset + limit), nextOffset: offset + limit < rows.length ? offset + limit : null });
     }
 
+    // Account-wide, one-time invitation. The DO serializes claims across devices/regions.
+    if (url.pathname.endsWith("/channel-welcome")) {
+      const origin = req.headers.get("Origin") || "";
+      const headers = { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Content-Type": "application/json", "Cache-Control": "no-store" };
+      const J = (data, status = 200) => new Response(JSON.stringify(data), {status, headers});
+      if (!origin || !_allowedOrigin(req, env)) return J({ok: false, error: "forbidden-origin"}, 403);
+      if (req.method === "OPTIONS") return new Response(null, {headers});
+      if (req.method !== "POST") return J({ok: false, error: "method"}, 405);
+      let b; try { b = await req.json(); } catch (_) { return J({ok: false, error: "bad-json"}, 400); }
+      const uid = String(b && b.id || "").slice(0, 40);
+      if (!uid || !(await _tokOk(env, uid, b && b.tok))) return J({ok: false, error: "relogin"}, 401);
+      const member = await _memberGet(env, uid);
+      if (!memberRecordIsActive(member)) return J({ok: false, error: "inactive-member"}, 403);
+      // New registrations after launch already have an onboarding flow; this campaign is for existing members.
+      if (Number(member.channelWelcomeVersion) >= CHANNEL_WELCOME_VERSION) return J({ok: true, show: false});
+      if (!env.CHANNEL_WELCOME) return J({ok: false, error: "welcome-store-unavailable"}, 503);
+      const ip = req.headers.get("CF-Connecting-IP") || "0";
+      if (await _rateLimited(env, "channel_welcome_" + await _uidHash(env, uid), ip, 10)) return J({ok: false, error: "rate-limit"}, 429);
+      try {
+        const account = await _memberId(env, uid);
+        const object = env.CHANNEL_WELCOME.get(env.CHANNEL_WELCOME.idFromName("channel-welcome|" + account));
+        const response = await object.fetch(new Request("https://welcome.internal/claim", {method: "POST"}));
+        if (!response.ok) return J({ok: false, error: "welcome-store-unavailable"}, 503);
+        const result = await response.json();
+        return J({ok: true, show: result.show === true, version: CHANNEL_WELCOME_VERSION});
+      } catch (_) { return J({ok: false, error: "welcome-store-unavailable"}, 503); }
+    }
+
     // 0-1d) 명시적 회원가입/회원상태. 원본 카카오 ID는 KV 키·회원 레코드에 저장하지 않는다.
     if (url.pathname.endsWith("/profile")) {
       const origin = req.headers.get("Origin") || "*";
@@ -877,6 +907,7 @@ export default {
           v: 1, memberId, status: "active", nick,
           joinedAt: (current && Number(current.joinedAt)) || now,
           consentAt: now, termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION,
+          channelWelcomeVersion: CHANNEL_WELCOME_VERSION,
           mypageTourSeen: 0, onboardingVersion: 0, onboardingStatus: "pending",
           loginCount: Math.max(0, Number(current && current.loginCount) || 0),
           visitCount: Math.max(0, Number(current && current.visitCount) || 0), updatedAt: now,

@@ -82,6 +82,9 @@ jobs:
       - name: Verify public place and course map cards
         run: node tests/test_public_map_shares.mjs
 
+      - name: Verify account-wide channel invitation
+        run: node tests/test_channel_welcome_worker.mjs
+
       - name: Deploy Cloudflare Worker
         run: npx --yes wrangler deploy --config wrangler.toml
         env:

@@ -15,3 +15,12 @@ KAKAO_REST_KEY = "75762a42634f319b1187427cc00e2b37"
 [[kv_namespaces]]
 binding = "PLACES"
 id = "fa39499b8c8346408f24fd07a323d9e0"
+
+# Strict once-per-account display, including concurrent logins on different devices.
+[[durable_objects.bindings]]
+name = "CHANNEL_WELCOME"
+class_name = "ChannelWelcomeState"
+
+[[migrations]]
+tag = "channel-welcome-v1"
+new_sqlite_classes = ["ChannelWelcomeState"]

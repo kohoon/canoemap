@@ -990,6 +990,8 @@ __GTAG__
 </style>
 <link rel="stylesheet" href="/assets/channel-notifications.css?v=20261206">
 <script src="/assets/channel-notifications.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/channel-welcome.css?v=20261206">
+<script src="/assets/channel-welcome.js?v=20261206"></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem('mc_user')||localStorage.getItem('mc_withdrawn_v1')==='1')document.body.classList.add('member-blocked');}catch(e){}</script>
@@ -1309,7 +1311,7 @@ function ensureAppProfile(){
       const d=await r.json();
       if(r.status===403&&d.error==='withdrawn-member'){rememberWithdrawal();setUser(null);setTimeout(_resetCourseViewerState,0);_appProfile=null;showMemberBlock('withdrawn');return false;}
       if(!r.ok){showMemberBlock('error');return false;}
-      if(d.profile&&d.profile.nick){ clearWithdrawal();hideMemberBlock();_appProfile=d.profile; u.nick=d.profile.nick; setUser(u); _receiveServerLegendPrefs(d.profile.legendPrefs); _receiveServerCourseHidden(d.profile.courseHiddenIds); if(window.gtag&&d.profile.memberId)gtag('set',{user_id:d.profile.memberId}); renderAuth(); logVisit(); showNewMemberTutorial(d.profile); scheduleRecentAdditions(); return true; }
+      if(d.profile&&d.profile.nick){ clearWithdrawal();hideMemberBlock();_appProfile=d.profile; u.nick=d.profile.nick; setUser(u); _receiveServerLegendPrefs(d.profile.legendPrefs); _receiveServerCourseHidden(d.profile.courseHiddenIds); if(window.gtag&&d.profile.memberId)gtag('set',{user_id:d.profile.memberId}); renderAuth(); logVisit(); showNewMemberTutorial(d.profile); CanoemapChannelWelcome.schedule(u,d.profile,WORKER_URL); scheduleRecentAdditions(); return true; }
       hideMemberBlock();return await openNicknameModal(u,d.suggestedNick||'');
     }catch(e){ _profilePromise=null; showMemberBlock('error'); return false; }
   })();
@@ -1323,7 +1325,7 @@ function openNicknameModal(u,suggestedNick){ return new Promise(function(resolve
     ok.disabled=true; msg.style.color='#778'; msg.textContent='확인 중…';
     try{ const r=await fetch(WORKER_URL.replace(/\/+$/,'')+'/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:u.uid,tok:u.tok||'',nick:nick,termsAgreed:true,privacyAgreed:true,dev:devType()})});
       const d=await r.json().catch(function(){return {};});
-      if(r.ok&&d.profile){ clearWithdrawal();hideMemberBlock();_appProfile=d.profile; u.nick=d.profile.nick; setUser(u); _receiveServerLegendPrefs(d.profile.legendPrefs); _receiveServerCourseHidden(d.profile.courseHiddenIds); if(window.gtag&&d.profile.memberId)gtag('set',{user_id:d.profile.memberId}); m.classList.remove('open'); renderAuth(); logVisit(); showNewMemberTutorial(d.profile); scheduleRecentAdditions(); resolve(true); }
+      if(r.ok&&d.profile){ clearWithdrawal();hideMemberBlock();_appProfile=d.profile; u.nick=d.profile.nick; setUser(u); _receiveServerLegendPrefs(d.profile.legendPrefs); _receiveServerCourseHidden(d.profile.courseHiddenIds); if(window.gtag&&d.profile.memberId)gtag('set',{user_id:d.profile.memberId}); m.classList.remove('open'); renderAuth(); logVisit(); showNewMemberTutorial(d.profile); CanoemapChannelWelcome.schedule(u,d.profile,WORKER_URL); scheduleRecentAdditions(); resolve(true); }
       else if(r.status===403&&d.error==='withdrawn-member'){m.classList.remove('open');rememberWithdrawal();setUser(null);showMemberBlock('withdrawn');resolve(false);}
       else { msg.style.color='#e53935'; msg.textContent=r.status===409?'이미 사용 중인 닉네임입니다':(r.status===401?'다시 로그인해 주세요':'한글·영문·숫자와 공백, . _ - 만 사용할 수 있습니다'); }
     }catch(e){ msg.style.color='#e53935'; msg.textContent='저장하지 못했습니다. 다시 시도하세요'; }
@@ -6566,7 +6568,9 @@ async function openRecentAdditions(auto){
     gaEvent('recent_additions_open',{automatic:auto?1:0,courses:courses.length,places:places.length});
   }catch(e){if(!auto)box.innerHTML='<h3>최근 추가된 곳들</h3><div class="recent-empty">목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</div>';}
 }
+window.addEventListener('canoemap:channel-welcome-finished',scheduleRecentAdditions);
 function scheduleRecentAdditions(){
+  if(window.CanoemapChannelWelcome&&CanoemapChannelWelcome.pending())return;
   if(TOUR_MODE||_mapUrlOwnsView()||_recentAutoPending)return;
   const u=getUser();if(!u||!u.uid)return;
   const key='mc_recent_session_'+String((_appProfile&&_appProfile.memberId)||u.uid).slice(0,40);

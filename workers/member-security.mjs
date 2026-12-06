@@ -43,6 +43,7 @@ export function memberProfile(member) {
     nickChangeAvailableAt: member.nickChangedAt ? Number(member.nickChangedAt) + NICK_CHANGE_INTERVAL_MS : 0,
     t: Number(member.joinedAt) || 0,
     mypageTourSeen: Number(member.mypageTourSeen) || 0,
+    channelWelcomeVersion: Math.max(0, Number(member.channelWelcomeVersion) || 0),
     onboardingVersion,
     onboardingStatus: String(member.onboardingStatus || ""),
     legendPrefs: normalizeLegendPrefs(member.legendPrefs),
