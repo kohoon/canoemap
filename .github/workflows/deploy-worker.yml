@@ -56,6 +56,11 @@ jobs:
       - name: Verify static course waypoint overrides
         run: node tests/test_course_waypoints_worker.mjs
 
+      - name: Verify detail view history
+        run: |
+          node tests/test_view_history.mjs
+          node tests/test_view_history_client.mjs
+
       - name: Verify daily admin access log
         run: node tests/test_admin_access_worker.mjs
 

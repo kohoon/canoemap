@@ -921,6 +921,28 @@ function logVisit(){   // 접속(자동로그인 재접속)마다 기록 → Wor
       body:JSON.stringify({id:u.uid, tok:u.tok||'', nick:u.nick||'', type:'visit', dev:devType()})}).catch(function(){});
   }catch(e){}
 }
+// Detail views only; no hover, map movement, or device GPS is collected here.
+const _detailViewSeen=new Map();
+let _detailVisitorId='';
+function logDetailView(type,targetId,name,point){
+  try{
+    if(adminKey())return;
+    const u=getUser(),identity=u&&u.uid?'m:'+u.uid:'anonymous';
+    const dedup=identity+'|'+type+'|'+targetId,now=Date.now();
+    if(now-(_detailViewSeen.get(dedup)||0)<600000)return;
+    if(!_detailVisitorId){
+      let saved=null;try{saved=JSON.parse(localStorage.getItem('mc_view_visitor')||'null');}catch(e){}
+      if(saved&&/^[a-zA-Z0-9-]{16,80}$/.test(saved.id)&&now-saved.at<30*86400000)_detailVisitorId=saved.id;
+      else{_detailVisitorId=crypto.randomUUID();try{localStorage.setItem('mc_view_visitor',JSON.stringify({id:_detailVisitorId,at:now}));}catch(e){}}
+    }
+    const body={type:type,targetId:String(targetId),name:name||'',visitorId:_detailVisitorId,device:devType()==='모바일'?'mobile':'pc'};
+    if(u&&u.uid){body.id=u.uid;body.tok=u.tok||'';}
+    if(point){body.lat=point.lat;body.lng=point.lng;}
+    _detailViewSeen.set(dedup,now);
+    fetch(WORKER_URL.replace(/\/+$/,'')+'/view-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true})
+      .then(function(r){if(!r.ok)_detailViewSeen.delete(dedup);}).catch(function(){_detailViewSeen.delete(dedup);});
+  }catch(e){}
+}
 let _profilePromise=null;
 let _appProfile=null;
 function ensureAppProfile(){
@@ -2275,6 +2297,7 @@ let _pmPlace=null,_pmSlug=null;
 function openPlaceModal(pl){
   if(pl&&pl.cat==='런칭/랜딩 후보지'&&!isAdmin()) return;
   _pmPlace=pl; _pmSlug=placeSlug(pl.lat,pl.lng);
+  if(pl.cat==='런칭/랜딩')logDetailView('place',pl.id!=null?String(pl.id):_pmSlug,pl.name,pl);
   _pmTarget=_pmSlug; _pmKind='p'; _pmName=pl.name||'장소'; _pmLL=[pl.lat,pl.lng];
   document.getElementById('pmTitle').textContent=(pl.name||'장소');
   renderPmCat(pl);
@@ -2370,6 +2393,7 @@ function _canEditCourse(course, shareId){
 }
 function openCourseComments(key,course,shareId){
   course=normalizeExpedition(course||{},shareId);
+  if(shareId)logDetailView('course',String(shareId),course.name);
   _courseInfoCourse=course; _courseInfoOpen=false;
   const name=course.name||'코스', km=course.km||0;
   _pmPlace={name:name}; _pmSlug=key;

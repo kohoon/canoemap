@@ -25,6 +25,7 @@ import { applyCourseCorrection, coursePreviewVersionIsCurrent } from "./course-c
 import { EXPEDITIONS, EXPEDITION_STICKERS, expeditionNumber, normalizeExpedition, isSoyangTraverseCourse } from "./expedition.mjs";
 import { STATIC_COURSE_SHARE } from "./static-course-share.mjs";
 import { accessDayWindow, appendMemberAccess, dailyMemberAccess, groupMemberAccess } from "./access-history.mjs";
+import { handleViewHistory } from "./view-history.mjs";
 import { handleDiaryApi } from "./diary-api.mjs";
 
 // 배포에 포함된 전체 경로 JPEG. KV 미리보기가 없는 기존 공개 코스의 공유 카드에 사용한다.
@@ -409,6 +410,12 @@ async function _matchKakaoPlace(env, name, lat, lng) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    const viewResponse = await handleViewHistory(req, env, {
+      allowed: _allowedOrigin, rateLimited: _rateLimited, safeEqual: _safeEqual,
+      tokenOk: _tokOk, memberGet: _memberGet, active: memberRecordIsActive,
+      memberKey: _memberStorageKey, hmac: (secret, value) => _hmacHex(value, secret),
+    });
+    if (viewResponse) return viewResponse;
     const REDIRECT = url.origin + url.pathname;   // = 카카오에 등록할 Redirect URI
     const code = url.searchParams.get("code");
     const back = (() => {

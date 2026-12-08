@@ -920,7 +920,7 @@
     <h3>카누맵 회원가입</h3>
     <p class="signup-lead">카누맵에서 사용할 사용자명과 필수 동의를 확인해 주세요</p>
     <input id="nickInput" type="text" maxlength="20" autocomplete="nickname" aria-label="카누맵 사용자명" placeholder="사용자명 (2~20자)">
-    <div class="signup-info"><b>수집·보관 정보 · 시행일 2026-09-30</b>카카오 로그인 식별자의 서버 가명값, 앱 닉네임, 가입·최근 접속 시각, 로그인·접속 횟수, 모바일/PC 구분을 서비스 운영과 보안 목적으로 보관합니다. 투어 기록을 시작하면 정확한 GPS 이동경로·기록 시각·이동거리도 계정에 연결해 저장합니다. 투어 기록은 기본 비공개이며 직접 공유한 경우에만 다른 이용자에게 보입니다. 내 기록에서 공유 해제·삭제할 수 있습니다. 이메일·전화번호는 회원정보로 수집하지 않습니다. 탈퇴 시 닉네임과 최근 기기정보를 제거하고 가명 집계만 보존합니다. 동의를 거부할 수 있으나 회원 기능은 이용할 수 없습니다.</div>
+    <div class="signup-info"><b>수집·보관 정보 · 시행일 2026-09-30</b>카카오 로그인 식별자의 서버 가명값, 앱 닉네임, 가입·최근 접속 시각, 로그인·접속 횟수, 모바일/PC 구분을 서비스 운영과 보안 목적으로 보관합니다. 코스·런칭/랜딩지 상세 조회 항목과 시각은 운영 분석을 위해 회원 가명번호 또는 비로그인 브라우저 가명값으로 연결해 최대 31일 보관하며 관리자만 열람합니다. 비로그인 브라우저 식별자는 30일마다 갱신합니다. 투어 기록을 시작하면 정확한 GPS 이동경로·기록 시각·이동거리도 계정에 연결해 저장합니다. 투어 기록은 기본 비공개이며 직접 공유한 경우에만 다른 이용자에게 보입니다. 내 기록에서 공유 해제·삭제할 수 있습니다. 이메일·전화번호는 회원정보로 수집하지 않습니다. 탈퇴 시 닉네임과 최근 기기정보를 제거하고 가명 집계만 보존합니다. 동의를 거부할 수 있으나 회원 기능은 이용할 수 없습니다.</div>
     <label class="signup-consent"><input id="termsAgree" type="checkbox"><span><b>[필수] 서비스 이용 동의</b><br>지도 정보는 참고용이며 현장 안전과 법규 확인 책임은 이용자에게 있습니다.</span></label>
     <label class="signup-consent"><input id="privacyAgree" type="checkbox"><span><b>[필수] 개인정보 수집·이용 동의</b><br>위 항목을 회원 탈퇴 시까지 보관하며, 접속 통계의 가명 집계는 운영 분석 목적으로 보존합니다.</span></label>
     <div class="auth-row"><button class="auth-ok" id="nickOk">동의하고 가입</button></div>
@@ -1126,6 +1126,28 @@ function logVisit(){   // 접속(자동로그인 재접속)마다 기록 → Wor
     const u=getUser(); if(!u||!u.uid) return;
     fetch(WORKER_URL.replace(/\/+$/,'')+'/log',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({id:u.uid, tok:u.tok||'', nick:u.nick||'', type:'visit', dev:devType()})}).catch(function(){});
+  }catch(e){}
+}
+// Detail views only; no hover, map movement, or device GPS is collected here.
+const _detailViewSeen=new Map();
+let _detailVisitorId='';
+function logDetailView(type,targetId,name,point){
+  try{
+    if(adminKey())return;
+    const u=getUser(),identity=u&&u.uid?'m:'+u.uid:'anonymous';
+    const dedup=identity+'|'+type+'|'+targetId,now=Date.now();
+    if(now-(_detailViewSeen.get(dedup)||0)<600000)return;
+    if(!_detailVisitorId){
+      let saved=null;try{saved=JSON.parse(localStorage.getItem('mc_view_visitor')||'null');}catch(e){}
+      if(saved&&/^[a-zA-Z0-9-]{16,80}$/.test(saved.id)&&now-saved.at<30*86400000)_detailVisitorId=saved.id;
+      else{_detailVisitorId=crypto.randomUUID();try{localStorage.setItem('mc_view_visitor',JSON.stringify({id:_detailVisitorId,at:now}));}catch(e){}}
+    }
+    const body={type:type,targetId:String(targetId),name:name||'',visitorId:_detailVisitorId,device:devType()==='모바일'?'mobile':'pc'};
+    if(u&&u.uid){body.id=u.uid;body.tok=u.tok||'';}
+    if(point){body.lat=point.lat;body.lng=point.lng;}
+    _detailViewSeen.set(dedup,now);
+    fetch(WORKER_URL.replace(/\/+$/,'')+'/view-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true})
+      .then(function(r){if(!r.ok)_detailViewSeen.delete(dedup);}).catch(function(){_detailViewSeen.delete(dedup);});
   }catch(e){}
 }
 let _profilePromise=null;
@@ -2715,6 +2737,7 @@ function openPlaceModal(pl){
   if(pl&&pl.cat==='런칭/랜딩 후보지'&&!isAdmin()) return;
   _courseSegmentPointGrp.clearLayers();
   _pmPlace=pl; _pmSlug=placeSlug(pl.lat,pl.lng);
+  if(pl.cat==='런칭/랜딩')logDetailView('place',pl.id!=null?String(pl.id):_pmSlug,pl.name,pl);
   _pmTarget=_pmSlug; _pmKind='p'; _pmName=pl.name||'장소'; _pmLL=[pl.lat,pl.lng];
   setCommentInputLimit(100);
   document.getElementById('pmTitle').textContent=(pl.name||'장소');
@@ -2868,6 +2891,7 @@ function courseSegmentDetail(course){
 }
 function openCourseComments(key,course,shareId){
   course=normalizeExpedition(course||{},shareId);
+  if(shareId)logDetailView('course',String(shareId),course.name);
   _renderCourseSegmentPoints(course);
   _courseInfoCourse=course; _courseInfoOpen=false;
   const name=course.name||'코스', km=course.km||0;
