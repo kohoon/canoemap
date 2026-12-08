@@ -7,9 +7,10 @@ const secret='views-test-only', uid='123456789';
 const hmac=v=>createHmac('sha256',secret).update(v).digest('hex');
 const memberKey='member:'+hmac('member-key|'+uid).slice(0,32);
 const member={memberId:'test-member',nick:'테스트회원',status:'active'};
+let memberReads=0;
 const store=new Map([[memberKey,JSON.stringify(member)]]),expires=new Map();
 const env={ADMIN_KEY:secret,SITE_URL:'https://canoe.crowdbase.kr/',PLACES:{
-  get:async k=>store.get(k)||null,
+  get:async k=>{if(k.startsWith('member:'))memberReads++;return store.get(k)||null;},
   put:async(k,v,opts)=>{store.set(k,v);expires.set(k,opts?.expiration);},
   list:async({prefix,cursor,limit=1000})=>{const all=[...store.keys()].filter(k=>k.startsWith(prefix)).sort();const start=Number(cursor)||0;return {keys:all.slice(start,start+limit).map(name=>({name})),list_complete:start+limit>=all.length,cursor:String(start+limit)};},
 }};
@@ -48,6 +49,7 @@ assert.equal((await request('/view-event',{...anon,lat:999})).status,400);
 for(let n=0;n<105;n++)store.set(`view-event:${day}:0000000000:${n.toString().padStart(3,'0')}`,JSON.stringify({at:n,type:'course',targetId:'1',visitorId:'a:fixture',name:'코스'}));
 data=await (await request('/admin-views',{key:secret,day})).json();
 assert.equal(data.items.length,20);assert.ok(data.cursor);
+memberReads=0;const summary=await (await request('/admin-views',{key:secret,day,summary:true})).json();assert.equal(summary.items.length,40);assert.equal(memberReads,0);assert.ok(!JSON.stringify(summary).includes('memberKey'));assert.ok(!JSON.stringify(summary).includes('nick'));
 let seen=data.items.length;while(data.cursor){data=await (await request('/admin-views',{key:secret,day,cursor:data.cursor})).json();assert.ok(data.items.length<=20);seen+=data.items.length;}
 assert.equal(seen,107);
 store.set(memberKey,JSON.stringify({...member,status:'withdrawn',nick:''}));

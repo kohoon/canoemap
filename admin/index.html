@@ -32,6 +32,7 @@ h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}.lead{color:#
 @media(max-width:600px){.course-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.course-controls .field{flex-basis:100%}.course-controls .field:first-child{flex-basis:100%}.course-controls button{flex:1}.admin-nav button{flex:1;padding:9px 7px}.access-row{grid-template-columns:minmax(0,1fr)}.access-row .access-time{grid-column:1/-1}}
 @media(max-width:600px){.access-pager-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}.access-pager-controls button{padding-inline:6px;font-size:13px}.access-pager-controls input{padding-inline:6px;font-size:13px}}
 .view-group{border:1px solid #d9e6e2;border-radius:12px;padding:15px;margin:12px 0}.view-group h3{font-size:16px;margin:0 0 10px;overflow-wrap:anywhere}.view-entry{display:grid;grid-template-columns:80px minmax(0,1fr) 140px;gap:10px;padding:10px 0;border-top:1px solid #edf2ef;font-size:14px}.view-entry a{overflow-wrap:anywhere}.view-entry small{color:#667a75}.view-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px}.view-controls input,.view-controls select{min-height:42px}.view-controls .field{flex:1;min-width:135px}@media(max-width:600px){.view-entry{grid-template-columns:65px minmax(0,1fr)}.view-entry small{grid-column:2}.view-controls button{flex:1;white-space:nowrap;padding-inline:8px}.admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.admin-nav button{white-space:nowrap;font-size:13px}}
+.ranking-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}.ranking-controls .field{flex:1;min-width:130px}.ranking-presets{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.ranking-presets button{min-height:38px;padding:7px 12px}.rank-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}.rank-table th,.rank-table td{border-bottom:1px solid #e2ebe7;padding:12px 6px;text-align:right}.rank-table th:nth-child(2),.rank-table td:nth-child(2){text-align:left;overflow-wrap:anywhere}.rank-table th:first-child,.rank-table td:first-child{width:42px;text-align:center}.rank-table th:nth-child(3),.rank-table th:nth-child(4){width:70px}.ranking-results h3{font-size:17px;margin:24px 0 8px}.ranking-results{min-width:0}#rankingMsg{color:#526b65;font-size:13px;line-height:1.6}.rank-table a{font-weight:650}@media(max-width:600px){.rank-table{font-size:13px}.rank-table th:nth-child(3),.rank-table th:nth-child(4){width:55px}.ranking-controls button{width:100%}.rank-table th:first-child,.rank-table td:first-child{width:32px}.rank-table th,.rank-table td{padding:10px 4px}}
 </style>
 <link rel="stylesheet" href="/assets/channel-notifications.css?v=20261206">
 <script src="/assets/channel-notifications.js?v=20261206"></script>
@@ -79,8 +80,17 @@ h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}.lead{color:#
   <section class="panel" id="viewsPanel" hidden>
     <div class="toolbar"><div><h2 style="margin:0">코스·런칭/랜딩지 조회 기록</h2><small id="viewsCount"></small></div><button class="secondary" id="viewsRefresh" type="button">새로고침</button></div>
     <p class="access-note">상세보기를 연 기록을 방문자별로 묶어 표시합니다. 같은 항목은 약 10분 단위로 중복을 줄이며 관리자 기기의 조회는 제외합니다. 오늘과 이전 30일을 한국 시간 기준으로 조회합니다. 비로그인 방문자는 브라우저별 익명 식별자이므로 기기·브라우저가 다르면 별도로 표시됩니다. 기록은 이 기능 적용 이후부터 수집하며 저장소 반영에 잠시 시간이 걸릴 수 있습니다.</p>
+    <div class="tabs" aria-label="상세 조회 보기 방식"><button type="button" id="viewsHistoryTab" aria-pressed="true">방문자별 기록</button><button type="button" id="viewsRankingTab" aria-pressed="false">기간별 인기 순위</button></div>
+    <div id="viewsHistory">
     <div class="view-controls"><button class="secondary" id="viewsPrev" type="button">← 전날</button><label class="field">조회 날짜<input id="viewsDay" type="date"></label><button class="secondary" id="viewsNext" type="button">다음날 →</button><label class="field">조회 항목<select id="viewsType"><option value="">전체</option><option value="course">코스</option><option value="place">런칭/랜딩지</option></select></label></div>
     <div id="viewsList" aria-live="polite"></div><p id="viewsMsg" role="status"></p><button class="secondary" id="viewsMore" type="button" hidden>이 날짜의 기록 더 보기</button>
+    </div>
+    <div id="viewsRanking" hidden>
+      <div class="ranking-presets" aria-label="순위 조회 기간"><button type="button" class="secondary" data-rank-days="1">오늘</button><button type="button" class="secondary" data-rank-days="7">최근 7일</button><button type="button" class="secondary" data-rank-days="30">최근 30일</button></div>
+      <div class="ranking-controls"><label class="field">시작일<input id="rankingFrom" type="date"></label><label class="field">종료일<input id="rankingTo" type="date"></label><button class="primary" id="rankingRun" type="button">순위 조회</button></div>
+      <p id="rankingMsg" role="status" aria-live="polite"></p>
+      <div id="rankingResults" class="ranking-results"></div>
+    </div>
   </section>
 </main>
 <script>
@@ -89,13 +99,14 @@ const types=['보','징검다리','잠수교','용치','낮은바닥','여울','
 const $=id=>document.getElementById(id);
 let key='',items=[],cursor='',filter='pending',busy=false;
 let courseItems=[],courseOffset=0,courseNext=null,courseBusy=false,coursePending=false,courseSummary=null,courseOwners=[];
+let rankingMode=false,rankingLoaded=false,rankingController=null,rankingGeneration=0;
 let viewsLoaded=false,viewsBusy=false,viewsRows=[],viewsCursor='',viewsDay='';
 let accessLoaded=false,accessBusy=false,accessSheetBusy=false,accessOffset=0,accessNext=null,accessRows=[],accessDay='';
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function date(ms){const d=new Date(Number(ms));return Number.isNaN(d.getTime())?'':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});}
 async function api(body){const r=await fetch(API+'/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'요청 실패');return data;}
 async function login(value){$('authMsg').textContent='확인 중…';try{const r=await fetch(API+'/admincheck',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:value})});const d=await r.json();if(!r.ok||!d.ok)throw 0;key=value;localStorage.setItem('mc_admin',value);$('loginPanel').hidden=true;$('adminNav').hidden=false;showAdminTab(new URLSearchParams(location.search).get('tab')==='messages'?'messages':'review');await load(true);}catch(e){$('authMsg').textContent='관리자 키를 확인해 주세요.';}}
-function showAdminTab(tab){$('viewsPanel').hidden=tab!=='views';if(tab==='views'&&!viewsLoaded)loadViews();$('messagePanel').hidden=tab!=='messages';if(tab==='messages'&&window.CanoemapChannelAdmin)CanoemapChannelAdmin.open();$('reviewPanel').hidden=tab!=='review';$('coursePanel').hidden=tab!=='courses';$('accessPanel').hidden=tab!=='access';document.querySelectorAll('[data-admin-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.adminTab===tab)));if(tab==='courses'&&!courseSummary)loadCourses(true);if(tab==='access'&&!accessLoaded)loadAccess();}
+function showAdminTab(tab){$('viewsPanel').hidden=tab!=='views';if(tab==='views'&&!viewsLoaded&&!rankingMode)loadViews();$('messagePanel').hidden=tab!=='messages';if(tab==='messages'&&window.CanoemapChannelAdmin)CanoemapChannelAdmin.open();$('reviewPanel').hidden=tab!=='review';$('coursePanel').hidden=tab!=='courses';$('accessPanel').hidden=tab!=='access';document.querySelectorAll('[data-admin-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.adminTab===tab)));if(tab==='courses'&&!courseSummary)loadCourses(true);if(tab==='access'&&!accessLoaded)loadAccess();}
 function accessType(type){return type==='login'?'로그인':type==='paddling_visit'?'패들링 스쿨 방문':type==='visit'?'카누맵 방문':'접속';}
 function kstDay(){return new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);}
 function shiftDay(day,amount){const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+amount);return d.toISOString().slice(0,10);}
@@ -156,6 +167,41 @@ async function loadViews(more=false){
   finally{viewsBusy=false;['viewsDay','viewsRefresh','viewsMore'].forEach(id=>$(id).disabled=false);$('viewsPrev').disabled=viewsDay<=$('viewsDay').min;$('viewsNext').disabled=viewsDay>=$('viewsDay').max;}
 }
 function selectViewsDay(day){if(viewsBusy||!day)return;viewsDay=day;viewsRows=[];viewsCursor='';viewsLoaded=false;renderViews();loadViews();}
+function rankingBounds(){const today=kstDay();return {today,oldest:shiftDay(today,-30)};}
+function setRankingRange(days){const {today,oldest}=rankingBounds();$('rankingFrom').value=shiftDay(today,1-days);$('rankingTo').value=today;['rankingFrom','rankingTo'].forEach(id=>{$(id).min=oldest;$(id).max=today;});}
+function showViewMode(rank){rankingMode=rank;$('viewsHistory').hidden=rank;$('viewsRanking').hidden=!rank;$('viewsHistoryTab').setAttribute('aria-pressed',String(!rank));$('viewsRankingTab').setAttribute('aria-pressed',String(rank));$('viewsCount').hidden=rank;if(rank&&!rankingLoaded){setRankingRange(7);loadRanking();}else if(!rank&&!viewsLoaded)loadViews();}
+function rankingTable(entries,type){
+ const title=type==='course'?'인기 코스':'인기 런칭/랜딩지';
+ if(!entries.length)return '<h3>'+title+'</h3><div class="empty">이 기간에 조회 기록이 없습니다.</div>';
+ let rank=0,previous=null;
+ return '<h3>'+title+' · '+entries.length+'곳</h3><table class="rank-table"><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">조회 수</th><th scope="col">방문자</th></tr></thead><tbody>'+entries.map((row,i)=>{if(row.count!==previous)rank=i+1;previous=row.count;return '<tr><td>'+rank+'</td><td><a href="'+esc(viewLink(row))+'" target="_blank" rel="noopener noreferrer">'+esc(row.name)+' ↗</a></td><td>'+row.count.toLocaleString()+'</td><td>'+row.visitors.size.toLocaleString()+'</td></tr>';}).join('')+'</tbody></table>';
+}
+async function loadRanking(){
+ if(!key)return;
+ const from=$('rankingFrom').value,to=$('rankingTo').value,{today,oldest}=rankingBounds();
+ const validDay=day=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day+'T00:00:00Z'))&&new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day;
+ if(!validDay(from)||!validDay(to)||from>to||from<oldest||to>today){$('rankingMsg').textContent='오늘과 이전 30일 안에서 시작일·종료일을 선택해 주세요.';return;}
+ if(rankingController)rankingController.abort();const controller=new AbortController();rankingController=controller;
+ const generation=++rankingGeneration,requestedKey=key,days=[];for(let day=from;day<=to;day=shiftDay(day,1))days.push(day);
+ const totals=new Map(),allVisitors=new Set();let index=0,done=0,count=0;
+ $('rankingResults').replaceChildren();$('rankingMsg').textContent='기간 내 전체 기록을 집계하는 중…';
+ try{
+   const task=async()=>{while(index<days.length){const day=days[index++];let cursor='';const seen=new Set();do{
+     const timeout=setTimeout(()=>controller.abort(),20000);let r,d;
+     try{r=await fetch(API+'/admin-views',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:requestedKey,day,cursor,summary:true}),cache:'no-store',signal:controller.signal});d=await r.json();}finally{clearTimeout(timeout);}
+     if(!r.ok||!d.ok)throw new Error('조회 실패');if(key!==requestedKey||generation!==rankingGeneration)return;
+     for(const row of d.items||[]){if(!['course','place'].includes(row.type))continue;const id=row.type+':'+(row.type==='course'?String(row.targetId).replace(/^c/,''):row.targetId);let total=totals.get(id);if(!total){total={...row,count:0,visitors:new Set()};totals.set(id,total);}if(row.at>total.at)Object.assign(total,row);total.count++;total.visitors.add(row.visitorId);allVisitors.add(row.visitorId);count++;}
+     cursor=d.cursor||'';if(cursor&&seen.has(cursor))throw new Error('페이지 조회 오류');seen.add(cursor);
+   }while(cursor);done++;if(generation===rankingGeneration)$('rankingMsg').textContent='집계 중 · '+done+'/'+days.length+'일 · '+count.toLocaleString()+'건 확인';}};
+   await Promise.all(Array.from({length:Math.min(3,days.length)},task));
+   if(key!==requestedKey||generation!==rankingGeneration)return;
+   const entries=[...totals.values()].sort((a,b)=>b.count-a.count||b.visitors.size-a.visitors.size||a.name.localeCompare(b.name,'ko'));
+   $('rankingResults').innerHTML=rankingTable(entries.filter(r=>r.type==='course'),'course')+rankingTable(entries.filter(r=>r.type==='place'),'place');
+   $('rankingMsg').textContent=from+' ~ '+to+' (한국 시간) · '+count.toLocaleString()+'회 · 방문자 '+allVisitors.size.toLocaleString()+'명. 조회 수는 약 10분 중복을 줄인 기록 기준이며, 방문자는 기간 내 항목별로 중복 제거합니다. 같은 조회 수는 공동 순위입니다. 기록 수집 이전 기간은 포함되지 않습니다.';
+   rankingLoaded=true;
+ }catch(e){controller.abort();if(key===requestedKey&&generation===rankingGeneration){$('rankingResults').replaceChildren();$('rankingMsg').textContent='전체 기록을 집계하지 못했습니다. 다시 조회해 주세요.';}}
+ finally{if(rankingController===controller)rankingController=null;}
+}
 async function courseApi(body){const r=await fetch(API+'/admin-courses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,...body}),cache:'no-store'});const data=await r.json().catch(()=>({}));if(!r.ok||!data.ok)throw new Error(data.error||'요청 실패');return data;}
 function courseDetailUrl(id){const raw=String(id||'');if(!/^\d{8,24}$/.test(raw))return '';const url=new URL('/',location.origin);url.searchParams.set('course','k'+raw);url.searchParams.set('detail','1');return url.toString();}
 function courseDisplayName(name,role){return role==='admin'?String(name||'').replace(/^(?:마이카누\s+)?엑스페디션(?=\s*#|\s|$)/,'마이카누 엑스페디션'):String(name||'');}
@@ -186,10 +232,11 @@ async function load(reset){if(busy)return;busy=true;$('listMsg').textContent='�
 async function review(article,action){if(busy)return;const id=article.dataset.id,x=items.find(v=>v.id===id);if(!x)return;const val=name=>article.querySelector('[data-field="'+name+'"]')?.value||'';const name=val('name').trim();if(action==='approve'&&!name){$('listMsg').textContent='게시할 장소 이름을 입력해 주세요.';return;}if(!confirm(action==='approve'?'이 제안을 지도에 반영할까요?':'이 제안을 반려할까요?'))return;
   busy=true;article.querySelectorAll('button').forEach(b=>b.disabled=true);$('listMsg').textContent='처리 중…';try{const d=await api({action,adminKey:key,suggestionId:id,name,kind:val('kind'),type:val('type'),lat:val('lat'),lng:val('lng'),note:val('note'),reviewNote:val('reviewNote')});Object.assign(x,d.item);render();$('listMsg').textContent=action==='approve'?'승인했습니다. 지도에서 새로고침하면 반영된 장소를 볼 수 있습니다.':'반려했습니다.';}catch(e){$('listMsg').textContent='처리하지 못했습니다: '+e.message;article.querySelectorAll('button').forEach(b=>b.disabled=false);}finally{busy=false;}}
 $('loginBtn').onclick=()=>login($('adminKey').value.trim());$('adminKey').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click();};$('refreshBtn').onclick=()=>load(true);$('moreBtn').onclick=()=>load(false);
-$('logoutBtn').onclick=()=>{viewsLoaded=false;viewsRows=[];viewsCursor='';viewsDay='';$('viewsList').replaceChildren();$('viewsCount').textContent='';$('viewsMsg').textContent='';$('viewsPanel').hidden=true;key='';localStorage.removeItem('mc_admin');items=[];cursor='';courseItems=[];courseSummary=null;courseOwners=[];coursePending=false;accessLoaded=false;accessRows=[];accessDay='';accessNext=null;accessOffset=0;$('courseList').replaceChildren();$('courseOwners').replaceChildren();$('courseSummary').replaceChildren();$('accessList').replaceChildren();$('accessSheet').hidden=true;$('accessSheet').removeAttribute('href');$('reviewPanel').hidden=true;$('coursePanel').hidden=true;$('accessPanel').hidden=true;$('messagePanel').hidden=true;$('adminNav').hidden=true;$('loginPanel').hidden=false;$('adminKey').value='';$('authMsg').textContent='관리자 인증이 해제됐습니다.';};
+$('logoutBtn').onclick=()=>{if(rankingController)rankingController.abort();rankingGeneration++;rankingLoaded=false;rankingMode=false;$('rankingResults').replaceChildren();$('rankingMsg').textContent='';$('viewsRanking').hidden=true;$('viewsHistory').hidden=false;$('viewsCount').hidden=false;$('viewsRankingTab').setAttribute('aria-pressed','false');$('viewsHistoryTab').setAttribute('aria-pressed','true');viewsLoaded=false;viewsRows=[];viewsCursor='';viewsDay='';$('viewsList').replaceChildren();$('viewsCount').textContent='';$('viewsMsg').textContent='';$('viewsPanel').hidden=true;key='';localStorage.removeItem('mc_admin');items=[];cursor='';courseItems=[];courseSummary=null;courseOwners=[];coursePending=false;accessLoaded=false;accessRows=[];accessDay='';accessNext=null;accessOffset=0;$('courseList').replaceChildren();$('courseOwners').replaceChildren();$('courseSummary').replaceChildren();$('accessList').replaceChildren();$('accessSheet').hidden=true;$('accessSheet').removeAttribute('href');$('reviewPanel').hidden=true;$('coursePanel').hidden=true;$('accessPanel').hidden=true;$('messagePanel').hidden=true;$('adminNav').hidden=true;$('loginPanel').hidden=false;$('adminKey').value='';$('authMsg').textContent='관리자 인증이 해제됐습니다.';};
 document.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>showAdminTab(b.dataset.adminTab));
 $('courseRefresh').onclick=()=>loadCourses(true);$('courseMore').onclick=()=>loadCourses(false);$('courseScope').onchange=()=>loadCourses(true);$('courseSearchBtn').onclick=()=>loadCourses(true);$('courseSearch').onkeydown=e=>{if(e.key==='Enter')loadCourses(true);};
-$('viewsRefresh').onclick=()=>loadViews();$('viewsMore').onclick=()=>loadViews(true);$('viewsType').onchange=renderViews;
+$('viewsHistoryTab').onclick=()=>showViewMode(false);$('viewsRankingTab').onclick=()=>showViewMode(true);$('rankingRun').onclick=()=>loadRanking();document.querySelectorAll('[data-rank-days]').forEach(b=>b.onclick=()=>{setRankingRange(Number(b.dataset.rankDays));loadRanking();});
+$('viewsRefresh').onclick=()=>rankingMode?loadRanking():loadViews();$('viewsMore').onclick=()=>loadViews(true);$('viewsType').onchange=renderViews;
 $('viewsPrev').onclick=()=>selectViewsDay(shiftDay(viewsDay,-1));$('viewsNext').onclick=()=>selectViewsDay(shiftDay(viewsDay,1));$('viewsDay').onchange=e=>selectViewsDay(e.target.value);
 $('accessRefresh').onclick=()=>loadAccess();$('accessMore').onclick=()=>loadAccess(true);
 $('accessPrev').onclick=()=>selectAccessDay(shiftDay(accessDay,-1));$('accessNext').onclick=()=>selectAccessDay(shiftDay(accessDay,1));

@@ -29,3 +29,26 @@ for(const width of [1280,390])test('visitor views grouped and navigable '+width,
  await page.getByRole('button',{name:'장소 제안',exact:true}).click();await page.locator('#logoutBtn').click();await expect(page.locator('#viewsPanel')).toBeHidden();await expect(page.locator('#viewsList')).toBeEmpty();
  expect(errors).toEqual([]);await browser.close();
 });
+for(const width of [1280,390])test('complete period ranking, unique visitors and tied ranks '+width,async()=>{
+ const browser=await chromium.launch(process.platform==='darwin'?{headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{headless:true});
+ const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/admincheck',r=>r.fulfill({json:{ok:true}}));await page.route('**/suggest',r=>r.fulfill({json:{ok:true,items:[],cursor:''}}));
+ const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),yesterday=new Date(Date.now()+9*3600000-86400000).toISOString().slice(0,10);
+ let fail=false,summaryRequests=0;
+ const row=(type,targetId,name,visitorId)=>({type,targetId,name,visitorId,at:Date.now(),lat:37,lng:127});
+ await page.route('**/admin-views',r=>{const b=r.request().postDataJSON();if(b.summary)summaryRequests++;if(fail&&b.summary)return r.fulfill({status:503,json:{ok:false}});
+ let items=[],cursor='';if(b.day===today){if(!b.cursor){items=[row('course','k123456789','코스 A','m:one'),row('course','k123456789','코스 A','m:one'),row('course','k987654321','코스 B','m:one'),row('place','139','런칭지','m:one')];cursor='page2';}else items=[row('course','k123456789','코스 A','a:two'),row('place','139','런칭지','m:one')];}
+ else if(b.day===yesterday)items=[row('course','k987654321','코스 B','m:one'),row('course','k987654321','코스 B','m:one')];
+ r.fulfill({json:{ok:true,items,cursor,today,oldest:yesterday}});
+ });
+ await page.goto(base);await page.locator('#adminKey').fill('test');await page.locator('#loginBtn').click();await page.getByRole('button',{name:'상세 조회',exact:true}).click();await page.getByRole('button',{name:'기간별 인기 순위',exact:true}).click();
+ await expect(page.locator('#rankingResults table')).toHaveCount(2);await page.locator('#rankingFrom').fill(yesterday);await page.locator('#rankingTo').fill(today);await page.locator('#rankingRun').click();
+ await expect(page.locator('#rankingMsg')).toContainText(yesterday+' ~ '+today);await expect(page.locator('#rankingMsg')).toContainText('8회');
+ const a=page.locator('.rank-table tbody tr').filter({hasText:'코스 A'}),b=page.locator('.rank-table tbody tr').filter({hasText:'코스 B'});
+ await expect(a.locator('td')).toHaveText(['1','코스 A ↗','3','2']);await expect(b.locator('td')).toHaveText(['1','코스 B ↗','3','1']);
+ await expect(page.locator('.rank-table tbody tr').filter({hasText:'런칭지'}).locator('td')).toHaveText(['1','런칭지 ↗','2','1']);
+ expect(summaryRequests).toBeGreaterThan(2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({path:`output/view-ranking-${width}.png`,fullPage:true});
+ fail=true;await page.locator('#rankingRun').click();await expect(page.locator('#rankingMsg')).toContainText('전체 기록을 집계하지 못했습니다');await expect(page.locator('#rankingResults')).toBeEmpty();
+ expect(errors).toEqual([]);await browser.close();
+});

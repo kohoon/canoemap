@@ -30,7 +30,7 @@ export async function handleViewHistory(req, env, deps) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST') return J({ ok: false }, 405);
   const ip = req.headers.get('CF-Connecting-IP') || '0';
-  if (await deps.rateLimited(env, path, ip, path === '/view-event' ? 120 : 60)) return J({ ok: false }, 429);
+  if (await deps.rateLimited(env, path, ip, path === '/view-event' ? 120 : 240)) return J({ ok: false }, 429);
   let b;
   try { const raw = await req.text(); if (raw.length > 4096) return J({ ok: false }, 413); b = JSON.parse(raw); }
   catch { return J({ ok: false }, 400); }
@@ -43,10 +43,15 @@ export async function handleViewHistory(req, env, deps) {
     if (!window) return J({ ok: false, error: 'invalid-day' }, 400);
     const prefix = `view-event:${b.day}:`;
     try {
-      const page = await KV.list({ prefix, limit: 20, ...(typeof b.cursor === 'string' && b.cursor ? { cursor: b.cursor.slice(0, 2048) } : {}) });
+      const page = await KV.list({ prefix, limit: b.summary === true ? 40 : 20, ...(typeof b.cursor === 'string' && b.cursor ? { cursor: b.cursor.slice(0, 2048) } : {}) });
       const rows = await Promise.all(page.keys.map(async ({ name }) => {
-        try { return JSON.parse(await KV.get(name)); } catch { return null; }
+        const raw = await KV.get(name); return raw ? JSON.parse(raw) : null;
       }));
+      // Ranking scans never look up member profiles or expose stored member keys.
+      if (b.summary === true) return J({ ok: true, day: b.day, today: window.today, oldest: window.oldest,
+        items: rows.filter(Boolean).map(({ type, targetId, name, at, visitorId, lat, lng }) =>
+          ({ type, targetId, name, at, visitorId, ...(type === 'place' ? { lat, lng } : {}) })),
+        cursor: page.list_complete ? '' : page.cursor });
       const memberKeys = [...new Set(rows.filter(Boolean).map(row => row.memberKey).filter(key => /^member:[a-f0-9]{32}$/.test(key || '')))];
       const members = await Promise.all(memberKeys.map(async key => { try { return JSON.parse(await KV.get(key)); } catch { return null; } }));
       const names = new Map(members.filter(m => m && deps.active(m)).map(m => [m.memberId, m.nick]));
