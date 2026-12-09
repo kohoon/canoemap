@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-09T13:49:49+09:00",
+  "tracking_until": "2027-01-17",
+  "location": {
+    "name": "푸들섬(악어섬) 제보 좌표",
+    "latitude": 36.9313956,
+    "longitude": 128.0413298
+  },
+  "events": [
+    {
+      "id": "primary",
+      "label": "잠정 행사 일정",
+      "dates": [
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "stage": "weekly",
+      "daily": [
+        {
+          "date": "2027-01-09",
+          "models": []
+        },
+        {
+          "date": "2027-01-10",
+          "models": []
+        }
+      ],
+      "weekly": {
+        "start": "2027-01-04",
+        "end": "2027-01-10",
+        "temperature_2m_mean": -1.5,
+        "temperature_2m_anomaly": 2.0,
+        "precipitation_mean": 9.2,
+        "precipitation_anomaly": 2.7
+      },
+      "checked_at": "2026-12-09T13:49:49+09:00"
+    },
+    {
+      "id": "backup",
+      "label": "예비 일정",
+      "dates": [
+        "2027-01-16",
+        "2027-01-17"
+      ],
+      "stage": "weekly",
+      "daily": [
+        {
+          "date": "2027-01-16",
+          "models": []
+        },
+        {
+          "date": "2027-01-17",
+          "models": []
+        }
+      ],
+      "weekly": {
+        "start": "2027-01-11",
+        "end": "2027-01-17",
+        "temperature_2m_mean": -2.1,
+        "temperature_2m_anomaly": 1.7,
+        "precipitation_mean": 10.9,
+        "precipitation_anomaly": 4.0
+      },
+      "checked_at": "2026-12-09T13:49:49+09:00"
+    }
+  ],
+  "sources": {
+    "daily": {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=36.9313956&longitude=128.0413298&timezone=Asia%2FSeoul&forecast_days=16&models=gfs_seamless%2Cecmwf_ifs025&daily=temperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum%2Csnowfall_sum%2Cwind_speed_10m_max%2Cwind_gusts_10m_max&wind_speed_unit=ms",
+      "label": "GFS·ECMWF 날짜별 모델",
+      "grid": {
+        "latitude": 36.960625,
+        "longitude": 128.08594,
+        "elevation": 132.0
+      }
+    },
+    "weekly": {
+      "url": "https://seasonal-api.open-meteo.com/v1/seasonal?latitude=36.9313956&longitude=128.0413298&timezone=Asia%2FSeoul&forecast_days=46&models=ecmwf_ec46_ensemble_mean&weekly=temperature_2m_mean%2Ctemperature_2m_anomaly%2Cprecipitation_mean%2Cprecipitation_anomaly",
+      "label": "ECMWF EC46 주간 앙상블 평균",
+      "grid": {
+        "latitude": 36.9555,
+        "longitude": 128.23834,
+        "elevation": 132.0
+      }
+    }
+  },
+  "history": [
+    {
+      "checked_at": "2026-12-09T13:48:35+09:00",
+      "changes": [
+        "일기예보 추적 시작"
+      ]
+    }
+  ]
+}

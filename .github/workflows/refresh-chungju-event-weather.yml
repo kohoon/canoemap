@@ -1,0 +1,55 @@
+name: Refresh Chungju event weather
+
+on:
+  schedule:
+    # 09/15/21/03 KST. Before Jan 2, only 09/21 KST runs collect forecasts.
+    - cron: "0 0,6,12,18 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: chungju-event-weather
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check event tracking period and cadence
+        id: cadence
+        env:
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$MANUAL" = true ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=$(python3 tools/refresh_chungju_event_weather.py --check-schedule)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify forecast handling
+        if: steps.cadence.outputs.due == 'true'
+        run: python3 -m unittest discover -s tests -p 'test_chungju_event_weather.py'
+      - name: Collect and validate event forecasts
+        if: steps.cadence.outputs.due == 'true'
+        run: python3 tools/refresh_chungju_event_weather.py
+      - name: Publish successful snapshot
+        if: steps.cadence.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add review/chungju-camp/weather.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Chungju camp event weather"
+          git push origin HEAD:main
+          # GITHUB_TOKEN pushes do not trigger the normal Pages workflow.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
