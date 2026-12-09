@@ -21,7 +21,8 @@ jobs:
         run: |
           python3 - <<'CODE'
           import os,json,pathlib,urllib.request,urllib.error,time
-          base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/canoemap-chungju-review-20261209'
+          script_name='canoemap-chungju-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/'+script_name
           review_token=os.urandom(32).hex()
           headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}
           def request(url,method='GET',body=None,content_type='application/json'):
@@ -43,15 +44,15 @@ jobs:
               created=True
               request(base+'/subdomain','POST',json.dumps({'enabled':True,'previews_enabled':False}).encode())
               error=None
-              for attempt in range(5):
+              for attempt in range(10):
                   try:
-                      with urllib.request.urlopen(urllib.request.Request('https://canoemap-chungju-review-20261209.kohoon0140.workers.dev/',headers={'Authorization':'Bearer '+review_token,'User-Agent':'Mozilla/5.0','Origin':'https://canoe.crowdbase.kr','Referer':'https://canoe.crowdbase.kr/'}),timeout=60) as r:data=r.read()
+                      with urllib.request.urlopen(urllib.request.Request('https://'+script_name+'.kohoon0140.workers.dev/',headers={'Authorization':'Bearer '+review_token,'User-Agent':'Mozilla/5.0','Origin':'https://canoe.crowdbase.kr','Referer':'https://canoe.crowdbase.kr/'}),timeout=60) as r:data=r.read()
                       encrypted=json.loads(data)
                       if not all(k in encrypted for k in ['iv','wrappedKey','ciphertext']):raise RuntimeError('Unexpected snapshot format')
                       pathlib.Path(os.environ['RUNNER_TEMP'],'launch-places.encrypted.json').write_bytes(data)
                       error=None;break
                   except Exception as e:
-                      error=e;time.sleep(4)
+                      error=RuntimeError('Reviewer HTTP '+str(e.code)+' '+e.read().decode()[:120]) if isinstance(e,urllib.error.HTTPError) else e;time.sleep(3)
               if error:raise error
               print('Encrypted launch-place snapshot saved.')
           finally:
