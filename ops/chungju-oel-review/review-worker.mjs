@@ -8,9 +8,9 @@ export default { async fetch(request, env) {
    const arr=await env.PLACES.get('obstacles','json')||[];
    if(!Array.isArray(arr))throw new Error('invalid obstacle store');
    const existing=p.reuseId?arr.find(x=>x.id===p.reuseId):null;
-   if(p.reuseId&&(!existing||existing.name!=='푸들섬'||existing.type!=='유명지'))throw new Error('existing point changed');
+   if(p.reuseId&&(!existing||!['푸들섬','악어섬 · 푸들섬','푸들섬(악어섬)'].includes(existing.name)||!['유명지','캠핑사이트'].includes(existing.type)))throw new Error('existing point changed');
    const near=arr.find(x=>!x.del&&x.type==='캠핑사이트'&&Math.hypot((x.lat-p.lat)*111000,(x.lng-p.lng)*89000)<65);
-   if(near){receipt.push({status:'existing',id:near.id,name:near.name,lat:near.lat,lng:near.lng});continue;}
+   if(near&&near.id!==p.id){receipt.push({status:'existing',id:near.id,name:near.name,lat:near.lat,lng:near.lng});continue;}
    if(!existing&&arr.some(x=>x.id===p.id))throw new Error('id conflict');
    const {reuseId,...fields}=p;
    const created={...(existing||{}),...fields,type:'캠핑사이트',kakaoUrl:'',t:existing?.t||Date.now()};
