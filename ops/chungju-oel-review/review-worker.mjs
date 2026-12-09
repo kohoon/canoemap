@@ -7,14 +7,18 @@ export default { async fetch(request, env) {
   for(const p of plan.camps){
    const arr=await env.PLACES.get('obstacles','json')||[];
    if(!Array.isArray(arr))throw new Error('invalid obstacle store');
+   const existing=p.reuseId?arr.find(x=>x.id===p.reuseId):null;
+   if(p.reuseId&&(!existing||existing.name!=='푸들섬'||existing.type!=='유명지'))throw new Error('existing point changed');
    const near=arr.find(x=>!x.del&&x.type==='캠핑사이트'&&Math.hypot((x.lat-p.lat)*111000,(x.lng-p.lng)*89000)<65);
    if(near){receipt.push({status:'existing',id:near.id,name:near.name,lat:near.lat,lng:near.lng});continue;}
-   if(arr.some(x=>x.id===p.id))throw new Error('id conflict');
-   const created={...p,type:'캠핑사이트',kakaoUrl:'',t:Date.now()};
-   await env.PLACES.put('obstacles',JSON.stringify([created,...arr]));
+   if(!existing&&arr.some(x=>x.id===p.id))throw new Error('id conflict');
+   const {reuseId,...fields}=p;
+   const created={...(existing||{}),...fields,type:'캠핑사이트',kakaoUrl:'',t:existing?.t||Date.now()};
+   if(existing)arr.splice(arr.indexOf(existing),1,created);else arr.unshift(created);
+   await env.PLACES.put('obstacles',JSON.stringify(arr));
    const verified=(await env.PLACES.get('obstacles','json')).find(x=>x.id===p.id);
    if(!verified||verified.lat!==p.lat||verified.lng!==p.lng)throw new Error('verification failed');
-   receipt.push({status:'created',...verified});
+   receipt.push({status:existing?'updated':'created',...verified});
   }
  }
 
