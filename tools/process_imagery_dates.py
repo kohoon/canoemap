@@ -14,6 +14,9 @@ import os
 from pathlib import Path
 import re
 import time
+import threading
+import uuid
+from collections import OrderedDict
 import urllib.parse
 import urllib.request
 
@@ -27,14 +30,17 @@ from shapely.geometry import Point
 BASE='https://mycanoe-map.kohoon0140.workers.dev'
 CACHE=Path.home()/'.local/share/canoemap-imagery/cache'
 SECRET=Path.home()/'.local/share/canoemap-imagery/processor-key'
+cv2.setNumThreads(2)
+_FEATURES=OrderedDict()
+_FEATURE_LOCK=threading.Lock()
 TO_TM=Transformer.from_crs(4326,5179,always_xy=True)
 Image.MAX_IMAGE_PIXELS=150_000_000
 
 
-def get(url,post=None,cache=True):
+def get(url,post=None,cache=True,max_age=7*86400):
     CACHE.mkdir(parents=True,exist_ok=True)
     target=CACHE/(hashlib.sha256((url+str(post)).encode()).hexdigest()+'.bin')
-    if cache and target.exists() and time.time()-target.stat().st_mtime<7*86400:
+    if cache and target.exists() and time.time()-target.stat().st_mtime<max_age:
         return target.read_bytes()
     headers={'User-Agent':'CanoeMap imagery date verification/1.0','Referer':'https://map.ngii.go.kr/'}
     data=None if post is None else urllib.parse.urlencode(post).encode()
@@ -50,7 +56,7 @@ def get(url,post=None,cache=True):
             elif 'airMetaQuery.do' in url and '촬영일자' not in body.decode('utf-8'):
                 raise ValueError('source metadata unavailable')
             if cache:
-                tmp=target.with_suffix('.tmp');tmp.write_bytes(body);tmp.replace(target)
+                tmp=target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp');tmp.write_bytes(body);tmp.replace(target)
             return body
         except Exception:
             if attempt==2:raise
@@ -68,7 +74,7 @@ def fingerprints_and_patch(job):
     patch=np.zeros((768,768,3),dtype=np.uint8);fingerprints=[]
     def tile(offset):
         dx,dy=offset;url=f'https://xdworld.vworld.kr/2d/Satellite/service/{z}/{x+dx}/{y+dy}.jpeg'
-        body=get(url,cache=False);im=cv2.imdecode(np.frombuffer(body,np.uint8),cv2.IMREAD_COLOR)
+        body=get(url,cache=job.get('cacheTiles',False),max_age=3600);im=cv2.imdecode(np.frombuffer(body,np.uint8),cv2.IMREAD_COLOR)
         if im is None or im.shape[:2]!=(256,256):raise ValueError('invalid VWorld imagery')
         return dx,dy,url,body,im
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -80,17 +86,26 @@ def fingerprints_and_patch(job):
 
 def match_features(ref_k,ref_d,source,selected):
     sift=cv2.SIFT_create(nfeatures=8000)
-    k,d=sift.detectAndCompute(cv2.cvtColor(source,cv2.COLOR_BGR2GRAY),None)
-    if d is None or ref_d is None:return 0,0
+    digest=hashlib.sha256(source.tobytes()).hexdigest()
+    with _FEATURE_LOCK:
+        cached=_FEATURES.get(digest)
+    if cached is None:
+        cached=sift.detectAndCompute(cv2.cvtColor(source,cv2.COLOR_BGR2GRAY),None)
+        with _FEATURE_LOCK:
+            _FEATURES[digest]=cached
+            while len(_FEATURES)>32:_FEATURES.popitem(last=False)
+    k,d=cached
+    if d is None or ref_d is None:return 0,0,[]
     pairs=cv2.BFMatcher().knnMatch(d,ref_d,k=2)
     good=[pair[0] for pair in pairs if len(pair)==2 and pair[0].distance<.65*pair[1].distance]
-    if len(good)<8:return 0,0
+    if len(good)<8:return 0,0,[]
     src=np.float32([k[m.queryIdx].pt for m in good]);dst=np.float32([ref_k[m.trainIdx].pt for m in good])
     _,mask=cv2.findHomography(src,dst,cv2.RANSAC,3)
-    if mask is None:return 0,0
+    if mask is None:return 0,0,[]
     pts=dst[mask.ravel().astype(bool)]
     near=int((np.linalg.norm(pts-np.array(selected),axis=1)<=180).sum())
-    return len(pts),near
+    hull=cv2.convexHull(pts).reshape(-1,2).tolist() if len(pts)>=3 else []
+    return len(pts),near,hull
 
 
 def source_meta(item):
@@ -118,9 +133,10 @@ def analyse(job):
         try:
             layer=item['zoneCode']+item['map5000Nu'];q={'file_nam':layer,'air_type':'ort','zone_code':item['zoneCode']}
             im=image(get('https://map.ngii.go.kr/search/airImage.do?'+urllib.parse.urlencode(q)))
-            count,near=match_features(rk,rd,im,selected)
+            count,near,hull=match_features(rk,rd,im,selected)
             ranked.append((count,near,item['zoneYy']))
         except Exception:continue
+    if ortho and not ranked:return {'status':'failed','reason':'source_unavailable'}
     ranked.sort(reverse=True)
     years={r[2] for r in ranked[:2] if r[0]>=15}
     if not years:return {'status':'unresolved','reason':'source_not_matched'}
@@ -145,21 +161,29 @@ def analyse(job):
             try:
                 date,url,layer=meta;q={'file_nam':layer,'air_type':'air','zone_code':a['zoneCode'],'ph_course':a['phCourse'],'ph_num':a['phNum']}
                 im=image(get('https://map.ngii.go.kr/search/airImage.do?'+urllib.parse.urlencode(q)))
-                count,near=match_features(rk,rd,im,selected)
-                matches.append({'date':date,'inliers':count,'nearInliers':near,'originalPhoto':layer,'metadataUrl':url})
+                count,near,hull=match_features(rk,rd,im,selected)
+                matches.append({'date':date,'inliers':count,'nearInliers':near,'pixelHull':hull,'originalPhoto':layer,'metadataUrl':url})
             except Exception:continue
     matches.sort(key=lambda r:(r['nearInliers'],r['inliers']),reverse=True)
-    if not matches:return {'status':'unresolved','reason':'original_records_unavailable','productionYear':ranked[0][2]}
+    if not matches:return {'status':'failed','reason':'source_unavailable'} if candidates else {'status':'unresolved','reason':'original_records_unavailable','productionYear':ranked[0][2]}
     best=matches[0]
     runner=max((r['nearInliers'] for r in matches if r['date']!=best['date']),default=0)
     if best['inliers']<30 or best['nearInliers']<8 or (runner and best['nearInliers']<runner*1.5):
         return {'status':'unresolved','reason':'source_not_matched'}
-    return {'status':'matched',**best,'fingerprints':fps}
+    hull=best.pop('pixelHull',[])
+    n=2**job['z'];tx=math.floor((job['lng']+180)/360*n);ty=math.floor((1-math.asinh(math.tan(math.radians(job['lat'])))/math.pi)/2*n)
+    coverage=[]
+    for px,py in hull:
+        lon=((tx-1)*256+px)/(n*256)*360-180
+        lat=math.degrees(math.atan(math.sinh(math.pi*(1-2*((ty-1)*256+py)/(n*256)))))
+        coverage.append([round(lon,7),round(lat,7)])
+    if coverage:coverage.append(coverage[0])
+    return {'status':'matched',**best,'fingerprints':fps,'coverage':coverage}
 
 
-def processor_api(method,body=None):
+def processor_api(method,body=None,path='/imagery-date-jobs'):
     key=SECRET.read_text().strip()
-    req=urllib.request.Request(BASE+'/imagery-date-jobs',data=json.dumps(body).encode() if body is not None else None,method=method,headers={'X-Imagery-Processor-Key':key,'Content-Type':'application/json','User-Agent':'Mozilla/5.0 (compatible; CanoeMapImagery/1.0)'})
+    req=urllib.request.Request(BASE+path,data=json.dumps(body).encode() if body is not None else None,method=method,headers={'X-Imagery-Processor-Key':key,'Content-Type':'application/json','User-Agent':'Mozilla/5.0 (compatible; CanoeMapImagery/1.0)'})
     with urllib.request.urlopen(req,timeout=25) as r:return json.load(r)
 
 

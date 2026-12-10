@@ -23,3 +23,14 @@ assert.equal((await (await send('/imagery-date?lat=36.9314&lng=128.0413')).json(
 assert.equal((await send('/imagery-date?lat=36.9314&lng=128.0413',{method:'POST'})).status,405);
 assert.equal(await handleImageryDate(new Request('https://test/unrelated'),env,deps),null);
 console.log('Imagery date queue, auth, evidence guards and revision checks: OK');
+const coverage=[[128.0409,36.9310],[128.0420,36.9310],[128.0420,36.9320],[128.0409,36.9320],[128.0409,36.9310]];
+const bulk={batch:true,point:{lat:36.9314,lng:128.0413,z:16},id:point.id,result:{...result,coverage}};
+assert.equal((await send('/imagery-date-jobs',{method:'POST',headers,body:JSON.stringify(bulk)})).status,200);
+const reused=await (await send('/imagery-date?lat=36.9316&lng=128.0415&z=16')).json();
+assert.equal(reused.date,'20250712');assert.deepEqual(reused.coverage,coverage);
+const outside=await (await send('/imagery-date?lat=36.9295&lng=128.0415&z=16')).json();assert.equal(outside.status,'queued');
+assert.equal((await send('/imagery-analysis-status',{method:'POST',body:JSON.stringify({status:'complete',total:1,processed:1})})).status,401);
+assert.equal((await send('/imagery-analysis-status',{method:'POST',headers,body:JSON.stringify({status:'complete',total:1,processed:2})})).status,400);
+assert.equal((await send('/imagery-analysis-status',{method:'POST',headers,body:JSON.stringify({status:'running',total:5785,processed:12,matched:5,published:12})})).status,200);
+assert.equal((await (await send('/imagery-analysis-status')).json()).processed,12);
+console.log('Bulk publication, verified spatial reuse, and progress authentication: OK');
