@@ -7,6 +7,7 @@ on:
       - "tour/**"
       - "assets/expedition/**"
       - "assets/water-imagery.*"
+      - "assets/waterlevel-lakes.json"
       - "assets/channel-*.js"
       - "assets/channel-*.css"
       - "favicon*"
@@ -64,7 +65,7 @@ jobs:
           cp -R admin_dong "$RUNNER_TEMP/mycanoe-tour/"
           mkdir -p "$RUNNER_TEMP/mycanoe-tour/assets"
           cp -R assets/expedition "$RUNNER_TEMP/mycanoe-tour/assets/"
-          cp assets/channel-*.js assets/channel-*.css assets/water-imagery.js assets/water-imagery.css "$RUNNER_TEMP/mycanoe-tour/assets/"
+          cp assets/channel-*.js assets/channel-*.css assets/water-imagery.js assets/water-imagery.css assets/waterlevel-lakes.json "$RUNNER_TEMP/mycanoe-tour/assets/"
           cp chungju_water.geojson "$RUNNER_TEMP/mycanoe-tour/"
 
       - name: Deploy Cloudflare Pages

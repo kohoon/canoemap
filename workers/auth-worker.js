@@ -1,3 +1,4 @@
+import { handleImageryDate } from './imagery-date.mjs';
 import { CHANNEL_WELCOME_VERSION } from './channel-welcome-state.mjs';
 export { ChannelWelcomeState } from './channel-welcome-state.mjs';
 import { notifyNewMember } from './signup-notification.mjs';
@@ -416,6 +417,8 @@ export default {
       memberKey: _memberStorageKey, hmac: (secret, value) => _hmacHex(value, secret),
     });
     if (viewResponse) return viewResponse;
+    const imageryResponse=await handleImageryDate(req,env,{allowed:_allowedOrigin,rateLimited:_rateLimited,safeEqual:_safeEqual});
+    if(imageryResponse)return imageryResponse;
     const REDIRECT = url.origin + url.pathname;   // = 카카오에 등록할 Redirect URI
     const code = url.searchParams.get("code");
     const back = (() => {

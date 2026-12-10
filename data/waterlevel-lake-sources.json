@@ -1,0 +1,240 @@
+{
+  "checkedAt": "2026-12-10",
+  "sources": [
+    {
+      "lake": "소양호",
+      "cd": "1012110",
+      "dam": "소양강댐",
+      "damLat": 37.946111,
+      "damLng": 127.812222,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/48582"
+      ]
+    },
+    {
+      "lake": "파로호",
+      "cd": "1010310",
+      "dam": "화천댐",
+      "damLat": 38.117778,
+      "damLng": 127.778889,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/10691656"
+      ]
+    },
+    {
+      "lake": "춘천호",
+      "cd": "1010320",
+      "dam": "춘천댐",
+      "damLat": 37.966667,
+      "damLng": 127.670833,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/478387987"
+      ]
+    },
+    {
+      "lake": "의암호",
+      "cd": "1013310",
+      "dam": "의암댐",
+      "damLat": 37.836667,
+      "damLng": 127.675833,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/545815660",
+        "relation/10691655"
+      ]
+    },
+    {
+      "lake": "청평호",
+      "cd": "1015310",
+      "dam": "청평댐",
+      "damLat": 37.725278,
+      "damLng": 127.421111,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/10691654"
+      ]
+    },
+    {
+      "lake": "팔당호",
+      "cd": "1017310",
+      "dam": "팔당댐",
+      "damLat": 37.525,
+      "damLng": 127.284722,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/48579"
+      ]
+    },
+    {
+      "lake": "충주호",
+      "cd": "1003110",
+      "dam": "충주댐",
+      "damLat": 37.003611,
+      "damLng": 127.995556,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/1226664"
+      ],
+      "nwl": 141
+    },
+    {
+      "lake": "괴산호",
+      "cd": "1004310",
+      "dam": "괴산댐",
+      "damLat": 36.7625,
+      "damLng": 127.845,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/376278431"
+      ]
+    },
+    {
+      "lake": "횡성호",
+      "cd": "1006110",
+      "dam": "횡성댐",
+      "damLat": 37.545,
+      "damLng": 128.0325,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/4013441"
+      ]
+    },
+    {
+      "lake": "안동호",
+      "cd": "2001110",
+      "dam": "안동댐",
+      "damLat": 36.585,
+      "damLng": 128.773889,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/253819"
+      ]
+    },
+    {
+      "lake": "임하호",
+      "cd": "2002110",
+      "dam": "임하댐",
+      "damLat": 36.537778,
+      "damLng": 128.883333,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/253811"
+      ]
+    },
+    {
+      "lake": "합천호",
+      "cd": "2015110",
+      "dam": "합천댐",
+      "damLat": 35.533889,
+      "damLng": 128.031667,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/8346503"
+      ]
+    },
+    {
+      "lake": "진양호",
+      "cd": "2018110",
+      "dam": "남강댐",
+      "damLat": 35.164722,
+      "damLng": 128.036944,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/37220162",
+        "relation/11640888",
+        "relation/11948862"
+      ]
+    },
+    {
+      "lake": "밀양호",
+      "cd": "2021110",
+      "dam": "밀양댐",
+      "damLat": 35.482778,
+      "damLng": 128.931944,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/382710944"
+      ]
+    },
+    {
+      "lake": "용담호",
+      "cd": "3001110",
+      "dam": "용담댐",
+      "damLat": 35.941667,
+      "damLng": 127.528889,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/7564686"
+      ]
+    },
+    {
+      "lake": "대청호",
+      "cd": "3008110",
+      "dam": "대청댐",
+      "damLat": 36.478611,
+      "damLng": 127.480556,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/413915"
+      ]
+    },
+    {
+      "lake": "보령호",
+      "cd": "3203310",
+      "dam": "보령댐",
+      "damLat": 36.249722,
+      "damLng": 126.648611,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/35359148"
+      ]
+    },
+    {
+      "lake": "옥정호",
+      "cd": "4001110",
+      "dam": "섬진강댐",
+      "damLat": 35.539444,
+      "damLng": 127.113611,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/5614945"
+      ]
+    },
+    {
+      "lake": "주암호",
+      "cd": "4007110",
+      "dam": "주암댐",
+      "damLat": 35.059167,
+      "damLng": 127.239167,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/37220829"
+      ]
+    },
+    {
+      "lake": "장흥호",
+      "cd": "5101110",
+      "dam": "장흥댐",
+      "damLat": 34.750556,
+      "damLng": 126.885278,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "relation/2698289"
+      ]
+    },
+    {
+      "lake": "담양호",
+      "cd": "5001420",
+      "dam": "담양댐",
+      "damLat": 35.37694,
+      "damLng": 127.01278,
+      "source": "OpenStreetMap contributors",
+      "sourceIds": [
+        "way/34126220"
+      ]
+    }
+  ]
+}

@@ -988,8 +988,8 @@ __GTAG__
   .combined-input{display:flex;gap:7px}.combined-input input{min-width:0;flex:1}.combined-input button{padding:0 12px}
   #combinedMsg{font:13px/1.5 sans-serif;color:#b54732;margin-top:7px}#combinedShow:disabled{opacity:.45}
 </style>
-<link rel="stylesheet" href="/assets/water-imagery.css?v=20261210">
-<script defer src="/assets/water-imagery.js?v=20261210"></script>
+<link rel="stylesheet" href="/assets/water-imagery.css?v=20261210b">
+<script defer src="/assets/water-imagery.js?v=20261210b"></script>
 <link rel="stylesheet" href="/assets/channel-notifications.css?v=20261206">
 <script src="/assets/channel-notifications.js?v=20261206"></script>
 <link rel="stylesheet" href="/assets/channel-welcome.css?v=20261206">
@@ -2255,10 +2255,11 @@ function openWaterImagery(){
   const a=window._curAddr;if(!a||!window.CanoeWaterImagery)return;
   map.closePopup();
   window.CanoeWaterImagery.open(Object.assign({},a),{
-    current:function(){return _damGet(DAMS.find(function(d){return d.cd==='1003110';}));},
-    day:async function(date){if(!HRFCO_KEY)return null;const ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},14000);try{const r=await fetch('https://api.hrfco.go.kr/'+HRFCO_KEY+'/dam/list/1D/1003110/'+date+'/'+date+'.json',{signal:ctl.signal});if(!r.ok)return null;const j=await r.json(),row=(j.content||[]).find(function(x){return x.ymdhm===date;});const raw=row&&row.swl;if(raw==null||String(raw).trim()==='')return null;const v=Number(raw);return isFinite(v)&&v>0?v:null;}finally{clearTimeout(timer);}},
+    worker:WORKER_URL.replace(/\/+$/,''),
+    current:function(lake){return _damGet(DAMS.find(function(d){return d.cd===lake.cd;})||{cd:lake.cd,nm:lake.dam});},
+    day:async function(date,lake){if(!HRFCO_KEY||!/^\d{7}$/.test(lake.cd))return null;const ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},14000);try{const r=await fetch('https://api.hrfco.go.kr/'+HRFCO_KEY+'/dam/list/1D/'+lake.cd+'/'+date+'/'+date+'.json',{signal:ctl.signal});if(!r.ok)return null;const j=await r.json(),row=(j.content||[]).find(function(x){return x.ymdhm===date;});const raw=row&&row.swl;if(raw==null||String(raw).trim()==='')return null;const v=Number(raw);return isFinite(v)&&v>0?v:null;}finally{clearTimeout(timer);}},
     source:function(){return _satSrc;},zoom:function(){return map.getZoom();},
-    setSource:function(src){if(_wbLayer)_closeWayback();if(typeof _selectSatelliteShortcut==='function')_selectSatelliteShortcut(src);else{setSatSource(src);if(map.hasLayer(baseOSM))map.removeLayer(baseOSM);if(!map.hasLayer(baseSat))map.addLayer(baseSat);if(_layerControl&&_layerControl._update)_layerControl._update();}if(src==='vworld')map.setView([a.lat,a.lng],16);},
+    setSource:function(src){if(_wbLayer)_closeWayback();if(typeof _selectSatelliteShortcut==='function')_selectSatelliteShortcut(src);else{setSatSource(src);if(map.hasLayer(baseOSM))map.removeLayer(baseOSM);if(!map.hasLayer(baseSat))map.addLayer(baseSat);if(_layerControl&&_layerControl._update)_layerControl._update();}if(src==='vworld'&&map.getZoom()<16)map.setView([a.lat,a.lng],16);},
     select:function(point){if(_waterImagerySelection)map.removeLayer(_waterImagerySelection);_waterImagerySelection=L.circleMarker([point.lat,point.lng],{radius:9,color:'#fff',weight:3,fillColor:'#087e72',fillOpacity:1,interactive:false}).addTo(map);},
     clearSelection:function(){if(_waterImagerySelection){map.removeLayer(_waterImagerySelection);_waterImagerySelection=null;}},
     back:function(point){_lastAddr=0;showAddress(point.lat,point.lng);}

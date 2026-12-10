@@ -7,6 +7,16 @@ for(const r of [{t:'202612090000',swl:'129'},{t:'202612101150',swl:' '},{t:'2026
 assert.equal(c.captureDate('20250230'),null);
 assert.equal(c.chooseEsri([{attributes:{SRC_DATE:20221112,MinMapLevel:12,MaxMapLevel:18,DrawOrder:80}}],10),null);
 assert.equal(c.chooseEsri([{attributes:{SRC_DATE:20221112,MinMapLevel:12,MaxMapLevel:18,DrawOrder:80}}],16).date,'20221112');
-const fc=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../chungju_water.geojson'),'utf8'));
-assert(c.supported(36.9314,128.04133,fc));assert.equal(c.supported(37.55,126.97,fc),false);assert.equal(c.supported(36.98,128.35,fc),false);assert.equal(c.supported(37.0036,127.9956,fc),false);
-console.log('water imagery data guards: OK');
+const fc=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/waterlevel-lakes.json'),'utf8'));
+assert.equal(fc.features.length,21);
+for(const f of fc.features){
+ assert(/^\d{7}$/.test(f.properties.cd));
+ const rings=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+ let found=false;
+ for(const p of rings){for(const xy of p[0]){if(c.lakeMatches(xy[1],xy[0],fc).some(x=>x.cd===f.properties.cd)){found=true;break;}}if(found)break;}
+ assert(found,f.properties.lake+' must resolve inside its own geometry');
+}
+assert(c.lakeMatches(36.9314,128.04133,fc).some(x=>x.cd==='1003110'));
+assert.equal(c.lakeMatches(37.55,126.97,fc).length,0);
+assert.equal(c.lakeMatches(36.98,128.35,fc).some(x=>x.cd==='1003110'),false);
+console.log('water imagery data guards and 21 lake footprints: OK');

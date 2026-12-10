@@ -1,11 +1,11 @@
-const APP_CACHE = 'mycanoe-app-v26';
+const APP_CACHE = 'mycanoe-app-v27';
 const LEGACY_PACK_CACHE = 'mycanoe-offline-pack-v1';
 const PACK_CACHE_PREFIX = 'mycanoe-offline-pack-v2-';
 const ESRI_IMAGERY_HOST = 'server.arcgisonline.com';
 
 const APP_SHELL = [
-  '/assets/water-imagery.js?v=20261210',
-  '/assets/water-imagery.css?v=20261210',
+  '/assets/water-imagery.js?v=20261210b',
+  '/assets/water-imagery.css?v=20261210b',
   '/assets/channel-welcome.js?v=20261206',
   '/assets/channel-welcome.css?v=20261206',
   '/assets/channel-notifications.js?v=20261206',

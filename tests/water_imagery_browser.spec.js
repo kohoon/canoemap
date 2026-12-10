@@ -6,7 +6,7 @@ test.afterAll(async()=>new Promise(r=>server.close(r)));
 for(const mobile of [false,true])test(`location comparison, stale data and unsupported areas ${mobile?'mobile':'desktop'}`,async()=>{
 const browser=await chromium.launch({headless:true,...(process.platform==='darwin'?{executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{})});
 const page=await browser.newPage({viewport:{width:mobile?390:1360,height:mobile?844:950},isMobile:mobile,hasTouch:mobile});let stale=false;
-await page.route('https://mycanoe-map.kohoon0140.workers.dev/**',r=>r.fulfill({json:[]}));
+await page.route('https://mycanoe-map.kohoon0140.workers.dev/**',r=>{const u=new URL(r.request().url());return r.fulfill({json:u.pathname==='/imagery-date'?(u.searchParams.has('refresh')?{status:'unresolved'}:{status:'matched',date:'20250712',confidence:'원본 대조 추정',fingerprints:[{url:'https://xdworld.vworld.kr/2d/Satellite/service/16/56077/25524.jpeg',sha256:'8b8de25196fffa0283bfdddb6d3f0c7c733552d6f2482ead819be1f4b5bcfaab'}]}):[]});});
 await page.route('https://api.hrfco.go.kr/**',r=>{const url=r.request().url(),date=url.match(/\/1D\/1003110\/(\d{8})\//)?.[1];const t=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Date.now()-(stale?86400000:0))).replace(/\D/g,'');r.fulfill({json:{content:[{ymdhm:date||t,swl:date==='20221112'?'135.846':date==='20250712'?'122.380':'129.479'}]}});});
 await page.route('https://services.arcgisonline.com/**/4/query?**',r=>r.fulfill({json:{features:[{attributes:{SRC_DATE:20221112,MinMapLevel:12,MaxMapLevel:18,DrawOrder:80}}]}}));
 await page.route('https://xdworld.vworld.kr/**',r=>r.fulfill({contentType:'image/jpeg',body:Buffer.from('changed tile')}));
@@ -17,8 +17,20 @@ await page.getByRole('button',{name:'수위·위성사진 비교',exact:true}).c
 await panel.locator('[data-map="vworld"]').click();await expect(panel).toContainText('7.10m 높음');expect(await page.evaluate(()=>_satSrc)).toBe('vworld');
 const bounds=await panel.boundingBox();expect(bounds.y).toBeGreaterThanOrEqual(0);expect(bounds.y+bounds.height).toBeLessThanOrEqual(mobile?844:950);expect(await panel.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(false);
 await page.screenshot({path:'/tmp/water-imagery-'+(mobile?'mobile':'desktop')+'.png'});
-await page.evaluate(()=>{crypto.subtle.digest=window.__restoreDigest;openWaterImagery();});await expect(panel.locator('[data-source="vworld"]')).toContainText('촬영일 미확인');await expect(panel.locator('[data-source="vworld"]')).not.toContainText('122.38');
+await page.evaluate(()=>{crypto.subtle.digest=window.__restoreDigest;openWaterImagery();});await expect(panel.locator('[data-source="vworld"]')).toContainText('원본 대조 추가 확인 필요');await expect(panel.locator('[data-source="vworld"]')).not.toContainText('122.38');
 stale=true;await page.evaluate(()=>{delete _damCache['1003110'];openWaterImagery();});await expect(panel).toContainText('현재 판정 불가');await expect(panel).not.toContainText('6.37m 낮음');
-await page.evaluate(()=>{window._curAddr={lat:37.55,lng:126.97};openWaterImagery();});await expect(panel).toContainText('지원 범위 밖');await expect(panel).not.toContainText('129.48');
+await page.evaluate(()=>{window._curAddr={lat:37.55,lng:126.97};openWaterImagery();});await expect(panel).toContainText('촬영정보만 표시');await expect(panel).not.toContainText('129.48');
 await panel.getByRole('button',{name:'비교 닫기'}).click();await expect(panel).toHaveCount(0);expect(errors).toEqual([]);await browser.close();
+});
+test('different lakes use their own station for the same capture day',async()=>{
+ const browser=await chromium.launch({headless:true,...(process.platform==='darwin'?{executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{})});const page=await browser.newPage();const seen=[];
+ await page.route('https://mycanoe-map.kohoon0140.workers.dev/**',r=>r.fulfill({json:[]}));
+ await page.route('https://services.arcgisonline.com/**/4/query?**',r=>r.fulfill({json:{features:[{attributes:{SRC_DATE:20221112,MinMapLevel:12,MaxMapLevel:18,DrawOrder:80}}]}}));
+ await page.route('https://api.hrfco.go.kr/**',r=>{const u=r.request().url(),cd=u.match(/\/(?:10M|1D)\/(\d{7})/)[1],date=u.match(/\/1D\/\d{7}\/(\d{8})\//)?.[1];seen.push({cd,date});const t=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).replace(/\D/g,'');r.fulfill({json:{content:[{ymdhm:date||t,swl:cd==='1012110'?(date?'181.20':'180.00'):(date?'135.846':'129.479')}]}});});
+ await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.CanoeWaterImagery);
+ await page.evaluate(()=>{hideGate();map.setView([36.9314,128.0413],16,{animate:false});window._curAddr={lat:36.9314,lng:128.0413};openWaterImagery();});
+ await expect(page.locator('#waterImageryPanel')).toContainText('6.37m 낮음');
+ await page.evaluate(()=>{window._curAddr={lat:38.0139512,lng:127.9408772};openWaterImagery();});
+ await expect(page.locator('#waterImageryPanel')).toContainText('소양강댐 현재 수위');await expect(page.locator('#waterImageryPanel')).toContainText('1.20m 낮음');
+ expect(seen.some(x=>x.cd==='1012110'&&x.date==='20221112')).toBe(true);await browser.close();
 });

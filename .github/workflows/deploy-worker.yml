@@ -90,6 +90,18 @@ jobs:
       - name: Verify account-wide channel invitation
         run: node tests/test_channel_welcome_worker.mjs
 
+      - name: Verify imagery date matching queue
+        run: node tests/test_imagery_date_worker.mjs
+
+      - name: Configure imagery processor authentication
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          IMAGERY_PROCESSOR_KEY: ${{ secrets.IMAGERY_PROCESSOR_KEY }}
+        run: |
+          test -n "$IMAGERY_PROCESSOR_KEY"
+          printf '%s' "$IMAGERY_PROCESSOR_KEY" | npx --yes wrangler secret put IMAGERY_PROCESSOR_KEY --config wrangler.toml
+
       - name: Deploy Cloudflare Worker
         run: npx --yes wrangler deploy --config wrangler.toml
         env:
