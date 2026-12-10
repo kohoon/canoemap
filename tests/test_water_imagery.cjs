@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const c=require('../assets/water-imagery.js');
+assert.equal(c.numeric(' '),null);assert.equal(c.numeric(null),null);
+const now=Date.parse('2026-12-10T12:00:00+09:00');
+assert(c.fresh({t:'202612101150',swl:'129.479',src:'10M'},now));
+for(const r of [{t:'202612090000',swl:'129'},{t:'202612101150',swl:' '},{t:'202612101150',swl:'129',src:'1D'},{t:'202612101300',swl:'129'}])assert.equal(c.fresh(r,now),false);
+assert.equal(c.captureDate('20250230'),null);
+assert.equal(c.chooseEsri([{attributes:{SRC_DATE:20221112,MinMapLevel:12,MaxMapLevel:18,DrawOrder:80}}],10),null);
+assert.equal(c.chooseEsri([{attributes:{SRC_DATE:20221112,MinMapLevel:12,MaxMapLevel:18,DrawOrder:80}}],16).date,'20221112');
+const fc=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../chungju_water.geojson'),'utf8'));
+assert(c.supported(36.9314,128.04133,fc));assert.equal(c.supported(37.55,126.97,fc),false);assert.equal(c.supported(36.98,128.35,fc),false);assert.equal(c.supported(37.0036,127.9956,fc),false);
+console.log('water imagery data guards: OK');

@@ -21,4 +21,6 @@ cp admin_dong_index.json "$STAGE_DIR/"
 cp -R admin_dong "$STAGE_DIR/"
 mkdir -p "$STAGE_DIR/assets"
 cp -R assets/expedition "$STAGE_DIR/assets/"
+cp assets/water-imagery.js assets/water-imagery.css "$STAGE_DIR/assets/"
+cp chungju_water.geojson "$STAGE_DIR/"
 npx --yes wrangler pages deploy "$STAGE_DIR" --project-name mycanoe-tour --branch main --commit-dirty=true

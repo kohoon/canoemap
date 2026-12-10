@@ -6,6 +6,7 @@ on:
     paths:
       - "tour/**"
       - "assets/expedition/**"
+      - "assets/water-imagery.*"
       - "assets/channel-*.js"
       - "assets/channel-*.css"
       - "favicon*"
@@ -48,6 +49,9 @@ jobs:
       - name: Verify Python tests
         run: python3 -m unittest discover -s tests -p 'test_*.py'
 
+      - name: Verify imagery comparison data guards
+        run: node tests/test_water_imagery.cjs
+
       - name: Prepare Pages artifact
         run: |
           mkdir -p "$RUNNER_TEMP/mycanoe-tour"
@@ -60,7 +64,8 @@ jobs:
           cp -R admin_dong "$RUNNER_TEMP/mycanoe-tour/"
           mkdir -p "$RUNNER_TEMP/mycanoe-tour/assets"
           cp -R assets/expedition "$RUNNER_TEMP/mycanoe-tour/assets/"
-          cp assets/channel-*.js assets/channel-*.css "$RUNNER_TEMP/mycanoe-tour/assets/"
+          cp assets/channel-*.js assets/channel-*.css assets/water-imagery.js assets/water-imagery.css "$RUNNER_TEMP/mycanoe-tour/assets/"
+          cp chungju_water.geojson "$RUNNER_TEMP/mycanoe-tour/"
 
       - name: Deploy Cloudflare Pages
         run: npx --yes wrangler pages deploy "$RUNNER_TEMP/mycanoe-tour" --project-name mycanoe-tour --branch main --commit-dirty=true
