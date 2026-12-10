@@ -1,0 +1,29 @@
+name: Check VWorld map health
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/check_vworld_health.py'
+      - 'tests/test_vworld_health.py'
+      - '.github/workflows/check-vworld-health.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vworld-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify error detection
+        run: python3 -m unittest discover -s tests -p 'test_vworld_health.py'
+      - name: Check production map and imagery
+        run: python3 tools/check_vworld_health.py
