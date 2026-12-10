@@ -1531,17 +1531,12 @@ map.createPane('satLabelsPane'); map.getPane('satLabelsPane').style.zIndex='350'
 // Esri World Imagery + OSM 반투명 라벨(리 단위 한글 지명, 키 불필요)
 const satImgEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   {maxNativeZoom:SAT_NATIVEZOOM_E,maxZoom:SAT_MAXZOOM_E,attribution:'Tiles © Esri'});
-// 두 위성 공통 라벨: VWorld Hybrid(투명 PNG, 한글 지명·도로·경계) → 위성사진 선명(구글어스식).
-// (구: OSM 타일 0.4 불투명 → 위성이 뿌옇게 흐려지는 문제 → 투명 오버레이로 교체. VKEY 없으면 OSM 폴백)
-// maxZoom 명시 필수: L.tileLayer 기본 maxZoom=18 이라 미지정 시 확대 단계에서 렌더 멈춤(공백).
-const satLabels = VKEY
-  ? L.tileLayer('https://api.vworld.kr/req/wmts/1.0.0/'+VKEY+'/Hybrid/{z}/{y}/{x}.png',
-      {maxNativeZoom:SAT_MAXZOOM_V,maxZoom:SAT_MAXZOOM_E,pane:'satLabelsPane',attribution:'© VWorld(국토지리정보원)'})
-  : L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {subdomains:'abc',maxNativeZoom:SAT_MAXZOOM_V,maxZoom:SAT_MAXZOOM_E,pane:'satLabelsPane',opacity:0.4,attribution:OSM_ATTR});
-// VWorld 정사영상(국토지리정보원). VKEY 도메인잠금, 브라우저 직접 호출. 라벨은 위 OSM 공용.
-const satImgV = VKEY ? L.tileLayer('https://api.vworld.kr/req/wmts/1.0.0/'+VKEY+'/Satellite/{z}/{y}/{x}.jpeg',
-  {maxNativeZoom:SAT_MAXZOOM_V,maxZoom:SAT_MAXZOOM_V,attribution:'© VWorld(국토지리정보원)'}) : null;
+// VWorld 공개 XYZ 타일은 인증키를 쓰지 않는다. 주소·검색 API의 키 만료와 지도 표시는 분리한다.
+// satLabelsPane은 투명 Hybrid 라벨 전용이며 지도 객체 선택을 가리지 않는다.
+const satLabels = L.tileLayer('https://xdworld.vworld.kr/2d/Hybrid/service/{z}/{x}/{y}.png',
+  {maxNativeZoom:SAT_MAXZOOM_V,maxZoom:SAT_MAXZOOM_E,pane:'satLabelsPane',attribution:'© VWorld(국토지리정보원)'});
+const satImgV = L.tileLayer('https://xdworld.vworld.kr/2d/Satellite/service/{z}/{x}/{y}.jpeg',
+  {maxNativeZoom:SAT_MAXZOOM_V,maxZoom:SAT_MAXZOOM_V,attribution:'© VWorld(국토지리정보원)'});
 const baseSat = L.layerGroup();   // 내용은 setSatSource 가 Esri/VWorld 로 교체
 const JAPAN_LAKES=__JAPAN_LAKES__;   // 일본 국토지리원 조사 호수 77곳
 const japanLakeLabels=L.layerGroup();
@@ -1565,9 +1560,7 @@ let _offlinePack=null,_offlineCandidate=null,_offlineBusy=false,_offlineReady=fa
 let _offlineDetected=!navigator.onLine;
 function _offToast(m){const h=document.getElementById('hint');if(!h)return;h.textContent=m;h.style.opacity='1';clearTimeout(window._offHid);window._offHid=setTimeout(function(){h.style.opacity='0';},3800);}
 let _satSrc='esri'; try{ _satSrc=localStorage.getItem('mc_satsrc')||'esri'; }catch(e){}
-if(_satSrc==='vworld' && !satImgV) _satSrc='esri';   // 키 없으면 Esri 고정
 function setSatSource(src){
-  if(src==='vworld' && !satImgV) src='esri';
   _satSrc=src; try{ localStorage.setItem('mc_satsrc',src); }catch(e){}
   baseSat.clearLayers();
   baseSat.addLayer(src==='vworld' ? satImgV : satImgEsri);
@@ -4643,7 +4636,6 @@ function _syncSatToggle(){
   el.querySelectorAll('[data-src]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-src')===_satSrc); });
 }
 (function(){
-  if(!satImgV) return;   // VWorld 키 없으면 토글 생략(Esri 단독)
   const c=_layerControl && _layerControl.getContainer(); if(!c) return;
   const base=c.querySelector('.leaflet-control-layers-base'); if(!base) return;
   const t=L.DomUtil.create('div','sat-src'); t.id='satSrcToggle';
