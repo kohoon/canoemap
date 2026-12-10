@@ -25,5 +25,5 @@ jobs:
           python-version: '3.12'
       - name: Verify error detection
         run: python3 -m unittest discover -s tests -p 'test_vworld_health.py'
-      - name: Check production map and imagery
-        run: python3 tools/check_vworld_health.py
+      - name: Check production map configuration
+        run: python3 tools/check_vworld_health.py --site-only

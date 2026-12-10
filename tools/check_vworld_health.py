@@ -82,7 +82,7 @@ def check(name, url, layer=None):
     return {'name': name, 'ok': False, 'error': error}
 
 
-def probes():
+def probes(site_only=False):
     jobs = [('운영 지도', SITE, None)]
     for place, lat, lon, zoom in [('충주호', 36.9314, 128.0413, 17), ('서울', 37.55, 126.97, 12), ('소양호', 37.94, 127.86, 19)]:
         n = 2 ** zoom
@@ -90,6 +90,8 @@ def probes():
         y = int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
         for layer, ext in [('Satellite', 'jpeg'), ('Hybrid', 'png')]:
             jobs.append((f'{place} {layer} z{zoom}', f'{BASE}{layer}/service/{zoom}/{x}/{y}.{ext}', layer))
+    if site_only:
+        jobs = jobs[:1]
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
         return list(pool.map(lambda job: check(*job), jobs))
 
@@ -103,8 +105,9 @@ def transition(previous, failures):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--state', type=Path)
+    parser.add_argument('--site-only', action='store_true', help='Check production configuration only; overseas runners cannot reach VWorld tiles reliably')
     args = parser.parse_args()
-    results = probes()
+    results = probes(site_only=args.site_only)
     failures = [item for item in results if not item['ok']]
     previous = {}
     if args.state and args.state.exists():
