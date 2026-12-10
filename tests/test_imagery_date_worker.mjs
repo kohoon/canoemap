@@ -34,3 +34,7 @@ assert.equal((await send('/imagery-analysis-status',{method:'POST',headers,body:
 assert.equal((await send('/imagery-analysis-status',{method:'POST',headers,body:JSON.stringify({status:'running',total:5785,processed:12,matched:5,published:12})})).status,200);
 assert.equal((await (await send('/imagery-analysis-status')).json()).processed,12);
 console.log('Bulk publication, verified spatial reuse, and progress authentication: OK');
+const outage={...env,PLACES:{...env.PLACES,put:async()=>{throw Error('KV write limit exceeded');}}};
+const publicError=await handleImageryDate(new Request('https://test/imagery-date?lat=37.7777&lng=127.7777'),outage,deps);assert.equal(publicError.status,503);assert.equal((await publicError.json()).reason,undefined);
+const privateError=await handleImageryDate(new Request('https://test/imagery-analysis-status',{method:'POST',headers,body:JSON.stringify({status:'running',total:10,processed:1})}),outage,deps);assert.equal(privateError.status,503);assert.match((await privateError.json()).reason,/KV write limit/);
+console.log('Storage failures remain recoverable without public internal-error disclosure: OK');

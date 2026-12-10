@@ -16,7 +16,7 @@ export function validResult(b){
   if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10).replaceAll('-','')!==b.date||date.getTime()>Date.now())return false;
   return b.fingerprints.every(f=>f&&/^https:\/\/xdworld\.vworld\.kr\/2d\/Satellite\/service\/(?:16|17|18|19)\/\d{1,7}\/\d{1,7}\.jpeg$/.test(f.url)&&/^[a-f0-9]{64}$/.test(f.sha256));
 }
-export async function handleImageryDate(req,env,deps){
+async function handleImageryDateInner(req,env,deps){
   const u=new URL(req.url),path=u.pathname;if(!['/imagery-date','/imagery-date-jobs','/imagery-analysis-status'].includes(path))return null;
   const origin=req.headers.get('Origin')||new URL(env.SITE_URL||'https://canoe.crowdbase.kr').origin;
   const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type, X-Imagery-Processor-Key','Access-Control-Allow-Methods':'GET, POST, OPTIONS',Vary:'Origin'};
@@ -58,4 +58,13 @@ export async function handleImageryDate(req,env,deps){
   if(!job&&saved&&u.searchParams.get('refresh')!=='1'&&(saved.status!=='failed'||Date.now()-Date.parse(saved.checkedAt)<600000))return J(saved);
   if(!job){if(await deps.rateLimited(env,'imagery-date-queue',ip,6))return J({status:'busy'},429);const count=await kv.list({prefix:JOB,limit:101});if(count.keys.length>=100)return J({status:'busy'},503);job={...point,revision:crypto.randomUUID(),requestedAt:new Date().toISOString()};await kv.put(JOB+point.id,JSON.stringify(job),{expirationTtl:2*86400});}
   return J({status:'queued',requestedAt:job.requestedAt,lat:job.lat,lng:job.lng,z:job.z});
+}
+
+export async function handleImageryDate(req,env,deps){
+  try{return await handleImageryDateInner(req,env,deps);}
+  catch(error){
+    const authorized=!!env.IMAGERY_PROCESSOR_KEY&&deps.safeEqual(req.headers.get('X-Imagery-Processor-Key')||'',env.IMAGERY_PROCESSOR_KEY);
+    const body={status:'unavailable',error:'imagery_storage_unavailable',...(authorized?{reason:String(error.message||error).slice(0,350)}:{})};
+    return new Response(JSON.stringify(body),{status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','Access-Control-Allow-Origin':req.headers.get('Origin')||new URL(env.SITE_URL||'https://canoe.crowdbase.kr').origin,'Vary':'Origin'}});
+  }
 }
