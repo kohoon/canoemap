@@ -159,7 +159,7 @@ def analyse(job):
 
 def processor_api(method,body=None):
     key=SECRET.read_text().strip()
-    req=urllib.request.Request(BASE+'/imagery-date-jobs',data=json.dumps(body).encode() if body is not None else None,method=method,headers={'X-Imagery-Processor-Key':key,'Content-Type':'application/json'})
+    req=urllib.request.Request(BASE+'/imagery-date-jobs',data=json.dumps(body).encode() if body is not None else None,method=method,headers={'X-Imagery-Processor-Key':key,'Content-Type':'application/json','User-Agent':'Mozilla/5.0 (compatible; CanoeMapImagery/1.0)'})
     with urllib.request.urlopen(req,timeout=25) as r:return json.load(r)
 
 
