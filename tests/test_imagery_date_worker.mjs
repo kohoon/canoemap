@@ -38,3 +38,16 @@ const outage={...env,PLACES:{...env.PLACES,put:async()=>{throw Error('KV write l
 const publicError=await handleImageryDate(new Request('https://test/imagery-date?lat=37.7777&lng=127.7777'),outage,deps);assert.equal(publicError.status,503);assert.equal((await publicError.json()).reason,undefined);
 const privateError=await handleImageryDate(new Request('https://test/imagery-analysis-status',{method:'POST',headers,body:JSON.stringify({status:'running',total:10,processed:1})}),outage,deps);assert.equal(privateError.status,503);assert.match((await privateError.json()).reason,/KV write limit/);
 console.log('Storage failures remain recoverable without public internal-error disclosure: OK');
+const {ImageryAnalysisStore,imageryStorage}=await import('../workers/imagery-storage.mjs');
+const durableRows=new Map();const durable=new ImageryAnalysisStore({storage:{get:async k=>durableRows.get(k),put:async(k,v)=>durableRows.set(k,v),list:async({prefix})=>new Map([...durableRows].filter(([k])=>k.startsWith(prefix)))}});
+const separated={...outage,IMAGERY_STORE:{idFromName:n=>n,get:()=>({fetch:(url,opts)=>durable.fetch(new Request(url,opts))})}};
+const statusWrite=await handleImageryDate(new Request('https://test/imagery-analysis-status',{method:'POST',headers,body:JSON.stringify({status:'running',total:5785,processed:421})}),separated,deps);
+assert.equal(statusWrite.status,200);
+assert.equal((await (await handleImageryDate(new Request('https://test/imagery-analysis-status'),separated,deps)).json()).processed,421);
+const isolated=imageryStorage(separated);
+store.set('imgjob:v1:legacy',JSON.stringify({revision:'old'}));
+assert.equal((await isolated.get('imgjob:v1:legacy','json')).revision,'old');
+await isolated.delete('imgjob:v1:legacy');assert.equal(await isolated.get('imgjob:v1:legacy','json'),null);
+assert(!(await isolated.list({prefix:'imgjob:v1:',limit:100})).keys.some(k=>k.name==='imgjob:v1:legacy'));
+await isolated.put('expiry','old',{expirationTtl:60});durableRows.get('expiry').expires=Date.now()-1;assert.equal(await isolated.get('expiry','json'),null);
+console.log('Dedicated imagery writes survive exhausted shared KV, preserving migration and deletion: OK');

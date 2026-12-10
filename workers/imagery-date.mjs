@@ -1,3 +1,4 @@
+import {imageryStorage} from './imagery-storage.mjs';
 const JOB='imgjob:v1:', RESULT='imgdate:v1:', AREA='imgarea:v1:';
 export function tileAt(point){const n=2**point.z;return {x:Math.floor((point.lng+180)/360*n),y:Math.floor((1-Math.asinh(Math.tan(point.lat*Math.PI/180))/Math.PI)/2*n)};}
 export function coverageContains(point,ring){if(!Array.isArray(ring)||ring.length<4)return false;let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>point.lat)!==(b[1]>point.lat)&&point.lng<(b[0]-a[0])*(point.lat-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
@@ -22,7 +23,7 @@ async function handleImageryDateInner(req,env,deps){
   const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type, X-Imagery-Processor-Key','Access-Control-Allow-Methods':'GET, POST, OPTIONS',Vary:'Origin'};
   const J=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
   if(!deps.allowed(req,env))return J({error:'origin'},403);if(req.method==='OPTIONS')return new Response(null,{headers:cors});
-  if(!env.PLACES)return J({status:'unavailable'},503);const kv=env.PLACES;
+  if(!env.PLACES&&!env.IMAGERY_STORE)return J({status:'unavailable'},503);const kv=imageryStorage(env);
   if(path==='/imagery-analysis-status'){
     if(req.method==='GET')return J(await kv.get('imgbatch:status','json')||{status:'not_started'});
     if(req.method!=='POST')return J({error:'method'},405);

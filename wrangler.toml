@@ -24,3 +24,12 @@ class_name = "ChannelWelcomeState"
 [[migrations]]
 tag = "channel-welcome-v1"
 new_sqlite_classes = ["ChannelWelcomeState"]
+
+# Dedicated imagery storage does not consume member/place KV writes.
+[[durable_objects.bindings]]
+name = "IMAGERY_STORE"
+class_name = "ImageryAnalysisStore"
+
+[[migrations]]
+tag = "imagery-store-v1"
+new_sqlite_classes = ["ImageryAnalysisStore"]
