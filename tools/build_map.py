@@ -1961,7 +1961,15 @@ function vworldJsonp(path,params,timeoutMs){
     const name='__vwj'+(_jpId++),s=document.createElement('script');let done=false;
     function cleanup(){try{delete window[name];}catch(e){}if(s.parentNode)s.parentNode.removeChild(s);}
     const timer=setTimeout(function(){if(!done){done=true;cleanup();reject(new Error('upstream'));}},timeoutMs||10000);
-    window[name]=function(d){if(done)return;done=true;clearTimeout(timer);cleanup();resolve(d);};
+    window[name]=function(d){
+      if(done)return;done=true;clearTimeout(timer);cleanup();
+      const response=d&&d.response,error=response&&response.error||d&&d.error;
+      if(error||(response&&response.status==='ERROR')){
+        const code=String(error&&error.code||'').toUpperCase();
+        reject(new Error(code==='EXPIRE_KEY'?'expired-key':(/KEY|DOMAIN|AUTH/.test(code)?'auth-error':(/LIMIT|QUOTA/.test(code)?'rate-limit':'upstream'))));return;
+      }
+      resolve(d);
+    };
     s.onerror=function(){if(!done){done=true;clearTimeout(timer);cleanup();reject(new Error('upstream'));}};
     const q=Object.keys(params||{}).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]);}).join('&');
     s.src='https://api.vworld.kr'+path+'?'+q+'&key='+encodeURIComponent(VKEY)+'&domain='+encodeURIComponent(location.origin)+'&callback='+name;
@@ -2197,7 +2205,7 @@ async function checkLandOwnership(){
     gaEvent('land_ownership_check',{result:cat});
   }catch(e){
     const code=String(e&&e.message||'');
-    const msg=code==='not-configured'?'소유정보 연동 준비 중입니다.':(code==='not-found'?'이 위치의 필지 정보를 찾지 못했습니다.':(code==='rate-limit'?'잠시 후 다시 확인해 주세요.':'소유정보를 불러오지 못했습니다.'));
+    const msg=code==='expired-key'?'토지정보 제공기관의 인증키가 만료되어 조회할 수 없습니다.':(code==='auth-error'?'토지정보 제공기관 인증 오류로 조회할 수 없습니다.':(code==='not-configured'?'소유정보 연동 준비 중입니다.':(code==='not-found'?'이 위치의 필지 정보를 찾지 못했습니다.':(code==='rate-limit'?'잠시 후 다시 확인해 주세요.':'소유정보를 불러오지 못했습니다.'))));
     box.innerHTML='<div class="land-own-card"><span class="land-own-badge unknown">확인 불가</span><br><small>'+msg+'</small></div>';
   }finally{btn.disabled=false;btn.textContent='🏷 다시 조회';}
 }

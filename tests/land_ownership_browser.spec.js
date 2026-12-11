@@ -97,3 +97,37 @@ test('address popup checks and clears one parcel on demand', async () => {
   await context.close();
   await browser.close();
 });
+
+for (const failureAt of ['/req/data', '/ned/data/ladfrlList']) {
+  test(`expired VWorld key at ${failureAt} is not reported as missing parcel`, async () => {
+    const browser = await chromium.launch(process.platform === 'darwin'
+      ? { headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }
+      : { headless: true });
+    const page = await browser.newPage();
+    const requests = [];
+    await page.route('https://api.vworld.kr/**', async (route) => {
+      const url = new URL(route.request().url());
+      requests.push(url.pathname);
+      const data = url.pathname === failureAt
+        ? { response: { status: 'ERROR', error: { code: 'EXPIRE_KEY', text: '인증키가 만료되었습니다.' } } }
+        : { response: { status: 'OK', result: { featureCollection: { features: [{ properties: { pnu: '5111025027200670000' } }] } } } };
+      await route.fulfill({ status: 200, contentType: 'application/javascript', body: `${url.searchParams.get('callback')}(${JSON.stringify(data)})` });
+    });
+    try {
+      await page.goto(baseURL + '/', { waitUntil: 'domcontentloaded' });
+      await page.evaluate(async () => {
+        document.querySelector('#gate').style.display = 'none';
+        vworldReverse = async () => ({ parcel: '테스트 필지', road: '' });
+        await showAddress(37.945, 127.715);
+      });
+      await page.locator('#landOwnBtn').click();
+      await expect(page.locator('#landOwnResult')).toContainText('인증키가 만료');
+      await expect(page.locator('#landOwnResult')).not.toContainText('필지 정보를 찾지 못');
+      await expect(page.locator('#landOwnBtn')).toBeEnabled();
+      expect(await page.evaluate(() => _landOwnershipLayer === null)).toBe(true);
+      expect(requests).toEqual(failureAt === '/req/data' ? ['/req/data'] : ['/req/data', '/ned/data/ladfrlList']);
+    } finally {
+      await browser.close();
+    }
+  });
+}
