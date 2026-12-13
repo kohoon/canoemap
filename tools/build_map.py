@@ -113,10 +113,14 @@ print(f"일본 호수 라벨 {len(japan_lakes)}곳")
 # ---- 수상레저 금지구역: 해수면(해경청 SHP) + 내수면(고시 도면 디지타이징) ----
 # 외부 fetch용 단일 wlz.geojson 으로 병합 생성(런타임에 줌인 시 fetch). HTML 임베드 안 함.
 wlz = {"type": "FeatureCollection", "features": []}
+from wlz_review import apply_review
 for _wf in ("wlz_polygons.geojson", "wlz_inland.geojson"):
     _p = DATA / _wf
     if _p.exists():
-        wlz["features"] += json.loads(_p.read_text(encoding="utf-8"))["features"]
+        _wfc = json.loads(_p.read_text(encoding="utf-8"))
+        if _wf == "wlz_inland.geojson":
+            apply_review(_wfc, DATA)
+        wlz["features"] += _wfc["features"]
 (BASE / "wlz.geojson").write_text(json.dumps(wlz, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(f"수상레저금지 {len(wlz['features'])}구역(해수면+내수면) → wlz.geojson")
 
@@ -2427,6 +2431,22 @@ function wlzCanoeStatus(t){
   if(t.indexOf('동력')>=0) return -1;
   return 0;
 }
+function wlzCraftStatus(p){
+  if(p.craft) return p.craft.unpowered==='prohibited'?1:p.craft.unpowered==='not-targeted'?-1:0;
+  return wlzCanoeStatus(p.target);
+}
+function wlzPeriodStatus(p,day){
+  const s=p.schedule;
+  if(!s) return '';
+  day=day||new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+  if(s.kind==='all-year') return '연중';
+  if(s.kind==='dated') return day<s.start?'지정기간 전':day>s.end?'기재 기간 종료 · 변경 고시 확인 필요':'현재 지정기간';
+  if(s.kind==='annual'){
+    const md=day.slice(5), inside=s.start<=s.end?(md>=s.start&&md<=s.end):(md>=s.start||md<=s.end);
+    return inside?'현재 금지기간':'계절 금지기간 외';
+  }
+  return '기간 확인 필요';
+}
 function wlzBansCanoe(t){ return wlzCanoeStatus(t)===1; }
 function _lazyLoadWlz(){
   if(wlzLayer) return Promise.resolve(wlzLayer);
@@ -2435,18 +2455,23 @@ function _lazyLoadWlz(){
     .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
     .then(function(fc){
       wlzLayer = L.geoJSON(fc, {
-        style:function(f){ const status=wlzCanoeStatus((f.properties||{}).target);
+        style:function(f){ const status=wlzCraftStatus(f.properties||{});
           return status===1? {color:'#e65100', weight:1.2, fillColor:'#ff9800', fillOpacity:0.35}
                : status===-1? {color:'#546e7a', weight:1.2, dashArray:'4 3', fillColor:'#90a4ae', fillOpacity:0.22}
                             : {color:'#8d6e00', weight:1.2, dashArray:'6 3', fillColor:'#ffd54f', fillOpacity:0.28}; },
         onEachFeature:function(f,l){ const p=f.properties||{};
-          const status=wlzCanoeStatus(p.target);
+          const status=wlzCraftStatus(p);
           const canoe=status===1?' <span style="color:#e65100;font-weight:700">(카누 포함)</span>'
-            :(status===-1?' <span style="color:#546e7a">(동력만, 카누 가능)</span>'
+            :(status===-1?' <span style="color:#546e7a">(이 지정은 동력 대상)</span>'
                          :' <span style="color:#8d6e00;font-weight:700">(카누 적용 여부 확인 필요)</span>');
           l.bindPopup('<b>⛔ 수상레저 금지구역</b><br><b>'+pmEsc(p.name||'')+'</b>'
             +'<br>금지대상: '+pmEsc(p.target||'공식 현황표 미기재')+canoe
+            +(p.craft?'<br>동력: '+(p.craft.powered==='prohibited'?'금지':'확인 필요')+' · 무동력: '+(p.craft.unpowered==='prohibited'?'금지':p.craft.unpowered==='not-targeted'?'이 지정의 대상 아님':'확인 필요'):'')
             +(p.period?'<br>기간: '+pmEsc(p.period):'')
+            +(p.schedule?' · '+pmEsc(wlzPeriodStatus(p)):'')
+            +(p.legalExtent?'<br>고시 범위: '+pmEsc(p.legalExtent):'')
+            +(p.sourceConflict?'<br><small>'+pmEsc(p.sourceConflict)+'</small>':'')
+            +(p.noticeUrl?'<br><a href="'+pmEsc(p.noticeUrl)+'" target="_blank" rel="noopener">'+pmEsc(p.noticeNumber||'고시 원문')+'</a>':'')
             +(p.note?'<br><small>'+pmEsc(p.note)+'</small>':'')
             +(p.office?'<br><small>'+pmEsc(p.office)+'</small>':'')); }
       });

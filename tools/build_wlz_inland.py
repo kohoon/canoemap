@@ -20,7 +20,7 @@ except Exception:
     pass
 
 NOTE = "공식 지정현황(2024) 기반 대략 표시(세부구간은 관할 고시 참조)"
-MOTOR_NOTE = "동력 수상레저기구 금지(카누·카약 등 무동력은 허용)"
+MOTOR_NOTE = "동력 수상레저기구 대상 금지구역 · 지도 경계는 근사"
 
 def buffer_path(latlngs, width_m):
     half = width_m / 2.0
@@ -269,7 +269,8 @@ def main():
     print("진교저수지…"); add("하동 진교저수지(상수원)", lake_zone("진교|백련",[35.02692,127.8828],(350,400)), ALL_,"연중","하동군"); S()
     print("청용저수지…"); add("하동 청용저수지(옥종상수원)", lake_zone("청용",[35.17451,127.85312],(220,380)), ALL_,"연중","하동군")
 
-    fc={"type":"FeatureCollection","features":feats}
+    from wlz_review import apply_review
+    fc=apply_review({"type":"FeatureCollection","features":feats}, DATA)
     (DATA/"wlz_inland.geojson").write_text(json.dumps(fc,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(f"[done] {len(feats)}개 구역 → wlz_inland.geojson")
     print("제외(위치 미상): 포천 화적연·영로교, 안동댐 산야리 / 중복(상수원 레이어): 일부 구간 겹침 허용")

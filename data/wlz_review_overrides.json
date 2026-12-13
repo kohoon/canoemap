@@ -1,0 +1,521 @@
+{
+  "checkedAt": "2026-12-13",
+  "patches": {
+    "한강 여의도1구역(물빛무대~마포대교 하류400m)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "text-and-map-checked",
+      "schedule": {
+        "kind": "dated",
+        "start": "2026-08-01",
+        "end": "2029-07-31"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "not-targeted"
+      },
+      "period": "2026.8.1~2029.7.31",
+      "noticeNumber": "미래한강본부고시 제2026-334호",
+      "noticeDate": "2026-07-30",
+      "noticeUrl": "https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260729143129_10900.pdf#page=435",
+      "checkedAt": "2026-12-13",
+      "legalExtent": "400m × 50m",
+      "note": "동력 수상레저기구 대상 금지구역 · 지도 경계는 근사"
+    },
+    "한강 여의도2구역(마포대교 상류~임시선착장)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "text-and-map-checked",
+      "schedule": {
+        "kind": "dated",
+        "start": "2026-08-01",
+        "end": "2029-07-31"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "not-targeted"
+      },
+      "period": "2026.8.1~2029.7.31",
+      "noticeNumber": "미래한강본부고시 제2026-334호",
+      "noticeDate": "2026-07-30",
+      "noticeUrl": "https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260729143129_10900.pdf#page=435",
+      "checkedAt": "2026-12-13",
+      "legalExtent": "500m × 50m",
+      "note": "동력 수상레저기구 대상 금지구역 · 지도 경계는 근사"
+    },
+    "한강 반포구역(세빛섬~반포대교~이크루즈)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "text-and-map-checked",
+      "schedule": {
+        "kind": "dated",
+        "start": "2026-08-01",
+        "end": "2029-07-31"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "not-targeted"
+      },
+      "period": "2026.8.1~2029.7.31",
+      "noticeNumber": "미래한강본부고시 제2026-334호",
+      "noticeDate": "2026-07-30",
+      "noticeUrl": "https://event.seoul.go.kr/snews/data/CN_MST/seoulsibo_20260729143129_10900.pdf#page=435",
+      "checkedAt": "2026-12-13",
+      "legalExtent": "160m × 50m",
+      "note": "동력 수상레저기구 대상 금지구역 · 지도 경계는 근사"
+    },
+    "한강 망원구역(경사로 진입부)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "dated",
+        "start": "2025-06-01",
+        "end": "2028-05-31"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      },
+      "target": "모든 수상레저기구",
+      "sourceUrl": "https://hangang.seoul.go.kr/www/contents/806.do?mid=715",
+      "checkedAt": "2026-12-13",
+      "note": "서울시 활동안내·해경 2026.3 현황표 대조 · 지도 경계는 근사"
+    },
+    "한강 신곡수중보 구역(김포·고양)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "한강 팔당댐~강동대교 구역(하남)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "unknown"
+      },
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
+      "sourceConflict": "해경 2026.3 현황표: 모든 기구 / 해경 웹 안내: 동력 기구",
+      "checkedAt": "2026-12-13"
+    },
+    "한강 강동대교~잠실수중보 구역(구리·잠실상수원)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "unknown"
+      },
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
+      "sourceConflict": "해경 2026.3 현황표: 모든 기구 / 해경 웹 안내: 동력 기구",
+      "checkedAt": "2026-12-13"
+    },
+    "남한강 이포보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "남한강 여주보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "남한강 강천보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "흑천 구역(원덕초교~한강 합류)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "남한강·북한강 두물머리·조안면 구역(양평·남양주·광주)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "임진강 군남 상수원 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "남한강 충주 조정지댐 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "남한강 단양수중보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "백운호수": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "왕송호수": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "파장저수지(상수원)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "unknown"
+      },
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
+      "sourceConflict": "해경 2026.3 현황표: 모든 기구 / 해경 웹 안내: 동력 기구",
+      "checkedAt": "2026-12-13"
+    },
+    "광교저수지(상수원)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "unknown"
+      },
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
+      "sourceConflict": "해경 2026.3 현황표: 모든 기구 / 해경 웹 안내: 동력 기구",
+      "checkedAt": "2026-12-13"
+    },
+    "영산강 승촌보 상·하류 1km 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      },
+      "target": "모든 수상레저기구",
+      "sourceUrl": "https://boat.kcg.go.kr/home/download/infoView2_l202603.xlsx",
+      "checkedAt": "2026-12-13",
+      "note": "해경 2026.3 현황표: 상·하류 각 1km, 모든 수상레저기구 · 지도 경계는 근사"
+    },
+    "영산강 죽산보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "영산강 관방보 구역(담양)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "섬진강 하동 구역(화개장터 일원)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 강정고령보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 달성보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 창녕함안보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 합천창녕보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 구미보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 칠곡보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 구미 상수원 구역(괴평리~숭선대교)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 안동보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 수하보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "낙동강 구담보 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "밀양강 일원(동력 금지)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "not-targeted"
+      },
+      "note": "동력 수상레저기구 대상 금지구역 · 지도 경계는 근사"
+    },
+    "경호강·남강 산청 전 구간(허용 2구간 제외)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "용담호 전 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "하동 진교저수지(상수원)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "하동 청용저수지(옥종상수원)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "경안천 광주시 구역(팔당호~초월읍)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "팔당호 광주시 구역(남종면 수역)": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "all-year"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "곡성 압록 합류점·섬진강 하류 150m 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "annual",
+        "start": "06-01",
+        "end": "08-31"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    },
+    "곡성 압록 합류점·보성강 방향 50m 구역": {
+      "geometryStatus": "approximate",
+      "noticeStatus": "pending",
+      "schedule": {
+        "kind": "annual",
+        "start": "06-01",
+        "end": "08-31"
+      },
+      "craft": {
+        "powered": "prohibited",
+        "unpowered": "prohibited"
+      }
+    }
+  }
+}

@@ -53,7 +53,9 @@ def audit_feature(feature, dataset, today):
         'name': p.get('name') or p.get('s', ''),
         'noticeNumber': '/'.join(str(p.get(k, '')) for k in ('dyear', 'dnum')).strip('/'),
         'period': period, 'target': target,
-        'canoeApplicability': ('motor_only_not_canoe_ban' if target.startswith('동력')
+        'canoeApplicability': ('motor_only_not_canoe_ban' if
+                              p.get('craft', {}).get('unpowered') == 'not-targeted' or
+                              (not p.get('craft') and target.startswith('동력'))
                                else 'requires_notice_review'),
         'geometrySha256': hashlib.sha256(json.dumps(feature.get('geometry'), sort_keys=True).encode()).hexdigest(),
         'issues': issues,

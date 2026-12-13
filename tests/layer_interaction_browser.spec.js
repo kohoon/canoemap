@@ -25,7 +25,7 @@ async function openMap(mobile) {
     const name = new URL(route.request().url()).pathname.split('/').pop();
     const fixtures = {
       'protect_polygons.geojson': [feature(polygon, { s: '검증 보호구역' })],
-      'wlz.geojson': [feature(polygon, { name: '검증 금지구역', target: '모든 수상레저기구' })],
+      'wlz.geojson': [feature(polygon, { name: '검증 금지구역', target: '모든 수상레저기구', craft: { powered: 'prohibited', unpowered: 'prohibited' }, period: '2026.8.1~2029.7.31', schedule: { kind: 'dated', start: '2026-08-01', end: '2029-07-31' } })],
       'rivers.geojson': [feature(line, { kind: 'river', name: '검증 하천' })],
       'roads.geojson': [feature(line, { kind: 'local', name: '검증 도로', ref: '1' })],
       'waterplay.geojson': [feature({ type: 'Point', coordinates: [127,37] }, { name: '검증 waterplay', management: '일반지역' })],
@@ -105,6 +105,8 @@ for (const mobile of [false, true]) {
           });
           await tapCenter(page, mobile);
           await expect(page.locator('.leaflet-popup-content').last()).toContainText('검증 금지구역');
+          await expect(page.locator('.leaflet-popup-content').last()).toContainText('동력: 금지 · 무동력: 금지');
+          await expect(page.locator('.leaflet-popup-content').last()).toContainText('기간: 2026.8.1~2029.7.31');
           await page.evaluate(() => { map.closePopup(); _wlzWanted = false; map.removeLayer(wlzLayer); });
           await expect(page.locator('.leaflet-popup')).toHaveCount(0);
           await tapCenter(page, mobile);

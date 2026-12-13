@@ -38,7 +38,9 @@ def main():
     ring = feature["geometry"]["coordinates"][0]
     assert props["name"] == "영산강 승촌보 상·하류 1km 구역"
     assert props["period"] == "영구"
-    assert props["target"] == "공식 현황표 미기재"
+    assert props["target"] == "모든 수상레저기구"
+    assert props["craft"]["unpowered"] == "prohibited"
+    assert props["geometryStatus"] == "approximate"
     assert point_in_ring(*SEUNGCHON, ring)
 
     # 보 중심에서 물길 양방향으로 약 1km씩 펼쳐져야 한다.
@@ -48,7 +50,7 @@ def main():
 
     builder = (ROOT / "tools" / "build_wlz_inland.py").read_text(encoding="utf-8")
     assert "[35.06523178,126.76606233]" in builder
-    assert "UNKNOWN, \"영구\", \"나주시\"" in builder
+    assert "apply_review" in builder
     print("water leisure zone regression: ok")
 
 
