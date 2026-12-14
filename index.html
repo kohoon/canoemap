@@ -2682,6 +2682,31 @@ function pmEsc(s){ return (s||'').replace(/[<>&]/g,function(c){return {'<':'&lt;
 function linkify(s){ return pmEsc(s||'').replace(/(https?:\/\/[^\s<]+)/g,function(u){
   var tail='',m=u.match(/[.,!?)\]]+$/); if(m){ tail=m[0]; u=u.slice(0,-tail.length); }
   return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#1565c0;word-break:break-all">'+u+'</a>'+tail; }); }
+// Place descriptions keep operator notes and verified destination links together.
+const SPOT_LINKS=[{"place_id":"142","name":"캐나디언카누클럽","lat":37.72220017923723,"lng":127.58676672666846,"verified_on":"2026-12-14","links":[{"label":"공식 홈페이지","url":"http://ohcanoe.com/2015/html/main/"}],"sources":["https://www.seoul.co.kr/news/life/travel-news/2015/05/09/20150509015004"]},{"place_id":"25","name":"라온카누","lat":36.27389524901884,"lng":127.62618931491869,"verified_on":"2026-12-14","links":[{"label":"인스타그램","url":"https://www.instagram.com/raoncanoe/"}],"sources":["https://pobls.app/Pobls_/04_discover/discover_story.php?code=story&idx=1795","https://www.harpersbazaar.co.kr/article/53851"]},{"place_id":"85","name":"장자늪 카누체험장","lat":37.07216071244428,"lng":127.87912025547061,"verified_on":"2026-12-14","links":[{"label":"공식 관광 안내","url":"https://tour.chungbuk.go.kr/www/selectTourCntnts.do?key=60&searchMainSe=ATTR&tourNo=2597"}],"sources":["https://tour.chungbuk.go.kr/www/selectTourCntnts.do?key=60&searchMainSe=ATTR&tourNo=2597"]},{"place_id":"161","name":"카페벌곡","lat":36.1953479093225,"lng":127.26514746032524,"verified_on":"2026-12-14","links":[{"label":"장소 안내","url":"https://place.map.kakao.com/1497771906"}],"sources":["https://www.yourfriendinkorea.com/ko/posts/chungcheong-large-cafes-guide"]},{"place_id":"u1795049921422","name":"동동카누","lat":37.46431144370792,"lng":127.54740040486449,"verified_on":"2026-12-14","links":[{"label":"인스타그램","url":"https://www.instagram.com/dong_dong_canoe/"}],"sources":["https://www.bloomvista.co.kr/customer/event?Ctg=&bbs_section=view&idx=242&key=&keyfield=&mode=&page=0"]},{"place_id":"u1784266048806","name":"지리산재즈페스티벌(9월)","lat":35.271007645357734,"lng":127.47559905052186,"verified_on":"2026-12-14","links":[{"label":"인스타그램","url":"https://www.instagram.com/jirisan_jazz/"}],"sources":["https://csv.culture.go.kr/frt/biz/intro/bizEntView.do?selectedId=USRCNFRM_00000104780"]},{"place_id":"u1784632131787","name":"공지천 재즈페스타","lat":37.8698664862166,"lng":127.72211551666261,"verified_on":"2026-12-14","links":[{"label":"주최기관 홈페이지","url":"https://www.cccf.or.kr/"},{"label":"공식 행사 안내","url":"https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&flag=view&nttId=465037"}],"sources":["https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&flag=view&nttId=465037"]},{"place_id":"u1784632156263","name":"자라섬재즈페스티벌","lat":37.8174461492093,"lng":127.5273728370667,"verified_on":"2026-12-14","links":[{"label":"공식 홈페이지","url":"https://jarasumjazz.com/"},{"label":"인스타그램","url":"https://www.instagram.com/jarasumjazzfestival/"}],"sources":["https://jarasumjazz.com/"]},{"place_id":"legacy3","name":"관대리재즈페스티벌","lat":38.01704748767677,"lng":128.10671210289004,"verified_on":"2026-12-14","links":[{"label":"인스타그램","url":"https://www.instagram.com/gwandaerijazzfestivalofficial/"}],"sources":["https://www.injetour.co.kr/posts/view/695?code=new_topic"]}];
+function _placeDescriptionHtml(pl){
+  function esc(value){return String(value||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  const memo=String(pl.memo||'');
+  const cleanName=function(v){return String(v||'').replace(/\s/g,'');};
+  const entry=SPOT_LINKS.find(function(x){
+    const sameName=cleanName(x.name)===cleanName(pl.name);
+    const near=Math.abs(Number(pl.lat)-x.lat)<0.01&&Math.abs(Number(pl.lng)-x.lng)<0.01;
+    return sameName&&(String(x.place_id)===String(pl.id)||near);
+  });
+  let text=esc(memo).replace(/https?:\/\/[^\s<]+/g,function(u){
+    let tail='';const end=u.match(/[.,!?)\]]+$/);if(end){tail=end[0];u=u.slice(0,-tail.length);}
+    return '<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="color:#1565c0;overflow-wrap:anywhere">'+u+'</a>'+tail;
+  });
+  if(entry){
+    const seen=new Set();
+    const links=entry.links.filter(function(link){
+      if(!/^https?:\/\//i.test(link.url)||seen.has(link.url)||memo.includes(link.url))return false;
+      seen.add(link.url);return true;
+    }).map(function(link){return '<a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer" style="color:#1565c0;overflow-wrap:anywhere">'+esc(link.label)+'</a>';});
+    if(links.length)text+=(text?'\n':'')+links.join(' · ');
+  }
+  return text?'<div class="pm-memo" style="white-space:pre-line;overflow-wrap:anywhere">'+text+'</div>':'';
+}
 let _placeOver={};   // 통합 장소 오버라이드(KV placeover): id -> {name,memo,cat,del,new,lat,lng}
 function featPlace(f){ const p=f.properties||{},c=f.geometry.coordinates; const o=_placeOver[p.id]||{};
   const nm=(o.name!=null?o.name:p.name)||''; const mo=(o.memo!=null?o.memo:p.memo)||'';
@@ -2795,7 +2820,7 @@ function openPlaceModal(pl){
   const warn=(pl.cat==='런칭/랜딩 후보지')?'<div class="pm-note pm-note-warn">⚠️ 런칭/랜딩 가능한지 확인이 필요한 곳</div>':'';
   const share=(pl.cat==='런칭/랜딩'||pl.cat==='런칭/랜딩 후보지')?'<div class="course-actions"><a class="course-btn" onclick="sharePlace(_pmPlace)">🔗 공유</a></div>':'';
   document.getElementById('pmLinks').innerHTML=warn+'<div id="pmWx" class="pm-wx"></div>'
-    +extLinks(pl.lat,pl.lng,pl.name||'위치',pl.rv,pl.id)+(pl.memo?'<div class="pm-memo">'+pmEsc(pl.memo)+'</div>':'')
+    +extLinks(pl.lat,pl.lng,pl.name||'위치',pl.rv,pl.id)+_placeDescriptionHtml(pl)
     +share
     +((isAdmin()&&pl.id!=null)?'<div class="pm-padmin"><a onclick="editPlace()">✏️ 수정</a><a onclick="movePlace()">📍 위치 이동</a><a onclick="deletePlace()">🗑 삭제</a></div>':'');
   placeWeather(pl.lat,pl.lng);

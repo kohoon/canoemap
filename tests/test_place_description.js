@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/spot_links.json'), 'utf8'));
+const source = fs.readFileSync(path.join(root, 'tools/build_map.py'), 'utf8');
+const start = source.indexOf('const SPOT_LINKS=__SPOT_LINKS__;');
+const end = source.indexOf('let _placeOver={};', start);
+assert(start > 0 && end > start);
+const render = new Function(source.slice(start, end).replace('__SPOT_LINKS__', JSON.stringify(catalog.items)) + '; return _placeDescriptionHtml;')();
+const item = catalog.items.find(x => x.name === '라온카누');
+const place = {id:item.place_id, name:item.name, lat:item.lat, lng:item.lng, memo:'기존 설명\n카누 체험'};
+const result = render(place);
+assert(result.includes('기존 설명\n카누 체험'));
+assert(result.includes('href="https://www.instagram.com/raoncanoe/"'));
+assert(result.includes('noopener noreferrer'));
+assert.equal((render({...place, memo:item.links[0].url}).match(/href=/g)||[]).length, 1, 'existing URL must not duplicate the official link');
+assert(!render({...place, name:'다른 장소'}).includes('raoncanoe'));
+assert(render({...place, id:'legacy-new-index'}).includes('raoncanoe'), 'name and location also match legacy places');
+assert(!render({...place, id:'unrelated', lat:35}).includes('raoncanoe'));
+assert.equal(render({memo:''}), '');
+const escaped = render({memo:'<img src=x onerror=alert(1)> https://example.com/?q="x"\n다음 줄'});
+assert(!escaped.includes('<img'));
+assert(escaped.includes('&lt;img'));
+assert(escaped.includes('&quot;'));
+assert.equal((escaped.match(/href=/g)||[]).length, 1);
+for (const entry of catalog.items) {
+  assert(entry.sources.length && entry.verified_on);
+  for (const link of entry.links) assert(['https:', 'http:'].includes(new URL(link.url).protocol));
+}
+assert(source.includes('+_placeDescriptionHtml(pl)'));
+console.log('Place descriptions: official links, notes, deduplication, legacy matching and safe escaping passed.');

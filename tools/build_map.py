@@ -44,6 +44,7 @@ else:
     GTAG = '<script>function gtag(){}</script>'
 
 items = json.loads((DATA / "synced_seqs.json").read_text(encoding="utf-8"))["items"]
+spot_links = json.loads((DATA / "spot_links.json").read_text(encoding="utf-8")).get("items", [])
 
 # ---- 안정적 장소 ID 레지스트리(즐겨찾기 key -> 고정 ID). 새 장소만 다음 번호 부여 ----
 _idf = DATA / "place_ids.json"
@@ -2838,6 +2839,31 @@ function pmEsc(s){ return (s||'').replace(/[<>&]/g,function(c){return {'<':'&lt;
 function linkify(s){ return pmEsc(s||'').replace(/(https?:\/\/[^\s<]+)/g,function(u){
   var tail='',m=u.match(/[.,!?)\]]+$/); if(m){ tail=m[0]; u=u.slice(0,-tail.length); }
   return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#1565c0;word-break:break-all">'+u+'</a>'+tail; }); }
+// Place descriptions keep operator notes and verified destination links together.
+const SPOT_LINKS=__SPOT_LINKS__;
+function _placeDescriptionHtml(pl){
+  function esc(value){return String(value||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  const memo=String(pl.memo||'');
+  const cleanName=function(v){return String(v||'').replace(/\s/g,'');};
+  const entry=SPOT_LINKS.find(function(x){
+    const sameName=cleanName(x.name)===cleanName(pl.name);
+    const near=Math.abs(Number(pl.lat)-x.lat)<0.01&&Math.abs(Number(pl.lng)-x.lng)<0.01;
+    return sameName&&(String(x.place_id)===String(pl.id)||near);
+  });
+  let text=esc(memo).replace(/https?:\/\/[^\s<]+/g,function(u){
+    let tail='';const end=u.match(/[.,!?)\]]+$/);if(end){tail=end[0];u=u.slice(0,-tail.length);}
+    return '<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="color:#1565c0;overflow-wrap:anywhere">'+u+'</a>'+tail;
+  });
+  if(entry){
+    const seen=new Set();
+    const links=entry.links.filter(function(link){
+      if(!/^https?:\/\//i.test(link.url)||seen.has(link.url)||memo.includes(link.url))return false;
+      seen.add(link.url);return true;
+    }).map(function(link){return '<a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer" style="color:#1565c0;overflow-wrap:anywhere">'+esc(link.label)+'</a>';});
+    if(links.length)text+=(text?'\n':'')+links.join(' · ');
+  }
+  return text?'<div class="pm-memo" style="white-space:pre-line;overflow-wrap:anywhere">'+text+'</div>':'';
+}
 let _placeOver={};   // 통합 장소 오버라이드(KV placeover): id -> {name,memo,cat,del,new,lat,lng}
 function featPlace(f){ const p=f.properties||{},c=f.geometry.coordinates; const o=_placeOver[p.id]||{};
   const nm=(o.name!=null?o.name:p.name)||''; const mo=(o.memo!=null?o.memo:p.memo)||'';
@@ -2951,7 +2977,7 @@ function openPlaceModal(pl){
   const warn=(pl.cat==='런칭/랜딩 후보지')?'<div class="pm-note pm-note-warn">⚠️ 런칭/랜딩 가능한지 확인이 필요한 곳</div>':'';
   const share=(pl.cat==='런칭/랜딩'||pl.cat==='런칭/랜딩 후보지')?'<div class="course-actions"><a class="course-btn" onclick="sharePlace(_pmPlace)">🔗 공유</a></div>':'';
   document.getElementById('pmLinks').innerHTML=warn+'<div id="pmWx" class="pm-wx"></div>'
-    +extLinks(pl.lat,pl.lng,pl.name||'위치',pl.rv,pl.id)+(pl.memo?'<div class="pm-memo">'+pmEsc(pl.memo)+'</div>':'')
+    +extLinks(pl.lat,pl.lng,pl.name||'위치',pl.rv,pl.id)+_placeDescriptionHtml(pl)
     +share
     +((isAdmin()&&pl.id!=null)?'<div class="pm-padmin"><a onclick="editPlace()">✏️ 수정</a><a onclick="movePlace()">📍 위치 이동</a><a onclick="deletePlace()">🗑 삭제</a></div>':'');
   placeWeather(pl.lat,pl.lng);
@@ -6920,6 +6946,7 @@ html = (HTML
         .replace("__JAPAN_LAKES__", json.dumps(japan_lakes, ensure_ascii=False, separators=(",", ":")))
         .replace("__WEIRS__", json.dumps(weirs, ensure_ascii=False, separators=(",", ":")))
         .replace("__HRFCO_KEY__", HRFCO_KEY)
+        .replace("__SPOT_LINKS__", json.dumps(spot_links, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
         .replace("__COURSES__", json.dumps(courses, ensure_ascii=False, separators=(",", ":")))
         .replace("__WALKING_TRAILS__", json.dumps(walking_trails, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
         .replace("__PARTICIPANTS__", json.dumps(participant_records, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))

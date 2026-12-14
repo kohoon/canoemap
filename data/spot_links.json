@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "place_id": "142",
+      "name": "캐나디언카누클럽",
+      "lat": 37.72220017923723,
+      "lng": 127.58676672666846,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "공식 홈페이지",
+          "url": "http://ohcanoe.com/2015/html/main/"
+        }
+      ],
+      "sources": [
+        "https://www.seoul.co.kr/news/life/travel-news/2015/05/09/20150509015004"
+      ]
+    },
+    {
+      "place_id": "25",
+      "name": "라온카누",
+      "lat": 36.27389524901884,
+      "lng": 127.62618931491869,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "인스타그램",
+          "url": "https://www.instagram.com/raoncanoe/"
+        }
+      ],
+      "sources": [
+        "https://pobls.app/Pobls_/04_discover/discover_story.php?code=story&idx=1795",
+        "https://www.harpersbazaar.co.kr/article/53851"
+      ]
+    },
+    {
+      "place_id": "85",
+      "name": "장자늪 카누체험장",
+      "lat": 37.07216071244428,
+      "lng": 127.87912025547061,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "공식 관광 안내",
+          "url": "https://tour.chungbuk.go.kr/www/selectTourCntnts.do?key=60&searchMainSe=ATTR&tourNo=2597"
+        }
+      ],
+      "sources": [
+        "https://tour.chungbuk.go.kr/www/selectTourCntnts.do?key=60&searchMainSe=ATTR&tourNo=2597"
+      ]
+    },
+    {
+      "place_id": "161",
+      "name": "카페벌곡",
+      "lat": 36.1953479093225,
+      "lng": 127.26514746032524,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "장소 안내",
+          "url": "https://place.map.kakao.com/1497771906"
+        }
+      ],
+      "sources": [
+        "https://www.yourfriendinkorea.com/ko/posts/chungcheong-large-cafes-guide"
+      ]
+    },
+    {
+      "place_id": "u1795049921422",
+      "name": "동동카누",
+      "lat": 37.46431144370792,
+      "lng": 127.54740040486449,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "인스타그램",
+          "url": "https://www.instagram.com/dong_dong_canoe/"
+        }
+      ],
+      "sources": [
+        "https://www.bloomvista.co.kr/customer/event?Ctg=&bbs_section=view&idx=242&key=&keyfield=&mode=&page=0"
+      ]
+    },
+    {
+      "place_id": "u1784266048806",
+      "name": "지리산재즈페스티벌(9월)",
+      "lat": 35.271007645357734,
+      "lng": 127.47559905052186,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "인스타그램",
+          "url": "https://www.instagram.com/jirisan_jazz/"
+        }
+      ],
+      "sources": [
+        "https://csv.culture.go.kr/frt/biz/intro/bizEntView.do?selectedId=USRCNFRM_00000104780"
+      ]
+    },
+    {
+      "place_id": "u1784632131787",
+      "name": "공지천 재즈페스타",
+      "lat": 37.8698664862166,
+      "lng": 127.72211551666261,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "주최기관 홈페이지",
+          "url": "https://www.cccf.or.kr/"
+        },
+        {
+          "label": "공식 행사 안내",
+          "url": "https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&flag=view&nttId=465037"
+        }
+      ],
+      "sources": [
+        "https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&flag=view&nttId=465037"
+      ]
+    },
+    {
+      "place_id": "u1784632156263",
+      "name": "자라섬재즈페스티벌",
+      "lat": 37.8174461492093,
+      "lng": 127.5273728370667,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "공식 홈페이지",
+          "url": "https://jarasumjazz.com/"
+        },
+        {
+          "label": "인스타그램",
+          "url": "https://www.instagram.com/jarasumjazzfestival/"
+        }
+      ],
+      "sources": [
+        "https://jarasumjazz.com/"
+      ]
+    },
+    {
+      "place_id": "legacy3",
+      "name": "관대리재즈페스티벌",
+      "lat": 38.01704748767677,
+      "lng": 128.10671210289004,
+      "verified_on": "2026-12-14",
+      "links": [
+        {
+          "label": "인스타그램",
+          "url": "https://www.instagram.com/gwandaerijazzfestivalofficial/"
+        }
+      ],
+      "sources": [
+        "https://www.injetour.co.kr/posts/view/695?code=new_topic"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "place_id": "u1783063179375",
+      "name": "미탄연습장",
+      "reason": "공식 운영 홈페이지·계정 미확인"
+    }
+  ]
+}
