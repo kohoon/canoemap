@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-08T06:00:28+09:00",
+  "checkedAt": "2026-12-15T06:00:34+09:00",
   "scope": {
     "marine": false,
     "krcReservoirRecommendations": false
@@ -23,7 +23,7 @@
       }
     },
     "data/wlz_inland.geojson": {
-      "sha256": "8d3cc0b2b8bc044af4098c0ac26f81f293280f993ff882fb4629e602b7df97a2",
+      "sha256": "d4b7a2260adc8244258a29f3558cc9b899a88bf4bd82bfe9e98cbbaeaa423c35",
       "count": 42,
       "metadata": {}
     }
@@ -31,9 +31,8 @@
   "issueCounts": {
     "approximate_boundary": 42,
     "invalid_geometry": 64,
-    "missing_notice_document": 2076,
-    "notice_boundary_not_verified": 2076,
-    "stated_period_ended_recheck_notice": 3
+    "missing_notice_document": 2071,
+    "notice_boundary_not_verified": 2076
   },
   "records": [
     {
@@ -28578,14 +28577,12 @@
       "dataset": "inland_leisure",
       "name": "한강 여의도1구역(물빛무대~마포대교 하류400m)",
       "noticeNumber": "",
-      "period": "2023.10.6~2026.10.5",
+      "period": "2026.8.1~2029.7.31",
       "target": "동력수상레저기구",
       "canoeApplicability": "motor_only_not_canoe_ban",
       "geometrySha256": "0ff5fee5254ded1cf4c3dca78fd5255b3c5dbe7527870212523c2fccd82f5d80",
       "issues": [
-        "missing_notice_document",
         "notice_boundary_not_verified",
-        "stated_period_ended_recheck_notice",
         "approximate_boundary"
       ]
     },
@@ -28594,14 +28591,12 @@
       "dataset": "inland_leisure",
       "name": "한강 여의도2구역(마포대교 상류~임시선착장)",
       "noticeNumber": "",
-      "period": "2023.10.6~2026.10.5",
+      "period": "2026.8.1~2029.7.31",
       "target": "동력수상레저기구",
       "canoeApplicability": "motor_only_not_canoe_ban",
       "geometrySha256": "762249136ddff33a374468fe0f7629c6fc89cee60eec8e13bcb3afd72044b115",
       "issues": [
-        "missing_notice_document",
         "notice_boundary_not_verified",
-        "stated_period_ended_recheck_notice",
         "approximate_boundary"
       ]
     },
@@ -28610,14 +28605,12 @@
       "dataset": "inland_leisure",
       "name": "한강 반포구역(세빛섬~반포대교~이크루즈)",
       "noticeNumber": "",
-      "period": "2023.10.6~2026.10.5",
+      "period": "2026.8.1~2029.7.31",
       "target": "동력수상레저기구",
       "canoeApplicability": "motor_only_not_canoe_ban",
       "geometrySha256": "84b6f2a7655d0037c54db805265475e36db88cfb12b1b195eec481f175beb751",
       "issues": [
-        "missing_notice_document",
         "notice_boundary_not_verified",
-        "stated_period_ended_recheck_notice",
         "approximate_boundary"
       ]
     },
@@ -28627,11 +28620,10 @@
       "name": "한강 망원구역(경사로 진입부)",
       "noticeNumber": "",
       "period": "2025.6.1~2028.5.31",
-      "target": "동력수상레저기구",
-      "canoeApplicability": "motor_only_not_canoe_ban",
+      "target": "모든 수상레저기구",
+      "canoeApplicability": "requires_notice_review",
       "geometrySha256": "13a50da80917b18deec7dcb0334bce16c9febe462acfb5b3494edea86fdfd58a",
       "issues": [
-        "missing_notice_document",
         "notice_boundary_not_verified",
         "approximate_boundary"
       ]
@@ -28657,7 +28649,7 @@
       "name": "한강 팔당댐~강동대교 구역(하남)",
       "noticeNumber": "",
       "period": "연중",
-      "target": "모든 수상레저기구",
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
       "canoeApplicability": "requires_notice_review",
       "geometrySha256": "3da96038b132a5859b4d968d57d2dc2bb39ff916f38b1e8fd5cd8d338c2157c1",
       "issues": [
@@ -28672,7 +28664,7 @@
       "name": "한강 강동대교~잠실수중보 구역(구리·잠실상수원)",
       "noticeNumber": "",
       "period": "연중",
-      "target": "모든 수상레저기구",
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
       "canoeApplicability": "requires_notice_review",
       "geometrySha256": "a6947f8f158d7256696b28d7b719188badb6ebaa0ca4bb18715bf52be26663e6",
       "issues": [
@@ -28837,7 +28829,7 @@
       "name": "파장저수지(상수원)",
       "noticeNumber": "",
       "period": "연중",
-      "target": "모든 수상레저기구",
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
       "canoeApplicability": "requires_notice_review",
       "geometrySha256": "c2f4d80cc01c2b6cb7ca65244e2d4059829de1a9df2dce12bc79eb32cbc84705",
       "issues": [
@@ -28852,7 +28844,7 @@
       "name": "광교저수지(상수원)",
       "noticeNumber": "",
       "period": "연중",
-      "target": "모든 수상레저기구",
+      "target": "동력 금지 · 무동력 적용은 공식 자료 간 불일치",
       "canoeApplicability": "requires_notice_review",
       "geometrySha256": "c6b6101d36d68d2c680c93ad17a366844e19fc585c7ce67686ed6011125235f0",
       "issues": [
@@ -28867,11 +28859,10 @@
       "name": "영산강 승촌보 상·하류 1km 구역",
       "noticeNumber": "",
       "period": "영구",
-      "target": "공식 현황표 미기재",
+      "target": "모든 수상레저기구",
       "canoeApplicability": "requires_notice_review",
       "geometrySha256": "cbc80553feccfa2225dc2857dd258cea55d49f695f878c9960fccb630925cde9",
       "issues": [
-        "missing_notice_document",
         "notice_boundary_not_verified",
         "approximate_boundary"
       ]
