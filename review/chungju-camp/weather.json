@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-18T06:50:10+09:00",
+  "checked_at": "2026-12-18T21:03:42+09:00",
   "tracking_until": "2027-01-17",
   "location": {
     "name": "푸들섬(악어섬) 제보 좌표",
@@ -34,7 +34,7 @@
         "precipitation_mean": 9.3,
         "precipitation_anomaly": 3.2
       },
-      "checked_at": "2026-12-18T06:50:10+09:00"
+      "checked_at": "2026-12-18T21:03:42+09:00"
     },
     {
       "id": "backup",
@@ -62,7 +62,7 @@
         "precipitation_mean": 10.4,
         "precipitation_anomaly": 3.0
       },
-      "checked_at": "2026-12-18T06:50:10+09:00"
+      "checked_at": "2026-12-18T21:03:42+09:00"
     }
   ],
   "sources": {
