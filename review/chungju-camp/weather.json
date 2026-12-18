@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-18T21:03:42+09:00",
+  "checked_at": "2026-12-19T06:38:33+09:00",
   "tracking_until": "2027-01-17",
   "location": {
     "name": "푸들섬(악어섬) 제보 좌표",
@@ -29,12 +29,12 @@
       "weekly": {
         "start": "2027-01-04",
         "end": "2027-01-10",
-        "temperature_2m_mean": -2.2,
-        "temperature_2m_anomaly": 1.4,
-        "precipitation_mean": 9.3,
-        "precipitation_anomaly": 3.2
+        "temperature_2m_mean": -1.7,
+        "temperature_2m_anomaly": 1.9,
+        "precipitation_mean": 8.9,
+        "precipitation_anomaly": 2.8
       },
-      "checked_at": "2026-12-18T21:03:42+09:00"
+      "checked_at": "2026-12-19T06:38:33+09:00"
     },
     {
       "id": "backup",
@@ -57,12 +57,12 @@
       "weekly": {
         "start": "2027-01-11",
         "end": "2027-01-17",
-        "temperature_2m_mean": -2.0,
-        "temperature_2m_anomaly": 1.7,
-        "precipitation_mean": 10.4,
-        "precipitation_anomaly": 3.0
+        "temperature_2m_mean": -1.7,
+        "temperature_2m_anomaly": 2.0,
+        "precipitation_mean": 9.4,
+        "precipitation_anomaly": 2.1
       },
-      "checked_at": "2026-12-18T21:03:42+09:00"
+      "checked_at": "2026-12-19T06:38:33+09:00"
     }
   ],
   "sources": {
@@ -86,6 +86,17 @@
     }
   },
   "history": [
+    {
+      "checked_at": "2026-12-19T06:38:33+09:00",
+      "changes": [
+        "잠정 행사 일정 주간 평균기온: -2.2℃ → -1.7℃",
+        "잠정 행사 일정 모델평년 대비 기온: 1.4℃ → 1.9℃",
+        "잠정 행사 일정 주간 강수량: 9.3mm → 8.9mm",
+        "예비 일정 주간 평균기온: -2℃ → -1.7℃",
+        "예비 일정 모델평년 대비 기온: 1.7℃ → 2℃",
+        "예비 일정 주간 강수량: 10.4mm → 9.4mm"
+      ]
+    },
     {
       "checked_at": "2026-12-18T06:50:10+09:00",
       "changes": [
