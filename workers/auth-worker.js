@@ -1459,7 +1459,7 @@ export default {
           const lat = Number(b.lat == null ? item.lat : b.lat), lng = Number(b.lng == null ? item.lng : b.lng);
           if (!name || !Number.isFinite(lat) || !Number.isFinite(lng) || lat < 32 || lat > 40 || lng < 123 || lng > 132 || !["launch", "landing", "landmark"].includes(kind)) return J({ error: "bad-data" }, 400);
           if (kind === "landmark") {
-            const types = ["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "유명지", "강풍지대", "식당/카페", "캠핑사이트"];
+            const types = ["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "유명지", "강풍지대", "식당/카페", "주차장", "캠핑사이트"];
             const type = String(b.type || item.type || "");
             if (!types.includes(type)) return J({ error: "bad-type" }, 400);
             let arr = []; try { arr = JSON.parse((await KV.get("obstacles")) || "[]"); } catch (e) {}
@@ -1493,7 +1493,7 @@ export default {
       const lat = Number(b.lat), lng = Number(b.lng);
       const name = String(b.name || b.addr || "").trim().slice(0, 80);
       if (!name || !["launch", "landing", "landmark"].includes(kind) || !Number.isFinite(lat) || !Number.isFinite(lng) || lat < 32 || lat > 40 || lng < 123 || lng > 132) return J({ error: "bad-data" }, 400);
-      if (kind === "landmark" && !["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "유명지", "강풍지대", "식당/카페", "캠핑사이트"].includes(type)) return J({ error: "bad-type" }, 400);
+      if (kind === "landmark" && !["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "유명지", "강풍지대", "식당/카페", "주차장", "캠핑사이트"].includes(type)) return J({ error: "bad-type" }, 400);
       const member = await _memberGet(env, uid);
       const imageUrl = String(b.img || "").slice(0, 200);
       const img = new RegExp("^" + url.origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "/img\\?k=[A-Za-z0-9_]{1,40}$").test(imageUrl) ? imageUrl : "";
@@ -1904,7 +1904,7 @@ export default {
       if (req.method === "POST") {
         let b = {}; try { b = await req.json(); } catch (e) {}
         if (!KV) return new Response("no-store", { status: 500, headers: cors });
-        const TYPES = ["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "바위지대", "통과지점", "유명지", "강풍지대", "식당/카페", "캠핑사이트", "계곡", "육로"];
+        const TYPES = ["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "바위지대", "통과지점", "유명지", "강풍지대", "식당/카페", "주차장", "캠핑사이트", "계곡", "육로"];
         const cleanKakaoUrl = (value) => {
           const raw = String(value || "").trim(); if (!raw) return "";
           try {
