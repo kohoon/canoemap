@@ -1904,7 +1904,7 @@ export default {
       if (req.method === "POST") {
         let b = {}; try { b = await req.json(); } catch (e) {}
         if (!KV) return new Response("no-store", { status: 500, headers: cors });
-        const TYPES = ["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "통과지점", "유명지", "강풍지대", "식당/카페", "캠핑사이트", "계곡", "육로"];
+        const TYPES = ["보", "징검다리", "잠수교", "용치", "낮은바닥", "여울", "바위지대", "통과지점", "유명지", "강풍지대", "식당/카페", "캠핑사이트", "계곡", "육로"];
         const cleanKakaoUrl = (value) => {
           const raw = String(value || "").trim(); if (!raw) return "";
           try {
