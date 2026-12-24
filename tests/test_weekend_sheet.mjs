@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {sheetFixture} from './weekend-sheet-fixture.mjs';
+const sheets=sheetFixture(),mails=[],props=new Map();let quota=30;
+const sandbox={Date,console,SpreadsheetApp:sheets.app,MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:x=>mails.push(x)},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v)})},Utilities:{formatDate:()=> 'fixture-time'},ContentService:{createTextOutput:x=>x}};
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync(new URL('../integrations/google/apps_script.gs',import.meta.url),'utf8'),sandbox);
+const event={type:'signup',notify:true,memberId:'1234567890abcdef',nick:'패들러',joinedAt:1000,weekendSummary:{region:'경기도 성남시',styles:['캠핑','여유롭게'],boats:['마이카누'],experience:'입문 전',regionRange:'전국'}};
+const receive=e=>sandbox.doPost({postData:{contents:JSON.stringify(e)}});
+assert.equal(receive(event),'ok');assert.equal(sheets.latest.rows.length,2);assert.equal(sheets.history.rows.length,2);assert.equal(sheets.latest.rows[1][0],'패들러');assert.equal(sheets.latest.rows[1][2],'캠핑, 여유롭게');assert.equal(mails.length,1);
+assert.equal(receive(event),'ok');assert.equal(sheets.history.rows.length,2);assert.equal(mails.length,1);
+const update={...event,type:'weekend_profile',eventId:'a'.repeat(64),submittedAt:3000,changeKind:'update',nick:'새닉네임',weekendSummary:{...event.weekendSummary,region:'강원특별자치도 춘천시'}};
+quota=0;assert.match(receive(update),/quota-exhausted/);assert.equal(sheets.latest.rows[1][0],'새닉네임');assert.equal(+sheets.latest.rows[1][6],1000);assert.equal(+sheets.latest.rows[1][7],3000);assert.equal(sheets.history.rows.length,3);
+quota=30;assert.equal(receive(update),'ok');assert.equal(sheets.history.rows.length,3);assert.equal(mails.length,2);
+const late={...update,eventId:'b'.repeat(64),submittedAt:2000,nick:'이전이름'};assert.equal(receive(late),'ok');assert.equal(sheets.latest.rows[1][0],'새닉네임');assert.equal(sheets.history.rows.length,4);
+const injection={...update,eventId:'c'.repeat(64),submittedAt:4000,nick:'=IMPORTXML("bad")',weekendSummary:{...event.weekendSummary,region:'@bad',styles:['+bad'],boats:['-bad']}};
+sheets.history.failAppend=true;assert.match(receive(injection),/fixture write failure/);assert.equal(sheets.latest.rows[1][0],"'=IMPORTXML(\"bad\")");assert.equal(receive(injection),'ok');assert.equal(sheets.history.rows.length,5);assert.equal(sheets.latest.rows[1][1],"'@bad");assert.equal(sheets.latest.rows[1][2],"'+bad");assert.equal(sheets.latest.rows[1][3],"'-bad");
+const test={...update,isTest:true,eventId:'d'.repeat(64),submittedAt:5000};assert.equal(receive(test),'ok');assert.equal(sheets.history.rows.length,5);assert.equal(+sheets.latest.rows[1][7],4000);
+assert.match(receive({...update,memberId:'invalid'}),/invalid-weekend-notification/);assert.equal(sheets.history.rows.length,5);
+const lateSignup={...event,memberId:'abcdef1234567890',nick:'다른회원',joinedAt:500};assert.equal(receive(lateSignup),'ok');assert.equal(sheets.latest.rows.length,3);
+console.log('Google Sheets latest upsert, nickname, first timestamp, immutable event history, duplicate and partial retry, late event, formula safety, test exclusion and email isolation PASS');

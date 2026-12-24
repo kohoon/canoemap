@@ -177,6 +177,7 @@ function notifyNewMember_(d) {
   try {
     var props = PropertiesService.getScriptProperties();
     var key = "signup_mail_" + memberId;
+    recordWeekendProfile_(d, "signup");
     if (props.getProperty(key)) return;
     if (MailApp.getRemainingDailyQuota() < 1) throw new Error("signup-mail-quota-exhausted");
     var joined = Utilities.formatDate(new Date(joinedAt), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
@@ -204,7 +205,7 @@ function testSignupNotification() {
   return "가입 알림 테스트 메일 발송 완료";
 }
 
-// Personal preference information is emailed only to the authorized operator;
+// Personal preference information is saved to private operator tabs and emailed;
 // it is never appended to public comments/suggestions or ordinary access rows.
 function weekendMailContent_(summary) {
   if (!summary || typeof summary !== "object") return {plain:"", html:""};
@@ -225,6 +226,7 @@ function notifyWeekendProfile_(d){
   var lock=LockService.getScriptLock();lock.waitLock(10000);
   try{
     var props=PropertiesService.getScriptProperties(),key="weekend_mail_"+eventId;
+    recordWeekendProfile_(d, "weekend_profile");
     if(props.getProperty(key))return;
     if(MailApp.getRemainingDailyQuota()<1)throw new Error("weekend-mail-quota-exhausted");
     var label=d.changeKind==="update"?"추천 정보 수정":"추천 정보 입력",at=Utilities.formatDate(new Date(submittedAt),"Asia/Seoul","yyyy-MM-dd HH:mm:ss"),summary=weekendMailContent_(d.weekendSummary);
@@ -239,4 +241,45 @@ function testWeekendProfileNotification(){
   var eventId=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,"canoeing-weekend-production-check-20261224",Utilities.Charset.UTF_8).map(function(x){return('0'+((x+256)%256).toString(16)).slice(-2);}).join('');
   notifyWeekendProfile_({type:"weekend_profile",notify:true,isTest:true,eventId:eventId,memberId:"0000000000000000",nick:"연동확인용 테스트",submittedAt:Date.now(),changeKind:"completion",weekendSummary:{region:"경기도 성남시",styles:["잔잔한 물에서 여유롭게"],boats:["마이카누"],experience:"2년 이상~5년 미만",regionRange:"인접 광역시·도까지"}});
   return "테스트 알림 처리 완료(중복 요청은 추가 발송하지 않음)";
+}
+
+// Called while the notification script lock is held. The two private tabs are
+// independent of mail deduplication: a mail retry can repair a partial write.
+function recordWeekendProfile_(d, kind) {
+  if (d.isTest === true || !d.weekendSummary) return;
+  var memberId = String(d.memberId || ""), summary = d.weekendSummary;
+  var at = Number(kind === "signup" ? d.joinedAt : d.submittedAt);
+  var eventId = kind === "signup" ? "signup_" + memberId : String(d.eventId || "");
+  if (!/^[a-f0-9]{16}$/.test(memberId) || !isFinite(at) || at <= 0 ||
+      !(kind === "signup" || /^[a-f0-9]{64}$/.test(eventId))) throw new Error("invalid-weekend-sheet-event");
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss || ss.getId() !== "1HtVAoZ0Yhs-3F3ePQofpVgIi7B34c5yKr5uHUOahMcY") throw new Error("weekend-sheet-binding-mismatch");
+  var latest = ss.getSheetByName("카누잉 위켄드"), history = ss.getSheetByName("카누잉 위켄드 이력");
+  var headers = ["닉네임","사는 지역","선호 카누잉 스타일","보유 보트 종류","수상레저 경력(카누 포함)","안내받고 싶은 지역 범위","최초 입력 시각","최종 수정 시각","입력 구분","가명 회원번호","이벤트 ID"];
+  [latest,history].forEach(function(sh){
+    if (!sh || sh.getRange(1,1,1,headers.length).getValues()[0].join("|") !== headers.join("|")) throw new Error("weekend-sheet-schema-mismatch");
+  });
+  var historyCount = history.getLastRow() - 1;
+  if (historyCount > 0 && history.getRange(2,11,historyCount,1).getValues().some(function(r){return r[0] === eventId;})) return;
+  var count = latest.getLastRow() - 1, old = null, rowNumber = 0;
+  if (count > 0) {
+    var values = latest.getRange(2,1,count,11).getValues();
+    for (var i=0;i<values.length;i++) if(values[i][9] === memberId){old=values[i];rowNumber=i+2;break;}
+  }
+  var first = old && old[6] ? new Date(old[6]) : new Date(at);
+  if (+first > at) first = new Date(at);
+  var label = kind === "signup" ? "신규 가입" : d.changeKind === "update" ? "수정" : "추가 입력";
+  var row = [weekendSheetText_(d.nick,40),weekendSheetText_(summary.region,300),weekendSheetText_(summary.styles,300),weekendSheetText_(summary.boats,300),weekendSheetText_(summary.experience,300),weekendSheetText_(summary.regionRange,300),first,new Date(at),label,memberId,eventId];
+  // Late events remain in history without replacing a newer latest profile.
+  if (!old || at >= +new Date(old[7])) {
+    if (rowNumber) latest.getRange(rowNumber,1,1,11).setValues([row]);
+    else latest.appendRow(row);
+  } else if (+first < +new Date(old[6])) {
+    latest.getRange(rowNumber,7,1,1).setValues([[first]]);
+  }
+  history.appendRow(row);
+}
+function weekendSheetText_(value, maxLength) {
+  var text = cleanText_(Array.isArray(value) ? value.join(", ") : value || "선택 안 함",maxLength);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }

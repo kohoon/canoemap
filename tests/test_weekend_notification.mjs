@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';import {createHmac} from 'node:crypto';import fs from 'node:fs';import vm from 'node:vm';
+import {sheetFixture} from './weekend-sheet-fixture.mjs';
 import worker from '../workers/auth-worker.js';import {weekendNotification} from '../workers/weekend-notification.mjs';
 import {normalizeWeekendProfile} from '../assets/weekend/v2/schema.mjs';
 const mails=[],props=new Map(),pending=[],events=[];let quota=50;
-const sandbox={console,Date,SpreadsheetApp:{getActiveSpreadsheet:()=>({})},MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:x=>mails.push(x)},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v)})},ContentService:{createTextOutput:x=>x},Utilities:{formatDate:(date,tz)=>{assert.equal(tz,'Asia/Seoul');return new Date(+date+9*3600000).toISOString().replace('T',' ').slice(0,19);}}};
+const sheets=sheetFixture();
+const sandbox={console,Date,SpreadsheetApp:sheets.app,MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:x=>mails.push(x)},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v)})},ContentService:{createTextOutput:x=>x},Utilities:{formatDate:(date,tz)=>{assert.equal(tz,'Asia/Seoul');return new Date(+date+9*3600000).toISOString().replace('T',' ').slice(0,19);}}};
 vm.createContext(sandbox);vm.runInContext(fs.readFileSync(new URL('../integrations/google/apps_script.gs',import.meta.url),'utf8'),sandbox);
 const secret='weekend-notification-fixture',h=x=>createHmac('sha256',secret).update(x).digest('hex'),key=id=>'member:'+h('member-key|'+id).slice(0,32),tok=id=>{const exp=Math.floor(Date.now()/1000)+3600;return `mc2.${exp}.${h(`mc2|${id}|${exp}`).slice(0,32)}`;};
 const data=new Map(),env={ADMIN_KEY:secret,SITE_URL:'https://canoe.crowdbase.kr/',LOG_WEBHOOK:'https://weekend-mail.example.test/',PLACES:{get:async k=>data.get(k)??null,put:async(k,v)=>data.set(k,v),delete:async k=>data.delete(k)}};
