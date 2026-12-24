@@ -11,6 +11,7 @@ try{for(const mobile of [false,true]){
  const uid=mobile?'mobile-new':'desktop-new',data=new Map(),errors=[];
  const env={ADMIN_KEY:secret,SITE_URL:'https://canoe.crowdbase.kr/',PLACES:{get:async k=>data.get(k)??null,put:async(k,v)=>data.set(k,v),delete:async k=>data.delete(k)}};
  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:1000},isMobile:mobile,hasTouch:mobile});
+ await context.route(/googletagmanager\.com|google-analytics\.com/,route=>route.abort());
  await context.addInitScript(({uid,tok})=>localStorage.setItem('mc_user',JSON.stringify({uid,tok,nick:'가입테스트',kakaoNick:'가입테스트'})),{uid,tok:auth(uid)});
  await context.route('https://mycanoe-map.kohoon0140.workers.dev/**',async route=>{
   const req=route.request(),url=new URL(req.url());
