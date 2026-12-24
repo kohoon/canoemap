@@ -1001,6 +1001,8 @@ __GTAG__
 <script src="/assets/channel-notifications.js?v=20261206"></script>
 <link rel="stylesheet" href="/assets/channel-welcome.css?v=20261206">
 <script src="/assets/channel-welcome.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/events/winter-2026.css?v=20261224">
+<script defer src="/assets/events/winter-2026.js?v=20261224"></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem('mc_user')||localStorage.getItem('mc_withdrawn_v1')==='1')document.body.classList.add('member-blocked');}catch(e){}</script>

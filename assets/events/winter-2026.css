@@ -1,0 +1,13 @@
+#cmWinterEvent{position:fixed;inset:0;z-index:4600;background:rgba(5,25,22,.62);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:inherit}
+#cmWinterEvent[hidden]{display:none!important}
+#cmWinterEvent *{box-sizing:border-box}
+#cmWinterEvent .winter-card{position:relative;width:min(466px,100%);max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;background:#fff;color:#183b32;border-radius:17px;box-shadow:0 20px 70px #00191155;outline-offset:4px}
+#cmWinterEvent .winter-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+#cmWinterEvent .winter-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:50%;background:#fffffff2;color:#183b32;font:400 25px/1 sans-serif;cursor:pointer}
+#cmWinterEvent .winter-more{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:16px 18px;padding:12px;border-radius:10px;background:#087f6b;color:#fff;text-decoration:none;font-size:15px;font-weight:700}
+#cmWinterEvent .winter-footer{border-top:1px solid #e5ebe7;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+#cmWinterEvent .winter-footer label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+#cmWinterEvent .winter-footer input{width:17px;height:17px;margin:0;accent-color:#087f6b}
+#cmWinterEvent .winter-close{min-width:44px;min-height:44px;border:0;background:transparent;color:#586b63;font:inherit;cursor:pointer}
+#cmWinterEvent button:focus-visible,#cmWinterEvent a:focus-visible,#cmWinterEvent input:focus-visible{outline:3px solid #1687c6;outline-offset:3px}
+@media(max-width:480px){#cmWinterEvent{padding:14px;padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}#cmWinterEvent .winter-more{margin:14px;min-height:48px}#cmWinterEvent .winter-footer{padding:9px 14px}}
