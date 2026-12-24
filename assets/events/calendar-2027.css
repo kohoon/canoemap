@@ -1,0 +1,15 @@
+#cmCalendarEvent{position:fixed;inset:0;z-index:4600;background:rgba(5,25,22,.62);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:inherit}
+#cmCalendarEvent[hidden]{display:none!important}
+#cmCalendarEvent *{box-sizing:border-box}
+#cmCalendarEvent .winter-card{position:relative;width:min(466px,100%);max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;background:#fff;color:#183b32;border-radius:17px;box-shadow:0 20px 70px #00191155;outline-offset:4px}
+#cmCalendarEvent .winter-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+#cmCalendarEvent .winter-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:50%;background:#fffffff2;color:#183b32;font:400 25px/1 sans-serif;cursor:pointer}
+#cmCalendarEvent .winter-more{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:16px 18px;padding:12px;border-radius:10px;background:#087f6b;color:#fff;text-decoration:none;font-size:15px;font-weight:700}
+#cmCalendarEvent .winter-footer{border-top:1px solid #e5ebe7;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+#cmCalendarEvent .winter-footer label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+#cmCalendarEvent .winter-footer input{width:17px;height:17px;margin:0;accent-color:#087f6b}
+#cmCalendarEvent .winter-close{min-width:44px;min-height:44px;border:0;background:transparent;color:#586b63;font:inherit;cursor:pointer}
+#cmCalendarEvent button:focus-visible,#cmCalendarEvent a:focus-visible,#cmCalendarEvent input:focus-visible{outline:3px solid #1687c6;outline-offset:3px}
+@media(max-width:480px){#cmCalendarEvent{padding:14px;padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}#cmCalendarEvent .winter-more{margin:14px;min-height:48px}#cmCalendarEvent .winter-footer{padding:9px 14px}}
+
+#cmCalendarEvent .winter-image{aspect-ratio:auto;height:240px;width:100%;object-fit:contain;background:#f0f0f0}#cmCalendarEvent .calendar-copy{padding:18px 20px 0}#cmCalendarEvent .calendar-copy>span{font-size:12px;color:#087f6b;font-weight:700}#cmCalendarEvent h2{font-size:21px;line-height:1.4;margin:6px 0 10px}#cmCalendarEvent p{font-size:14px;line-height:1.7;margin:0 0 6px}#cmCalendarEvent small{font-size:12px;line-height:1.7;color:#586b63}#cmCalendarEvent .winter-more{margin-top:18px}@media(max-height:650px){#cmCalendarEvent .winter-image{height:170px}}
