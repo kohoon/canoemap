@@ -1,3 +1,4 @@
+import {weekendProfileIsComplete} from '../assets/weekend/v2/schema.mjs';
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 export const TERMS_VERSION = "2026-09-16";
 export const PRIVACY_VERSION = "2026-12-24";
@@ -49,6 +50,7 @@ export function memberProfile(member) {
     legendPrefs: normalizeLegendPrefs(member.legendPrefs),
     courseHiddenIds: normalizeCourseHiddenIds(member.courseHiddenIds),
     weekendProfile: member.weekendProfile || null,
+    weekendProfileComplete: weekendProfileIsComplete(member.weekendProfile),
     weekendConsentAt: Number(member.weekendConsentAt) || 0,
     consentAt: Number(member.consentAt) || 0,
     termsVersion: String(member.termsVersion || ""),

@@ -1,4 +1,4 @@
-import {normalizeWeekendProfile} from '../assets/weekend/schema.mjs';
+import {normalizeWeekendProfile} from '../assets/weekend/v2/schema.mjs';
 const weekendProfile=normalizeWeekendProfile({province:'경기도',city:'성남시',styles:['calm'],gear:['none']});
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';

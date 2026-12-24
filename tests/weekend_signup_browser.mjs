@@ -23,6 +23,8 @@ try{for(const mobile of [false,true]){
  const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
  await p.goto(process.env.TEST_BASE_URL||'http://127.0.0.1:8770/',{waitUntil:'domcontentloaded'});
  await p.waitForSelector('#nickModal.open [data-w="province"]');
+ assert.deepEqual(await p.locator('#signupWeekend [data-w=gear] input').evaluateAll(xs=>xs.map(x=>x.value)),['mycanoe','canoe','kayak','sup','other','none']);
+ assert.equal(await p.locator('#nickModal .signup-privacy').evaluate(e=>e.open),false);
  await p.check('#termsAgree');await p.check('#privacyAgree');await p.click('#nickOk');
  assert.match(await p.locator('#nickMsg').innerText(),/시·도/);assert.equal([...data.keys()].some(k=>k.startsWith('member:')),false);
  await p.selectOption('#signupWeekend [data-w="province"]','경기도');await p.selectOption('#signupWeekend [data-w="city"]','성남시');

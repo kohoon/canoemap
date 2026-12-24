@@ -29,6 +29,9 @@ function doPost(e) {
     if (d.type === "signup") {
       notifyNewMember_(d);
 
+    } else if (d.type === "weekend_profile") {
+      notifyWeekendProfile_(d);
+
     } else if (d.type === "comment") {
       appendRow_(ss, "comments",
         ["시각", "ID", "장소", "닉네임", "별점", "코멘트", "사진"],
@@ -178,11 +181,12 @@ function notifyNewMember_(d) {
     if (MailApp.getRemainingDailyQuota() < 1) throw new Error("signup-mail-quota-exhausted");
     var joined = Utilities.formatDate(new Date(joinedAt), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
     var adminUrl = "https://canoe.crowdbase.kr/admin/";
+    var summary = weekendMailContent_(d.weekendSummary);
     MailApp.sendEmail({
       to: INPUT_NOTIFY_EMAIL,
       subject: "[카누맵] 신규 가입 — " + nick,
-      body: "카누맵에 신규 회원이 가입했습니다.\n\n닉네임: " + nick + "\n가입 시각: " + joined + " (한국 시간)\n\n회원관리: " + adminUrl,
-      htmlBody: "<h2>카누맵 신규 가입</h2><p>닉네임: <strong>" + htmlEscape_(nick) + "</strong></p><p>가입 시각: " + htmlEscape_(joined) + " (한국 시간)</p><p><a href=\"" + adminUrl + "\">회원관리에서 확인</a></p>",
+      body: "카누맵에 신규 회원이 가입했습니다.\n\n닉네임: " + nick + "\n가입 시각: " + joined + " (한국 시간)\n" + summary.plain + "\n회원관리: " + adminUrl,
+      htmlBody: "<h2>카누맵 신규 가입</h2><p>닉네임: <strong>" + htmlEscape_(nick) + "</strong></p><p>가입 시각: " + htmlEscape_(joined) + " (한국 시간)</p>" + summary.html + "<p><a href=\"" + adminUrl + "\">회원관리에서 확인</a></p>",
       name: "카누맵 알림"
     });
     props.setProperty(key, "1");
@@ -198,4 +202,41 @@ function testSignupNotification() {
     name: "카누맵 알림"
   });
   return "가입 알림 테스트 메일 발송 완료";
+}
+
+// Personal preference information is emailed only to the authorized operator;
+// it is never appended to public comments/suggestions or ordinary access rows.
+function weekendMailContent_(summary) {
+  if (!summary || typeof summary !== "object") return {plain:"", html:""};
+  var rows = [["사는 지역",summary.region],["선호 카누잉 스타일",summary.styles],["보유 보트 종류",summary.boats],["수상레저 경력(카누 포함)",summary.experience],["안내받고 싶은 지역 범위",summary.regionRange]];
+  var plain="\n", html="<table style=\"border-collapse:collapse;background:#f1f7f5\">";
+  for(var i=0;i<rows.length;i++){
+    var value=Array.isArray(rows[i][1])?rows[i][1].join(", "):rows[i][1];
+    value=cleanText_(value||"선택 안 함",300);
+    plain+=rows[i][0]+": "+value+"\n";
+    html+="<tr><th style=\"padding:8px;text-align:left\">"+htmlEscape_(rows[i][0])+"</th><td style=\"padding:8px\">"+htmlEscape_(value)+"</td></tr>";
+  }
+  return {plain:plain,html:html+"</table>"};
+}
+function notifyWeekendProfile_(d){
+  if(d.notify!==true)return;
+  var eventId=String(d.eventId||""),memberId=String(d.memberId||""),nick=cleanText_(d.nick,40),submittedAt=Number(d.submittedAt);
+  if(!/^[a-f0-9]{64}$/.test(eventId)||!/^[a-f0-9]{16}$/.test(memberId)||!nick||!isFinite(submittedAt)||submittedAt<=0||!d.weekendSummary)throw new Error("invalid-weekend-notification");
+  var lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{
+    var props=PropertiesService.getScriptProperties(),key="weekend_mail_"+eventId;
+    if(props.getProperty(key))return;
+    if(MailApp.getRemainingDailyQuota()<1)throw new Error("weekend-mail-quota-exhausted");
+    var label=d.changeKind==="update"?"추천 정보 수정":"추천 정보 입력",at=Utilities.formatDate(new Date(submittedAt),"Asia/Seoul","yyyy-MM-dd HH:mm:ss"),summary=weekendMailContent_(d.weekendSummary);
+    var prefix=d.isTest===true?"[테스트] ":"";
+    MailApp.sendEmail({to:INPUT_NOTIFY_EMAIL,subject:prefix+"[카누맵] 카누잉 위켄드 "+label+" — "+nick,
+      body:(d.isTest===true?"실제 회원 입력이 아닌 연동 확인용 테스트입니다.\n\n":"")+"닉네임: "+nick+"\n입력 시각: "+at+" (한국 시간)\n"+summary.plain,
+      htmlBody:"<h2>카누잉 위켄드 "+label+"</h2>"+(d.isTest===true?"<p>실제 회원 입력이 아닌 연동 확인용 테스트입니다.</p>":"")+"<p>닉네임: <b>"+htmlEscape_(nick)+"</b></p><p>입력 시각: "+htmlEscape_(at)+" (한국 시간)</p>"+summary.html,name:"카누맵 알림"});
+    props.setProperty(key,"1");
+  }finally{lock.releaseLock();}
+}
+function testWeekendProfileNotification(){
+  var eventId=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,"canoeing-weekend-production-check-20261224",Utilities.Charset.UTF_8).map(function(x){return('0'+((x+256)%256).toString(16)).slice(-2);}).join('');
+  notifyWeekendProfile_({type:"weekend_profile",notify:true,isTest:true,eventId:eventId,memberId:"0000000000000000",nick:"연동확인용 테스트",submittedAt:Date.now(),changeKind:"completion",weekendSummary:{region:"경기도 성남시",styles:["잔잔한 물에서 여유롭게"],boats:["마이카누"],experience:"2년 이상~5년 미만",regionRange:"인접 광역시·도까지"}});
+  return "테스트 알림 처리 완료(중복 요청은 추가 발송하지 않음)";
 }

@@ -1,4 +1,5 @@
-import { normalizeWeekendProfile } from '../assets/weekend/schema.mjs';
+import {notifyWeekendProfile} from './weekend-notification.mjs';
+import { normalizeWeekendProfile, weekendProfileIsComplete } from '../assets/weekend/v2/schema.mjs';
 export { ImageryAnalysisStore } from './imagery-storage.mjs';
 import { handleImageryDate } from './imagery-date.mjs';
 import { CHANNEL_WELCOME_VERSION } from './channel-welcome-state.mjs';
@@ -880,11 +881,17 @@ export default {
           let weekendProfile;
           try { weekendProfile = normalizeWeekendProfile(b.weekendProfile); }
           catch (e) { return J({ ok: false, error: "weekend-profile-required", field: e.field, message: e.message }, 400); }
+          const wasComplete = weekendProfileIsComplete(current.weekendProfile);
+          const changed = !wasComplete || JSON.stringify(current.weekendProfile) !== JSON.stringify(weekendProfile);
+          if (!changed) return J({ ok: true, profile: memberProfile(current), unchanged: true });
           current.weekendProfile = weekendProfile;
+          current.weekendRevision = (Number(current.weekendRevision) || 0) + 1;
+          current.weekendUpdatedAt = Date.now();
           current.weekendConsentAt = Date.now();
-          current.weekendPrivacyVersion = "2026-12-24";
+          current.weekendPrivacyVersion = "2026-12-24-v2";
           current.updatedAt = Date.now();
           await _memberPut(env, uid, current);
+          if (env.LOG_WEBHOOK) ctx.waitUntil(notifyWeekendProfile(env, { ...current }, wasComplete ? "update" : "completion"));
           return J({ ok: true, profile: memberProfile(current) });
         }
         if (b.action === "change-nick") {
@@ -921,6 +928,8 @@ export default {
           delete current.weekendProfile;
           delete current.weekendConsentAt;
           delete current.weekendPrivacyVersion;
+          delete current.weekendRevision;
+          delete current.weekendUpdatedAt;
           await _memberPut(env, uid, current);
           return J({ ok: true, status: "withdrawn" });
         }
@@ -940,7 +949,7 @@ export default {
         const now = Date.now();
         current = {
           v: 1, memberId, status: "active", nick,
-          weekendProfile, weekendConsentAt: now, weekendPrivacyVersion: "2026-12-24",
+          weekendProfile, weekendConsentAt: now, weekendPrivacyVersion: "2026-12-24-v2", weekendRevision: 1, weekendUpdatedAt: now,
           joinedAt: (current && Number(current.joinedAt)) || now,
           consentAt: now, termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION,
           channelWelcomeVersion: CHANNEL_WELCOME_VERSION,

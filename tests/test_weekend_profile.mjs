@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {createHmac} from 'node:crypto';
 import worker from '../workers/auth-worker.js';
-import {normalizeWeekendProfile,REGIONS} from '../assets/weekend/schema.mjs';
+import {normalizeWeekendProfile,REGIONS} from '../assets/weekend/v2/schema.mjs';
 import {publicMemberSummary} from '../workers/member-security.mjs';
-export const validWeekend={province:'경기도',city:'성남시',styles:['calm','outing'],gear:['canoe','pfd'],experience:'beginner',travelMinutes:90};
+export const validWeekend={province:'경기도',city:'성남시',styles:['calm','outing'],gear:['mycanoe'],experience:'under1',regionRange:'adjacent'};
 assert.equal(REGIONS['경기도'].length,31);assert.ok(REGIONS['전남광주통합특별시'].includes('목포시'));assert.ok(REGIONS['충청북도'].includes('청주시'));
 assert.throws(()=>normalizeWeekendProfile({...validWeekend,city:'분당구 판교로 1'}));
 assert.throws(()=>normalizeWeekendProfile({...validWeekend,styles:[]}));assert.throws(()=>normalizeWeekendProfile({...validWeekend,gear:[]}));
