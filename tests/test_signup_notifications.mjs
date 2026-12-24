@@ -1,3 +1,5 @@
+import {normalizeWeekendProfile} from '../assets/weekend/schema.mjs';
+const weekendProfile=normalizeWeekendProfile({province:'경기도',city:'성남시',styles:['calm'],gear:['none']});
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -59,7 +61,7 @@ try {
    const body=JSON.parse(init.body);events.push(body);
    return new Response(body.type==='signup'?webhook(body):'ok');
  };
- const request=(id,nick,extra={})=>new Request('https://worker.example.test/profile',{method:'POST',headers:{Origin:'https://canoe.crowdbase.kr','Content-Type':'application/json'},body:JSON.stringify({id,tok:tok(id),nick,termsAgreed:true,privacyAgreed:true,...extra})});
+ const request=(id,nick,extra={})=>new Request('https://worker.example.test/profile',{method:'POST',headers:{Origin:'https://canoe.crowdbase.kr','Content-Type':'application/json'},body:JSON.stringify({id,tok:tok(id),nick,termsAgreed:true,privacyAgreed:true,weekendProfile,...extra})});
  const run=async(req,activeEnv=env)=>{const r=await worker.fetch(req,activeEnv,{waitUntil:p=>pending.push(p)});await Promise.all(pending.splice(0));return r;};
  const initial=mails.length;
  assert.equal((await run(request('new-member','새물길회원'))).status,200);

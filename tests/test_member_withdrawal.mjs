@@ -1,3 +1,5 @@
+import {normalizeWeekendProfile} from '../assets/weekend/schema.mjs';
+const weekendProfile=normalizeWeekendProfile({province:'경기도',city:'성남시',styles:['calm'],gear:['none']});
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import worker from '../workers/auth-worker.js';
@@ -42,7 +44,7 @@ const profile = await get(uid);
 assert.equal(profile.status, 403);
 assert.equal((await profile.json()).error, 'withdrawn-member');
 
-const rejoin = await post(uid, { nick: '다시가입', termsAgreed: true, privacyAgreed: true });
+const rejoin = await post(uid, { nick: '다시가입', termsAgreed: true, privacyAgreed: true, weekendProfile });
 assert.equal(rejoin.status, 403);
 assert.equal((await rejoin.json()).error, 'withdrawn-member');
 assert.equal(JSON.parse(data.get(memberKey)).status, 'withdrawn');
@@ -53,7 +55,7 @@ data.set(memberKey, JSON.stringify({ ...JSON.parse(data.get(memberKey)), status:
 const approvedProfile = await get(uid);
 assert.equal(approvedProfile.status, 200);
 assert.equal((await approvedProfile.json()).registrationRequired, true);
-const approvedRegistration = await post(uid, { nick: '다시가입', termsAgreed: true, privacyAgreed: true });
+const approvedRegistration = await post(uid, { nick: '다시가입', termsAgreed: true, privacyAgreed: true, weekendProfile });
 assert.equal(approvedRegistration.status, 200);
 assert.equal(JSON.parse(data.get(memberKey)).status, 'active');
 

@@ -750,7 +750,7 @@
   .auth-card p{font-size:12.5px;color:#7a8a93;margin:0 0 16px}
   #authKey{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd;border-radius:10px;font-size:15px;text-align:center;letter-spacing:2px}
   #nickInput{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd;border-radius:10px;font-size:15px;text-align:center}
-  #nickModal .auth-card{width:340px;max-height:92vh;overflow:auto;text-align:left}
+  #nickModal .auth-card{width:min(560px,calc(100vw - 32px));box-sizing:border-box;max-height:92vh;overflow:auto;text-align:left}
   #nickModal .auth-lock,#nickModal h3,#nickModal .signup-lead{text-align:center}
   .signup-info{background:#f4f7f8;border:1px solid #dce5e9;border-radius:10px;padding:10px 12px;margin:12px 0;font:11.5px/1.55 sans-serif;color:#50636d}
   .signup-info b{display:block;color:#263238;margin-bottom:3px}
@@ -923,7 +923,8 @@
     <h3>카누맵 회원가입</h3>
     <p class="signup-lead">카누맵에서 사용할 사용자명과 필수 동의를 확인해 주세요</p>
     <input id="nickInput" type="text" maxlength="20" autocomplete="nickname" aria-label="카누맵 사용자명" placeholder="사용자명 (2~20자)">
-    <div class="signup-info"><b>수집·보관 정보 · 시행일 2026-09-30</b>카카오 로그인 식별자의 서버 가명값, 앱 닉네임, 가입·최근 접속 시각, 로그인·접속 횟수, 모바일/PC 구분을 서비스 운영과 보안 목적으로 보관합니다. 코스·런칭/랜딩지 상세 조회 항목과 시각은 운영 분석을 위해 회원 가명번호 또는 비로그인 브라우저 가명값으로 연결해 최대 31일 보관하며 관리자만 열람합니다. 비로그인 브라우저 식별자는 30일마다 갱신합니다. 투어 기록을 시작하면 정확한 GPS 이동경로·기록 시각·이동거리도 계정에 연결해 저장합니다. 투어 기록은 기본 비공개이며 직접 공유한 경우에만 다른 이용자에게 보입니다. 내 기록에서 공유 해제·삭제할 수 있습니다. 이메일·전화번호는 회원정보로 수집하지 않습니다. 탈퇴 시 닉네임과 최근 기기정보를 제거하고 가명 집계만 보존합니다. 동의를 거부할 수 있으나 회원 기능은 이용할 수 없습니다.</div>
+    <div id="signupWeekend"></div>
+    <div class="signup-info"><b>수집·보관 정보 · 시행일 2026-12-24</b>카카오 로그인 식별자의 서버 가명값, 앱 닉네임, 가입·최근 접속 시각, 로그인·접속 횟수, 모바일/PC 구분을 서비스 운영과 보안 목적으로 보관합니다. 코스·런칭/랜딩지 상세 조회 항목과 시각은 운영 분석을 위해 회원 가명번호 또는 비로그인 브라우저 가명값으로 연결해 최대 31일 보관하며 관리자만 열람합니다. 비로그인 브라우저 식별자는 30일마다 갱신합니다. 투어 기록을 시작하면 정확한 GPS 이동경로·기록 시각·이동거리도 계정에 연결해 저장합니다. 투어 기록은 기본 비공개이며 직접 공유한 경우에만 다른 이용자에게 보입니다. 내 기록에서 공유 해제·삭제할 수 있습니다. 카누잉 위켄드 맞춤 추천을 위해 사는 시·도와 시·군, 선호 카누잉 스타일, 보유 장비를 필수로 받으며 경험과 이동 가능 시간은 선택 입력입니다. 상세주소는 받지 않으며 이 정보는 다른 이용자에게 공개하지 않습니다. 마이페이지에서 수정할 수 있습니다. 카카오톡 수신 신청은 별도입니다. 이메일·전화번호는 회원정보로 수집하지 않습니다. 탈퇴 시 닉네임과 최근 기기정보, 맞춤 추천 정보를 제거하고 가명 집계만 보존합니다. 동의를 거부할 수 있으나 회원 기능은 이용할 수 없습니다.</div>
     <label class="signup-consent"><input id="termsAgree" type="checkbox"><span><b>[필수] 서비스 이용 동의</b><br>지도 정보는 참고용이며 현장 안전과 법규 확인 책임은 이용자에게 있습니다.</span></label>
     <label class="signup-consent"><input id="privacyAgree" type="checkbox"><span><b>[필수] 개인정보 수집·이용 동의</b><br>위 항목을 회원 탈퇴 시까지 보관하며, 접속 통계의 가명 집계는 운영 분석 목적으로 보존합니다.</span></label>
     <div class="auth-row"><button class="auth-ok" id="nickOk">동의하고 가입</button></div>
@@ -1171,22 +1172,24 @@ function ensureAppProfile(){
   })();
   return _profilePromise;
 }
-function openNicknameModal(u,suggestedNick){ return new Promise(function(resolve){
+function openNicknameModal(u,suggestedNick){ return import('/assets/weekend/form.mjs').then(function(weekend){return new Promise(function(resolve){
+  const weekendForm=weekend.mountForm(document.getElementById('signupWeekend'));
   const m=document.getElementById('nickModal'), inp=document.getElementById('nickInput'), msg=document.getElementById('nickMsg'), ok=document.getElementById('nickOk'),terms=document.getElementById('termsAgree'),privacy=document.getElementById('privacyAgree');
   inp.value=(suggestedNick||u.kakaoNick||u.nick||'').slice(0,20); terms.checked=false; privacy.checked=false; msg.textContent=''; m.classList.add('open');
   async function submit(){ const nick=(inp.value||'').trim(); if(nick.length<2){ msg.textContent='닉네임을 2자 이상 입력하세요'; return; }
     if(!terms.checked||!privacy.checked){msg.textContent='필수 동의 두 항목을 확인해 주세요';return;}
+    let weekendProfile;try{weekendProfile=weekendForm.read();}catch(e){msg.textContent=e.message;weekendForm.focus(e);return;}
     ok.disabled=true; msg.style.color='#778'; msg.textContent='확인 중…';
-    try{ const r=await fetch(WORKER_URL.replace(/\/+$/,'')+'/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:u.uid,tok:u.tok||'',nick:nick,termsAgreed:true,privacyAgreed:true,dev:devType()})});
+    try{ const r=await fetch(WORKER_URL.replace(/\/+$/,'')+'/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:u.uid,tok:u.tok||'',nick:nick,termsAgreed:true,privacyAgreed:true,weekendProfile:weekendProfile,dev:devType()})});
       const d=await r.json().catch(function(){return {};});
       if(r.ok&&d.profile){ clearWithdrawal();hideMemberBlock();_appProfile=d.profile; u.nick=d.profile.nick; setUser(u); _receiveServerLegendPrefs(d.profile.legendPrefs); _receiveServerCourseHidden(d.profile.courseHiddenIds); if(window.gtag&&d.profile.memberId)gtag('set',{user_id:d.profile.memberId}); m.classList.remove('open'); renderAuth(); logVisit(); showNewMemberTutorial(d.profile); CanoemapChannelWelcome.schedule(u,d.profile,WORKER_URL); scheduleRecentAdditions(); resolve(true); }
       else if(r.status===403&&d.error==='withdrawn-member'){m.classList.remove('open');rememberWithdrawal();setUser(null);showMemberBlock('withdrawn');resolve(false);}
-      else { msg.style.color='#e53935'; msg.textContent=r.status===409?'이미 사용 중인 닉네임입니다':(r.status===401?'다시 로그인해 주세요':'한글·영문·숫자와 공백, . _ - 만 사용할 수 있습니다'); }
+      else { msg.style.color='#e53935'; msg.textContent=r.status===409?'이미 사용 중인 닉네임입니다':(r.status===401?'다시 로그인해 주세요':(d.message||'한글·영문·숫자와 공백, . _ - 만 사용할 수 있습니다')); }
     }catch(e){ msg.style.color='#e53935'; msg.textContent='저장하지 못했습니다. 다시 시도하세요'; }
     finally{ ok.disabled=false; }
   }
   ok.onclick=submit; inp.onkeydown=function(e){if(e.key==='Enter') submit();}; setTimeout(function(){inp.focus();inp.select();},80);
-}); }
+});}); }
 const ONBOARDING_VERSION=1;
 let _onboardStep=0;
 function _onboardingStorageKey(profile){return 'mc_onboarding_v_'+String((profile&&profile.memberId)||'member').slice(0,20);}
@@ -3668,6 +3671,7 @@ function openMyPage(initialTab){ const u=getUser(); if(!u||!u.uid) return;
     const nickAvailableAt=+p.nickChangeAvailableAt||0, nickLocked=nickAvailableAt>Date.now();
     shell('<div class="my-profile"><div class="my-avatar">'+pmEsc((u.nick||'회').charAt(0))+'</div><div><b>'+pmEsc(u.nick||'회원')+'</b><span>카카오 계정 연결됨 · '+(isAdmin()?'관리자':'일반회원')+'</span></div></div>'
       +'<div class="my-section-title">기본정보</div><div class="my-info-row"><span>가입일</span><b>'+dateText(p.t)+'</b></div><div class="my-info-row"><span>닉네임</span><div class="my-nick-value"><b>'+pmEsc(u.nick||'회원')+'</b><button id="myNickEdit" class="my-icon-btn"'+(nickLocked?' disabled':'')+'>변경</button></div></div><p class="my-nick-note">'+(nickLocked?'다음 변경 가능: '+dateText(nickAvailableAt)+' (마지막 변경 후 14일)':'닉네임은 변경 후 14일이 지나야 다시 바꿀 수 있습니다.')+'</p><form id="myNickForm" class="my-nick-form" hidden><input id="myNickInput" type="text" minlength="2" maxlength="20" autocomplete="nickname" aria-label="새 닉네임" placeholder="새 닉네임 (2~20자)"><button class="my-icon-btn" type="submit">저장</button><button id="myNickCancel" class="my-icon-btn" type="button">취소</button></form><p id="myNickError" class="my-nick-error" role="status"></p><div class="my-info-row"><span>카누맵 사용 방법</span><button id="myTutorial" class="my-icon-btn">튜토리얼 다시보기</button></div>'
+      +'<div class="my-section-title">카누잉 위켄드</div><div class="my-info-row"><span>사는 지역</span><b>'+pmEsc(p.weekendProfile?(p.weekendProfile.province+' '+(p.weekendProfile.city===p.weekendProfile.province?'':p.weekendProfile.city)):'미입력')+'</b></div><p class="my-nick-note">나에게 맞는 주말 물길 추천을 위한 정보입니다. 카카오톡 자동 발송은 준비 중입니다.</p><button id="myWeekendEdit" class="my-icon-btn">'+(p.weekendProfile?'추천 정보 수정':'추천 정보 입력')+'</button><p id="myWeekendError" role="status"></p>'
       +CanoemapChannel.subscribeCard()
       +'<div class="my-section-title">활동통계</div><div class="my-stats"><div class="my-stat"><b>'+_favList.length+'</b><span>즐겨찾기</span></div><div class="my-stat"><b>'+state.mine.length+'</b><span>내 코스</span></div>'
       +'<div class="my-stat"><b>'+state.trips.length+'</b><span>패들링</span></div><div class="my-stat"><b>'+km.toFixed(1)+'</b><span>실측 km</span></div></div>'
@@ -3680,6 +3684,13 @@ function openMyPage(initialTab){ const u=getUser(); if(!u||!u.uid) return;
       try{const r=await fetch(fapi('/profile'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'change-nick',id:u.uid,tok:u.tok||'',nick:nick})});const d=await r.json();if(!r.ok){nickError.textContent=d.error==='duplicate'?'이미 사용 중인 닉네임입니다.':d.error==='cooldown'?'14일 후 다시 변경할 수 있습니다.':d.error==='unchanged'?'현재 닉네임과 같습니다.':d.error==='invalid'?'2~20자 한글·영문·숫자와 공백, . _ - 만 사용할 수 있습니다.':d.error==='relogin'?'다시 로그인해 주세요.':'변경하지 못했습니다. 잠시 후 다시 시도해 주세요.';return;}
         _appProfile=d.profile;u.nick=d.profile.nick;setUser(u);renderAuth();renderInfo();
       }catch(err){nickError.textContent='연결 오류입니다. 다시 시도해 주세요.';}finally{save.disabled=false;}
+    };
+    document.getElementById('myWeekendEdit').onclick=async function(){
+      try{const weekend=await import('/assets/weekend/form.mjs');await weekend.openEditor({profile:(_appProfile||{}).weekendProfile,save:async function(value){
+        const r=await fetch(fapi('/profile'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'weekend-profile',id:u.uid,tok:u.tok||'',weekendProfile:value,weekendPrivacyAgreed:true})});
+        const d=await r.json();if(!r.ok)throw new Error(d.message||(r.status===401?'다시 로그인해 주세요.':'저장하지 못했습니다. 다시 시도해 주세요.'));
+        _appProfile=d.profile;renderInfo();
+      }});}catch(e){document.getElementById('myWeekendError').textContent='입력 화면을 열지 못했습니다. 다시 시도해 주세요.';}
     };
     const tutorial=document.getElementById('myTutorial');if(tutorial)tutorial.onclick=function(){closeMyPage();openOnboardingTutorial('mypage');};
     const withdraw=document.getElementById('myWithdraw'); if(withdraw)withdraw.onclick=async function(){

@@ -17,7 +17,7 @@ test.beforeAll(async () => {
       return;
     }
     const ext = path.extname(file);
-    const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json', '.png': 'image/png' };
+    const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json', '.png': 'image/png' };
     response.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(response);
   });
@@ -1081,6 +1081,12 @@ test('explicit member registration requires both consents', async () => {
   await expect(page.locator('#nickMsg')).toContainText('필수 동의 두 항목');
   await page.locator('#termsAgree').check();
   await page.locator('#privacyAgree').check();
+  await page.locator('#nickOk').click();
+  await expect(page.locator('#nickMsg')).toContainText('시·도');
+  await page.locator('#signupWeekend [data-w="province"]').selectOption('경기도');
+  await page.locator('#signupWeekend [data-w="city"]').selectOption('성남시');
+  await page.locator('#signupWeekend [data-w="styles"] input[value="calm"]').check();
+  await page.locator('#signupWeekend [data-w="gear"] input[value="none"]').check();
   await page.locator('#nickOk').click();
   await expect(page.locator('#nickModal')).not.toHaveClass(/open/);
   expect(registration).toMatchObject({ nick: '기존닉네임', termsAgreed: true, privacyAgreed: true, dev: '모바일' });

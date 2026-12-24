@@ -47,7 +47,7 @@ assert.equal((await (await new ChannelWelcomeState(state).fetch(new Request('htt
 assert.equal((await (await new ChannelWelcomeState(state).fetch(new Request('https://internal/claim',{method:'POST'}))).json()).show,false);
 const registration = await worker.fetch(new Request('https://mycanoe-map.kohoon0140.workers.dev/profile', {
  method:'POST',headers:{Origin:'https://canoe.crowdbase.kr','Content-Type':'application/json'},
- body:JSON.stringify({id:'brand-new',tok:token('brand-new'),nick:'신규안내회원',termsAgreed:true,privacyAgreed:true})
+ body:JSON.stringify({id:'brand-new',tok:token('brand-new'),nick:'신규안내회원',termsAgreed:true,privacyAgreed:true,weekendProfile:{province:'경기도',city:'성남시',styles:['calm'],gear:['none']}})
 }),env,ctx);
 assert.equal(registration.status,200);
 assert.equal((await registration.json()).profile.channelWelcomeVersion,1);

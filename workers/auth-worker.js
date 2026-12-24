@@ -1,3 +1,4 @@
+import { normalizeWeekendProfile } from '../assets/weekend/schema.mjs';
 export { ImageryAnalysisStore } from './imagery-storage.mjs';
 import { handleImageryDate } from './imagery-date.mjs';
 import { CHANNEL_WELCOME_VERSION } from './channel-welcome-state.mjs';
@@ -870,6 +871,22 @@ export default {
           await _memberPut(env, uid, current);
           return J({ ok: true, profile: memberProfile(current) });
         }
+        if (b.action === "weekend-profile") {
+          if (!_allowedOrigin(req, env)) return J({ ok: false, error: "forbidden-origin" }, 403);
+          if (!memberRecordIsActive(current)) return J({ ok: false, error: "inactive-member" }, 403);
+          if (b.weekendPrivacyAgreed !== true) return J({ ok: false, error: "weekend-consent-required", message: "맞춤 추천 정보 수집·이용에 동의해 주세요." }, 400);
+          const ip = req.headers.get("CF-Connecting-IP") || "0";
+          if (await _rateLimited(env, "weekend_profile_" + current.memberId, ip, 20)) return J({ ok: false, error: "rate-limit" }, 429);
+          let weekendProfile;
+          try { weekendProfile = normalizeWeekendProfile(b.weekendProfile); }
+          catch (e) { return J({ ok: false, error: "weekend-profile-required", field: e.field, message: e.message }, 400); }
+          current.weekendProfile = weekendProfile;
+          current.weekendConsentAt = Date.now();
+          current.weekendPrivacyVersion = "2026-12-24";
+          current.updatedAt = Date.now();
+          await _memberPut(env, uid, current);
+          return J({ ok: true, profile: memberProfile(current) });
+        }
         if (b.action === "change-nick") {
           if (!_allowedOrigin(req, env)) return J({ ok: false, error: "forbidden-origin" }, 403);
           if (!memberRecordIsActive(current)) return J({ ok: false, error: "inactive-member" }, 403);
@@ -901,12 +918,19 @@ export default {
           current.updatedAt = current.withdrawnAt;
           current.nick = "탈퇴회원";
           delete current.lastDevice;
+          delete current.weekendProfile;
+          delete current.weekendConsentAt;
+          delete current.weekendPrivacyVersion;
           await _memberPut(env, uid, current);
           return J({ ok: true, status: "withdrawn" });
         }
         if (current && current.status === "withdrawn") return J({ ok: false, error: "withdrawn-member" }, 403);
         if (memberRecordIsActive(current)) return J({ ok: true, profile: memberProfile(current) });
         if (b.termsAgreed !== true || b.privacyAgreed !== true) return J({ ok: false, error: "consent-required" }, 400);
+        if (!_allowedOrigin(req, env)) return J({ ok: false, error: "forbidden-origin" }, 403);
+        let weekendProfile;
+        try { weekendProfile = normalizeWeekendProfile(b.weekendProfile); }
+        catch (e) { return J({ ok: false, error: "weekend-profile-required", field: e.field, message: e.message }, 400); }
         const nick = String(b.nick || "").trim().replace(/\s+/g, " ").slice(0, 20);
         const norm = nick.toLocaleLowerCase("ko-KR");
         if (nick.length < 2 || !/^[\p{L}\p{N}._ -]+$/u.test(nick) || /^(관리자|admin|마이카누|카누맵)$/i.test(nick)) return J({ ok: false, error: "invalid" }, 400);
@@ -916,6 +940,7 @@ export default {
         const now = Date.now();
         current = {
           v: 1, memberId, status: "active", nick,
+          weekendProfile, weekendConsentAt: now, weekendPrivacyVersion: "2026-12-24",
           joinedAt: (current && Number(current.joinedAt)) || now,
           consentAt: now, termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION,
           channelWelcomeVersion: CHANNEL_WELCOME_VERSION,
