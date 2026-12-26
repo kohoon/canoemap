@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T07:30:41+09:00",
+  "checked_at": "2026-12-26T21:31:27+09:00",
   "tracking_until": "2027-01-17",
   "location": {
     "name": "푸들섬(악어섬) 제보 좌표",
@@ -15,7 +15,7 @@
         "2027-01-09",
         "2027-01-10"
       ],
-      "stage": "partial",
+      "stage": "daily",
       "daily": [
         {
           "date": "2027-01-09",
@@ -23,18 +23,39 @@
             {
               "model": "gfs_seamless",
               "label": "미국 GFS",
-              "temperature_2m_min": -5.7,
-              "temperature_2m_max": -0.9,
+              "temperature_2m_min": -4.1,
+              "temperature_2m_max": 5.4,
+              "precipitation_sum": 0.9,
+              "snowfall_sum": 0.2,
+              "wind_speed_10m_max": 6.6,
+              "wind_gusts_10m_max": 4.4
+            },
+            {
+              "model": "ecmwf_ifs025",
+              "label": "유럽 ECMWF",
+              "temperature_2m_min": -11.3,
+              "temperature_2m_max": 2.1,
               "precipitation_sum": 0.0,
               "snowfall_sum": 0.0,
-              "wind_speed_10m_max": 4.2,
-              "wind_gusts_10m_max": 8.2
+              "wind_speed_10m_max": 1.4,
+              "wind_gusts_10m_max": 8.0
             }
           ]
         },
         {
           "date": "2027-01-10",
-          "models": []
+          "models": [
+            {
+              "model": "gfs_seamless",
+              "label": "미국 GFS",
+              "temperature_2m_min": -5.3,
+              "temperature_2m_max": 1.0,
+              "precipitation_sum": 0.0,
+              "snowfall_sum": 0.0,
+              "wind_speed_10m_max": 2.1,
+              "wind_gusts_10m_max": 4.0
+            }
+          ]
         }
       ],
       "weekly": {
@@ -45,7 +66,7 @@
         "precipitation_mean": 7.5,
         "precipitation_anomaly": 1.0
       },
-      "checked_at": "2026-12-26T07:30:41+09:00"
+      "checked_at": "2026-12-26T21:31:27+09:00"
     },
     {
       "id": "backup",
@@ -73,7 +94,7 @@
         "precipitation_mean": 8.2,
         "precipitation_anomaly": 2.1
       },
-      "checked_at": "2026-12-26T07:30:41+09:00"
+      "checked_at": "2026-12-26T21:31:27+09:00"
     }
   ],
   "sources": {
@@ -97,6 +118,20 @@
     }
   },
   "history": [
+    {
+      "checked_at": "2026-12-26T21:31:27+09:00",
+      "changes": [
+        "잠정 행사 일정: 일부 날짜 예보 → 날짜별 예보",
+        "2027-01-09 미국 GFS 최저기온: -5.7℃ → -4.1℃",
+        "2027-01-09 미국 GFS 최고기온: -0.9℃ → 5.4℃",
+        "2027-01-09 미국 GFS 강수량: 0mm → 0.9mm",
+        "2027-01-09 미국 GFS 적설량: 0cm → 0.2cm",
+        "2027-01-09 미국 GFS 최대 풍속: 4.2m/s → 6.6m/s",
+        "2027-01-09 미국 GFS 최대 돌풍: 8.2m/s → 4.4m/s",
+        "2027-01-09 유럽 ECMWF 날짜별 예보 제공 시작",
+        "2027-01-10 미국 GFS 날짜별 예보 제공 시작"
+      ]
+    },
     {
       "checked_at": "2026-12-26T07:30:41+09:00",
       "changes": [
