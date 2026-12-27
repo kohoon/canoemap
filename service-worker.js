@@ -1,4 +1,4 @@
-const APP_CACHE = 'mycanoe-app-v27';
+const APP_CACHE = 'mycanoe-app-v28';
 const LEGACY_PACK_CACHE = 'mycanoe-offline-pack-v1';
 const PACK_CACHE_PREFIX = 'mycanoe-offline-pack-v2-';
 const ESRI_IMAGERY_HOST = 'server.arcgisonline.com';
@@ -105,6 +105,12 @@ self.addEventListener('fetch', (event) => {
   }
   if (request.mode === 'navigate') {
     event.respondWith(cachedNavigation(request));
+    return;
+  }
+  // Campaigns are time-sensitive. Never reuse an old script or image from
+  // Cache Storage, including assets cached under a different query version.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/assets/events/')) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
   if (url.origin === self.location.origin && url.pathname.endsWith('/health.txt')) {
