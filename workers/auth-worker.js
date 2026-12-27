@@ -1,3 +1,4 @@
+import { appendVerifiedLaunchFacilities } from './launch-facilities.mjs';
 import {notifyWeekendProfile} from './weekend-notification.mjs';
 import { normalizeWeekendProfile, weekendProfileIsComplete } from '../assets/weekend/v2/schema.mjs';
 export { ImageryAnalysisStore } from './imagery-storage.mjs';
@@ -1015,13 +1016,13 @@ export default {
       const wantedId = String(url.searchParams.get("id") || "").slice(0, 30);
       if (wantedId) {
         list = list.filter((x) => x.id === wantedId).slice(0, 1);
-        return new Response(JSON.stringify({ items: list, truncated: false }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+        return new Response(JSON.stringify({ items: await appendVerifiedLaunchFacilities(KV, list), truncated: false }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       }
       const q = String(url.searchParams.get("q") || "").trim().toLocaleLowerCase("ko-KR").replace(/\s+/g, "").slice(0, 40);
       if (q) {
         if (q.length < 2) list = [];
         else list = list.filter((x) => x.name.toLocaleLowerCase("ko-KR").replace(/\s+/g, "").includes(q)).slice(0, 10);
-        return new Response(JSON.stringify({ items: list, truncated: false }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+        return new Response(JSON.stringify({ items: await appendVerifiedLaunchFacilities(KV, list), truncated: false }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
       }
       const vals = String(url.searchParams.get("bbox") || "").split(",").map(Number);
       if (vals.length !== 4 || vals.some((x) => !isFinite(x))) return new Response(JSON.stringify({ error: "bbox" }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
@@ -1031,7 +1032,7 @@ export default {
       list = list.filter((x) => x.lng >= w && x.lng <= e && x.lat >= s && x.lat <= n)
         .sort((a, b) => ((a.lat - cy) ** 2 + (a.lng - cx) ** 2) - ((b.lat - cy) ** 2 + (b.lng - cx) ** 2));
       const truncated = list.length > 80; list = list.slice(0, 80);
-      return new Response(JSON.stringify({ items: list, truncated }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
+      return new Response(JSON.stringify({ items: await appendVerifiedLaunchFacilities(KV, list), truncated }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
     }
 
     // 0-1f) 런칭 원본 동기화/복원 — 일일 수집·관리자 전용

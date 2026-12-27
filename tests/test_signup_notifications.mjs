@@ -8,9 +8,22 @@ import worker from '../workers/auth-worker.js';
 import { notifyNewMember } from '../workers/signup-notification.mjs';
 
 const mails = [], properties = new Map();
+const profileHeaders = ["닉네임","사는 지역","선호 카누잉 스타일","보유 보트 종류","수상레저 경력(카누 포함)","안내받고 싶은 지역 범위","최초 입력 시각","최종 수정 시각","입력 구분","가명 회원번호","이벤트 ID"];
+function privateProfileSheet() {
+  const rows = [profileHeaders.slice()];
+  return {
+    getLastRow: () => rows.length,
+    appendRow: row => rows.push([...row]),
+    getRange: (row, column, height, width) => ({
+      getValues: () => rows.slice(row - 1, row - 1 + height).map(values => values.slice(column - 1, column - 1 + width)),
+      setValues: values => values.forEach((cells, index) => { rows[row - 1 + index].splice(column - 1, width, ...cells); }),
+    }),
+  };
+}
+const profileSheets = new Map([['카누잉 위켄드', privateProfileSheet()], ['카누잉 위켄드 이력', privateProfileSheet()]]);
 let quota = 20, mailFails = false, locks = 0;
 const sandbox = {
-  SpreadsheetApp: { getActiveSpreadsheet: () => ({}) },
+  SpreadsheetApp: { getActiveSpreadsheet: () => ({ getId: () => "1HtVAoZ0Yhs-3F3ePQofpVgIi7B34c5yKr5uHUOahMcY", getSheetByName: name => profileSheets.get(name) }) },
   MailApp: { getRemainingDailyQuota: () => quota, sendEmail: m => {
     if (mailFails) throw Error('mail unavailable');
     mails.push(m);

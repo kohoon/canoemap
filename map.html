@@ -2721,7 +2721,7 @@ let _placeOver={};   // 통합 장소 오버라이드(KV placeover): id -> {name
 function featPlace(f){ const p=f.properties||{},c=f.geometry.coordinates; const o=_placeOver[p.id]||{};
   const nm=(o.name!=null?o.name:p.name)||''; const mo=(o.memo!=null?o.memo:p.memo)||'';
   const raw=o.cat||p.cat; const cat=raw==='spot'?'명소':(raw==='candidate'?'런칭/랜딩 후보지':(raw==='canoe'?'런칭/랜딩':(isSpot(nm)?'명소':'런칭/랜딩')));
-  return {name:nm,lat:c[1],lng:c[0],memo:mo,cat:cat,id:p.id,rv:!!p.rv}; }
+  return {name:nm,lat:c[1],lng:c[0],memo:mo,cat:cat,id:p.id,rv:!!p.rv,facilities:p.facilities||[]}; }
 function _visiblePlaceCat(cat){ return !(cat==='런칭/랜딩 후보지' && !isAdmin()); }
 // ---- 현재 날씨(Open-Meteo, 키·CORS 불필요) — 장소/코스 좌표 기준 ----
 const _wxCache={};
@@ -2817,6 +2817,30 @@ function courseWeather(lat,lng,elId){
 }
 let _pmPlace=null,_pmSlug=null;
 function setCommentInputLimit(limit){ const input=document.getElementById('pmInput'); input.maxLength=limit; input.placeholder='코멘트 (최대 '+limit+'자)'; }
+function renderLaunchFacilities(pl){
+  if(pl.cat!=='런칭/랜딩'||!Array.isArray(pl.facilities)||!pl.facilities.length)return;
+  const section=document.createElement('div'); section.className='pm-memo'; section.dataset.launchFacilities='true';
+  const labels={parking:'주차',vehicle_access:'차량 진입',unloading:'하역',toilet:'화장실'};
+  for(const fact of pl.facilities){
+    if(!fact||!Object.hasOwn(labels,fact.type)||!fact.name)continue;
+    const row=document.createElement('div'); row.style.marginTop='10px';
+    const heading=document.createElement('strong'); heading.textContent=labels[fact.type]+' · '+fact.name; row.append(heading);
+    const details=[fact.address,fact.operating_hours,fact.fee_type,Number.isInteger(fact.parking_spaces)?fact.parking_spaces+'면':''];
+    if(Number.isFinite(fact.carry_distance_m))details.push('운반 '+fact.carry_distance_m+'m');
+    if(Number.isFinite(fact.walk_distance_m))details.push('도보 '+fact.walk_distance_m+'m');
+    if(fact.display_note)details.push(fact.display_note);
+    if(fact.checked_at)details.push('확인 '+fact.checked_at);
+    for(const detail of details.filter(Boolean)){const line=document.createElement('div');line.textContent=detail;row.append(line);}
+    if(fact.coordinates&&Number.isFinite(fact.coordinates.lat)&&Number.isFinite(fact.coordinates.lng)){
+      const link=document.createElement('a');link.href='https://map.kakao.com/link/map/'+encodeURIComponent(fact.name)+','+fact.coordinates.lat+','+fact.coordinates.lng;link.target='_blank';link.rel='noopener noreferrer';link.textContent='시설 위치';row.append(link,document.createTextNode(' · '));
+    }
+    for(const source of (Array.isArray(fact.sources)?fact.sources:[]).slice(0,1)){
+      try{const url=new URL(source);if(url.protocol!=='https:')continue;const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='출처';row.append(link);}catch(e){}
+    }
+    section.append(row);
+  }
+  if(section.childElementCount){const title=document.createElement('strong');title.textContent='주차·시설';section.prepend(title);document.getElementById('pmLinks').append(section);}
+}
 function openPlaceModal(pl){
   if(pl&&pl.cat==='런칭/랜딩 후보지'&&!isAdmin()) return;
   _courseSegmentPointGrp.clearLayers();
@@ -2833,6 +2857,7 @@ function openPlaceModal(pl){
     +extLinks(pl.lat,pl.lng,pl.name||'위치',pl.rv,pl.id)+_placeDescriptionHtml(pl)
     +share
     +((isAdmin()&&pl.id!=null)?'<div class="pm-padmin"><a onclick="editPlace()">✏️ 수정</a><a onclick="movePlace()">📍 위치 이동</a><a onclick="deletePlace()">🗑 삭제</a></div>':'');
+  renderLaunchFacilities(pl);
   placeWeather(pl.lat,pl.lng);
   document.getElementById('pmAdmin').innerHTML='';
   document.getElementById('pmCmts').innerHTML='<div class="pm-empty">불러오는 중…</div>';
@@ -3837,7 +3862,7 @@ function _upsertSecurePlace(x){
   if(!x||!x.id||!isFinite(+x.lat)||!isFinite(+x.lng)) return;
   const id=String(x.id), k=x.cat==='spot'?'spot':(x.cat==='candidate'?'candidate':'canoe');
   if(k==='candidate'&&!isAdmin()) return;
-  const f={type:'Feature',geometry:{type:'Point',coordinates:[+x.lng,+x.lat]},properties:{id:id,name:x.name||'',memo:x.memo||'',cat:x.cat||'canoe',rv:!!x.rv,rvline:x.rvline||null}};
+  const f={type:'Feature',geometry:{type:'Point',coordinates:[+x.lng,+x.lat]},properties:{id:id,name:x.name||'',memo:x.memo||'',cat:x.cat||'canoe',rv:!!x.rv,rvline:x.rvline||null,facilities:x.facilities||[]}};
   const rec=featPlace(f), old=_placeMarkerById[id];
   if(old){ old.name=rec.name; old.rec=rec; old.f=f; old.m.setLatLng([rec.lat,rec.lng]); setPlaceKind(id,k,false); }
   else {
