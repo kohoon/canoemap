@@ -1501,7 +1501,7 @@ export default {
             const obsId = "suggestion:" + id;
             published = { id: obsId, lat, lng, type, name: name.slice(0, 40), note: note.slice(0, 200), img: item.img || "", suggestionId: id, t: Date.now() };
             arr = (Array.isArray(arr) ? arr : []).filter((x) => String(x.id) !== obsId);
-            arr.unshift(published); if (arr.length > 500) arr.length = 500;
+            arr.unshift(published);
             await KV.put("obstacles", JSON.stringify(arr));
           } else {
             let over = {}; try { over = JSON.parse((await KV.get("placeover")) || "{}"); } catch (e) {}
@@ -2047,7 +2047,6 @@ export default {
           created = { id: String(b.obsId || Date.now()), lat: lat, lng: lng, type: type, note: String(b.note || "").slice(0, 200), name: String(b.name || "").slice(0, 40), kakaoUrl: "", t: Date.now() };
           await syncKakaoPlace(created, "");
           arr.unshift(created);
-          if (arr.length > 500) arr = arr.slice(0, 500);
         }
         if (created) {
           if (walkingGeometry) {
