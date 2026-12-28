@@ -1,3 +1,4 @@
+import { guardDataTraffic, guardMemberLaunchTraffic } from "./traffic-guard.mjs";
 import { appendVerifiedLaunchFacilities } from './launch-facilities.mjs';
 import {notifyWeekendProfile} from './weekend-notification.mjs';
 import { normalizeWeekendProfile, weekendProfileIsComplete } from '../assets/weekend/v2/schema.mjs';
@@ -415,6 +416,8 @@ async function _matchKakaoPlace(env, name, lat, lng) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    const blockedTraffic = await guardDataTraffic(req, env);
+    if (blockedTraffic) return blockedTraffic;
     const viewResponse = await handleViewHistory(req, env, {
       allowed: _allowedOrigin, rateLimited: _rateLimited, safeEqual: _safeEqual,
       tokenOk: _tokOk, memberGet: _memberGet, active: memberRecordIsActive,
@@ -1007,9 +1010,8 @@ export default {
       if (!origin || !_allowedOrigin(req, env)) return new Response("forbidden-origin", { status: 403, headers: cors });
       const uid = String(req.headers.get("X-User-Id") || "").slice(0, 40), tok = req.headers.get("X-Auth-Token") || "";
       if (!uid || !(await _memberOk(env, uid, tok))) return new Response(JSON.stringify({ error: "inactive-member" }), { status: 401, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
-      const ip = req.headers.get("CF-Connecting-IP") || "0";
-      if (await _rateLimited(env, "launch_" + (await _uidHash(env, uid)), ip, 30))
-        return new Response(JSON.stringify({ error: "rate-limit" }), { status: 429, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": "60" } });
+      const blockedMember = await guardMemberLaunchTraffic(req, env, await _uidHash(env, uid));
+      if (blockedMember) return blockedMember;
       const KV = env.PLACES; if (!KV) return new Response("no-store", { status: 500, headers: cors });
       const includeCandidates = !!env.ADMIN_KEY && String(req.headers.get("X-Admin-Key") || "") === String(env.ADMIN_KEY);
       let list = await _launchAll(KV, includeCandidates);

@@ -33,3 +33,29 @@ class_name = "ImageryAnalysisStore"
 [[migrations]]
 tag = "imagery-store-v1"
 new_sqlite_classes = ["ImageryAnalysisStore"]
+
+# Read-only data abuse protection. Separate namespaces avoid cross-budget interaction.
+[[ratelimits]]
+name = "DATA_IP_LIMIT"
+namespace_id = "28122601"
+simple = { limit = 180, period = 60 }
+
+[[ratelimits]]
+name = "DATA_ROUTE_LIMIT"
+namespace_id = "28122602"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "LAUNCH_MEMBER_LIMIT"
+namespace_id = "28122603"
+simple = { limit = 30, period = 60 }
+
+# Persist structured detection events, without logging each request or its query string.
+[observability]
+enabled = true
+redact_query_string = true
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+head_sampling_rate = 1

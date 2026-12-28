@@ -60,6 +60,9 @@ jobs:
       - name: Verify launch facility evidence and access
         run: node tests/test_launch_facilities_worker.mjs
 
+      - name: Verify data traffic guard
+        run: node tests/test_traffic_guard.mjs
+
       - name: Verify admin course ownership transfer
         run: node tests/test_admin_courses_worker.mjs
 
