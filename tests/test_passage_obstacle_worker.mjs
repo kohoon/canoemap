@@ -42,6 +42,13 @@ assert.equal((await editedBirdwatching.json()).obstacle.type, '탐조지');
 const birdwatchingPublic = await (await worker.fetch(new Request(endpoint + 's'), env, ctx)).json();
 assert.equal(birdwatchingPublic.some(x => x.id === birdwatchingItem.id && x.type === '탐조지'), true);
 
+const toilet = await post({ action: 'add', adminKey: env.ADMIN_KEY, type: '화장실', name: '화장실 시험', lat: 37, lng: 127 });
+assert.equal(toilet.status, 200);
+const toiletItem = (await toilet.json()).obstacle;
+assert.equal(toiletItem.type, '화장실');
+const toiletsPublic = await (await worker.fetch(new Request(endpoint + 's'), env, ctx)).json();
+assert.equal(toiletsPublic.some(x => x.id === toiletItem.id && x.type === '화장실'), true);
+
 
 // Private landmark types must never escape through the public API.
 for (const type of ['캠핑사이트', '계곡']) {
