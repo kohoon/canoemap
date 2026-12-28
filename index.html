@@ -420,6 +420,25 @@
   @media(max-width:620px){#myModal{height:100vh;height:100dvh;bottom:auto}#myModal .pmodal{width:100%;height:88%;max-height:calc(100% - env(safe-area-inset-top,0px) - 16px);box-sizing:border-box;border-radius:14px 14px 0 0}#myBody{height:100%}.my-head{padding:17px 16px 12px}.my-tabs{padding:0 7px}.my-tab{padding:12px 11px 10px}.my-pane{padding:14px 15px 24px}.my-stats{grid-template-columns:repeat(2,1fr)}.my-stat:nth-child(2){border-right:0}.my-stat:nth-child(-n+2){border-bottom:1px solid #e3e9eb}.my-stats.compact .my-stat{border-bottom:0}.my-tools{align-items:stretch}.my-toggle{width:100%;margin-left:0}.my-actions .label{display:none}.my-nick-note,.my-nick-form,.my-nick-error{margin-left:0}}
   #pmLinks{font-size:13px;margin-bottom:10px}
   .pm-memo{color:#556;font-size:13px;margin-top:6px}
+  .pm-facilities{margin:14px 0 4px;color:#24453e}
+  .pm-facilities-title{font-size:13px;font-weight:800;margin:0 0 8px}
+  .pm-facility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pm-facility-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;min-height:94px;padding:10px 11px;border:1px solid #dce9e3;border-radius:13px;background:#f8faf9;color:#24453e;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+  .pm-facility-card:hover,.pm-facility-card[aria-expanded="true"]{border-color:#9dcfc1;background:#eff7f3}
+  .pm-facility-card:focus-visible{outline:2px solid #087e72;outline-offset:2px}
+  .pm-facility-head{display:flex;align-items:center;gap:6px;width:100%;font-size:11px;font-weight:750;color:#527067}
+  .pm-facility-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:8px;background:#e4f3ef;color:#087e72;font-size:15px;font-weight:800;line-height:1}
+  .pm-facility-chevron{margin-left:auto;color:#81968c;font-size:17px;line-height:1}
+  .pm-facility-value{font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.3px}
+  .pm-facility-value b{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+  .pm-facility-value .pm-facility-accent{color:#087e72;font-size:13px}
+  .pm-facility-sub{font-size:11px;color:#5b7068;line-height:1.4}
+  .pm-facility-detail{margin:8px 0 0;padding:11px;border:1px solid #cce3d8;border-radius:12px;background:#f0f8f4;color:#24453e;line-height:1.5;font-size:12px;overflow-wrap:anywhere}
+  .pm-facility-detail[hidden]{display:none}
+  .pm-facility-detail strong{display:block;margin-bottom:4px;font-size:13px}
+  .pm-facility-detail a{display:inline-flex;align-items:center;min-height:32px;margin:3px 12px 0 0;color:#087e72;font-weight:750;text-decoration:none}
+  @media(max-width:380px){.pm-facility-grid{gap:6px}.pm-facility-card{padding:9px 8px}.pm-facility-value{font-size:13px}.pm-facility-value b{font-size:17px}}
+
   .course-segments{margin:12px 0 4px;border:1px solid #d9e6e2;border-radius:12px;background:#f8fbfa;overflow:hidden}
   .course-segments h3{margin:0;padding:10px 12px;color:#24463d;font-size:14px;line-height:1.4}
   .course-segments table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
@@ -2829,27 +2848,57 @@ let _pmPlace=null,_pmSlug=null;
 function setCommentInputLimit(limit){ const input=document.getElementById('pmInput'); input.maxLength=limit; input.placeholder='코멘트 (최대 '+limit+'자)'; }
 function renderLaunchFacilities(pl){
   if(pl.cat!=='런칭/랜딩'||!Array.isArray(pl.facilities)||!pl.facilities.length)return;
-  const section=document.createElement('div'); section.className='pm-memo'; section.dataset.launchFacilities='true';
-  const labels={parking:'주차',vehicle_access:'차량 진입',unloading:'하역',toilet:'화장실'};
-  for(const fact of pl.facilities){
-    if(!fact||!Object.hasOwn(labels,fact.type)||!fact.name)continue;
-    const row=document.createElement('div'); row.style.marginTop='10px';
-    const heading=document.createElement('strong'); heading.textContent=labels[fact.type]+' · '+fact.name; row.append(heading);
-    const details=[fact.address,fact.operating_hours,fact.fee_type,Number.isInteger(fact.parking_spaces)?fact.parking_spaces+'면':''];
-    if(Number.isFinite(fact.carry_distance_m))details.push('운반 '+fact.carry_distance_m+'m');
-    if(Number.isFinite(fact.walk_distance_m))details.push('도보 '+fact.walk_distance_m+'m');
-    if(fact.display_note)details.push(fact.display_note);
-    if(fact.checked_at)details.push('확인 '+fact.checked_at);
-    for(const detail of details.filter(Boolean)){const line=document.createElement('div');line.textContent=detail;row.append(line);}
-    if(fact.coordinates&&Number.isFinite(fact.coordinates.lat)&&Number.isFinite(fact.coordinates.lng)){
-      const link=document.createElement('a');link.href='https://map.kakao.com/link/map/'+encodeURIComponent(fact.name)+','+fact.coordinates.lat+','+fact.coordinates.lng;link.target='_blank';link.rel='noopener noreferrer';link.textContent='시설 위치';row.append(link,document.createTextNode(' · '));
-    }
-    for(const source of (Array.isArray(fact.sources)?fact.sources:[]).slice(0,1)){
-      try{const url=new URL(source);if(url.protocol!=='https:')continue;const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='출처';row.append(link);}catch(e){}
-    }
-    section.append(row);
+  const types={parking:['주차장','P',['official_location_and_satellite_confirmed','access_and_distance_confirmed']],vehicle_access:['차량 진입','🚙',['official_property_rule','access_and_distance_confirmed']],unloading:['하역','↧',['access_and_distance_confirmed']],toilet:['화장실','🚻',['location_corroborated','access_and_distance_confirmed']]};
+  const section=document.createElement('section'); section.className='pm-facilities'; section.dataset.launchFacilities='true';
+  const title=document.createElement('div');title.className='pm-facilities-title';title.textContent='시설 정보';
+  const grid=document.createElement('div');grid.className='pm-facility-grid';
+  const detail=document.createElement('div');detail.className='pm-facility-detail';detail.id='pmFacilityDetail';detail.hidden=true;detail.setAttribute('aria-live','polite');
+  const text=(tag,value,className)=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;};
+  function addCard(label,icon,value,sub,fact,distance){
+    const button=document.createElement('button');button.type='button';button.className='pm-facility-card';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',detail.id);
+    const head=text('span','','pm-facility-head');const badge=text('span',icon,'pm-facility-icon');badge.setAttribute('aria-hidden','true');const arrow=text('span','›','pm-facility-chevron');arrow.setAttribute('aria-hidden','true');head.append(badge,document.createTextNode(label),arrow);
+    const main=text('span','','pm-facility-value');if(value.number!=null)main.append(text('b',String(value.number)),document.createTextNode(value.unit||''));else main.textContent=value.label;
+    if(value.accent)main.append(document.createTextNode(' '),text('span',value.accent,'pm-facility-accent'));
+    button.append(head,main);if(sub)button.append(text('span',sub,'pm-facility-sub'));
+    button.addEventListener('click',()=>{
+      const wasOpen=button.getAttribute('aria-expanded')==='true';grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded','false'));
+      detail.replaceChildren();detail.hidden=wasOpen;if(wasOpen)return;
+      button.setAttribute('aria-expanded','true');detail.append(text('strong',fact.name));
+      const lines=[fact.address,[fact.operating_hours,fact.fee_type,Number.isInteger(fact.parking_spaces)?fact.parking_spaces+'면':''].filter(Boolean).join(' · '),Number.isFinite(fact.carry_distance_m)?'실제 운반 '+fact.carry_distance_m+'m':'',Number.isFinite(fact.walk_distance_m)?'실제 도보 '+fact.walk_distance_m+'m':'',distance!=null?'직선거리 약 '+distance+'m':'',fact.display_note,fact.checked_at?'확인 '+fact.checked_at:''];
+      for(const line of lines.filter(Boolean))detail.append(text('div',line));
+      const location=fact.coordinates;
+      if(location&&Number.isFinite(location.lat)&&Number.isFinite(location.lng)){
+        const link=text('a','지도에서 보기 ↗');link.href='https://map.kakao.com/link/map/'+encodeURIComponent(fact.name)+','+location.lat+','+location.lng;link.target='_blank';link.rel='noopener noreferrer';detail.append(link);
+      }
+      for(const source of fact.sources.slice(0,4)){
+        try{const url=new URL(source);if(url.protocol!=='https:')continue;const link=text('a','출처 ↗');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';detail.append(link);}catch(e){}
+      }
+      detail.hidden=false;
+    });
+    grid.append(button);
   }
-  if(section.childElementCount){const title=document.createElement('strong');title.textContent='주차·시설';section.prepend(title);document.getElementById('pmLinks').append(section);}
+  for(const fact of pl.facilities){
+    if(!fact||!Object.hasOwn(types,fact.type)||!fact.name||!types[fact.type][2].includes(fact.verification)||!Array.isArray(fact.sources)||!fact.sources.some(source=>{try{return new URL(source).protocol==='https:';}catch(e){return false;}}))continue;
+    const [label,icon]=types[fact.type];let value={label:fact.name},sub='';
+    if(fact.type==='parking'){
+      if(Number.isInteger(fact.parking_spaces)&&fact.parking_spaces>0){value={number:fact.parking_spaces,unit:'면',accent:fact.fee_type};sub=[fact.name,fact.operating_hours].filter(Boolean).join(' · ');}
+      else sub=[fact.fee_type,fact.operating_hours].filter(Boolean).join(' · ');
+    }else if(fact.type==='vehicle_access'){
+      if(fact.access_status==='prohibited_inside_managed_property'){value={label:'차량 진입 제한'};sub=fact.scope||fact.name;}
+      else if(fact.access_status==='confirmed'){value={label:'차량 진입 가능'};sub=fact.name;}
+      else sub=fact.scope||'시설 이용 안내';
+    }else if(fact.type==='toilet')sub=fact.operating_hours||'위치 확인';
+    else if(Number.isFinite(fact.carry_distance_m)){value={number:fact.carry_distance_m,unit:'m'};sub='실제 운반거리';}
+    addCard(label,icon,value,sub,fact);
+    if(fact.type==='parking'){
+      if(Number.isFinite(fact.carry_distance_m))addCard('운반거리','↔',{number:fact.carry_distance_m,unit:'m'},'실제 카누 운반거리',fact);
+      else if(fact.coordinates&&Number.isFinite(fact.coordinates.lat)&&Number.isFinite(fact.coordinates.lng)){
+        const distance=Math.round(L.latLng(pl.lat,pl.lng).distanceTo(L.latLng(fact.coordinates.lat,fact.coordinates.lng)));
+        if(Number.isFinite(distance))addCard('주차장 거리','↔',{number:distance,unit:'m',accent:'직선'},'실제 운반거리 미확인',fact,distance);
+      }
+    }
+  }
+  if(grid.childElementCount){section.append(title,grid,detail);document.getElementById('pmLinks').append(section);}
 }
 function openPlaceModal(pl){
   if(pl&&pl.cat==='런칭/랜딩 후보지'&&!isAdmin()) return;
