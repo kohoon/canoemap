@@ -102,6 +102,7 @@
   .obs-lowbridge{background:#6d4c41}
   .obs-yeoul{background:#1e88e5}
   .obs-spot{background:#2e9e5b}
+  .obs-birdwatching{background:#527c3b}
   .obs-wind{background:#7e57c2}
   .obs-dragons{background:#455a64}
   .obs-food{background:#00897b}
@@ -2153,7 +2154,7 @@ function suggestPlace(){
     +'<div class="sg-label">장소 이름</div><input id="sgName" maxlength="80" placeholder="예: 강변 선착장" value="'+String(a.name||'').replace(/[&"<>]/g,function(c){return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c];})+'">'
     +'<div class="sg-label">유형 선택</div>'
     +'<div class="seg" id="sgSeg"><button type="button" class="seg-b on" data-v="launch">🛶 런칭지</button><button type="button" class="seg-b" data-v="landing">🛶 랜딩지</button><button type="button" class="seg-b" data-v="landmark">🗺️ 지형지물</button></div>'
-    +'<div id="sgTypeRow" hidden><div class="sg-label">지형지물 종류</div><select id="sgType"><option>보</option><option>징검다리</option><option>잠수교</option><option>용치</option><option>낮은바닥</option><option>여울</option><option>유명지</option><option>강풍지대</option><option>식당/카페</option><option>캠핑사이트</option></select></div>'
+    +'<div id="sgTypeRow" hidden><div class="sg-label">지형지물 종류</div><select id="sgType"><option>보</option><option>징검다리</option><option>잠수교</option><option>용치</option><option>낮은바닥</option><option>여울</option><option>유명지</option><option>탐조지</option><option>강풍지대</option><option>식당/카페</option><option>캠핑사이트</option></select></div>'
     +'<textarea id="sgText" rows="3" maxlength="200" placeholder="현장 정보 (예: 진입로·주차 / 보·징검다리 주의사항)"></textarea>'
     +'<label class="sg-photo" id="sgPhotoBtn">📷 사진 첨부<input type="file" id="sgPhoto" accept="image/*"></label><div id="sgPhotoPrev"></div>'
     +'<button class="sg-submit" id="sgSave">검토 요청 보내기</button><div id="sgMsg"></div>';
@@ -3110,7 +3111,7 @@ function _zoomPaneGate(){ const on=map.getZoom()>=13?'':'none';
   map.getPane('obsPane').style.display=map.getZoom()>=13?'':'none';
   map.getPane('walkingTrailPane').style.display=map.getZoom()>=13?'':'none'; }
 map.on('zoomend', _zoomPaneGate);
-const OBS_TYPES={'보':{c:'obs-bo',e:'🚧',label:'보'},'징검다리':{c:'obs-jing',e:'🪨',label:'징검다리'},'잠수교':{c:'obs-lowbridge',e:'🌉',label:'잠수교'},'용치':{c:'obs-dragons',e:'🔺',label:'용치'},'낮은바닥':{c:'obs-shal',e:'〰️',label:'얕음'},'여울':{c:'obs-yeoul',e:'🌊',label:'여울'},'바위지대':{c:'obs-rock',e:'🪨',label:'바위지대'},'통과지점':{c:'obs-pass',e:'↓',label:'통과지점'},'유명지':{c:'obs-spot',e:'⭐',label:'유명지'},'강풍지대':{c:'obs-wind',e:'💨',label:'강풍지대'},'식당/카페':{c:'obs-food',e:'🍽️',label:'식당/카페'},'주차장':{c:'obs-parking',e:'🅿️',label:'주차장'},'캠핑사이트':{c:'obs-camp',e:'🏕️',label:'캠핑사이트',adminOnly:true},'계곡':{c:'obs-valley',e:'🏞️',label:'계곡',adminOnly:true},'육로':{c:'obs-land',e:'🥾',label:'육로'}};
+const OBS_TYPES={'보':{c:'obs-bo',e:'🚧',label:'보'},'징검다리':{c:'obs-jing',e:'🪨',label:'징검다리'},'잠수교':{c:'obs-lowbridge',e:'🌉',label:'잠수교'},'용치':{c:'obs-dragons',e:'🔺',label:'용치'},'낮은바닥':{c:'obs-shal',e:'〰️',label:'얕음'},'여울':{c:'obs-yeoul',e:'🌊',label:'여울'},'바위지대':{c:'obs-rock',e:'🪨',label:'바위지대'},'통과지점':{c:'obs-pass',e:'↓',label:'통과지점'},'유명지':{c:'obs-spot',e:'⭐',label:'유명지'},'탐조지':{c:'obs-birdwatching',e:'🐦',label:'탐조지'},'강풍지대':{c:'obs-wind',e:'💨',label:'강풍지대'},'식당/카페':{c:'obs-food',e:'🍽️',label:'식당/카페'},'주차장':{c:'obs-parking',e:'🅿️',label:'주차장'},'캠핑사이트':{c:'obs-camp',e:'🏕️',label:'캠핑사이트',adminOnly:true},'계곡':{c:'obs-valley',e:'🏞️',label:'계곡',adminOnly:true},'육로':{c:'obs-land',e:'🥾',label:'육로'}};
 function _obHasName(ty){ return !!OBS_TYPES[ty]; }
 function _obHasKakao(ty){ return ty==='식당/카페'; }
 function _obAdminOnly(o){ return !!o&&!!(OBS_TYPES[o.type]||{}).adminOnly; }
@@ -3294,7 +3295,7 @@ function openObsModal(mode,data){ if(!isAdmin()) return;
     else kakaoUrl=data.kakaoUrl||''; }
   else { _obCur=null; _obLL={lat:data.lat,lng:data.lng}; }
   _obTrailGeometry=mode==='edit'&&data.type==='육로'?data.geometry:null;_obTrailEntries=[];
-  const tys=['보','징검다리','잠수교','용치','낮은바닥','여울','바위지대','통과지점','유명지','강풍지대','식당/카페','주차장','캠핑사이트','계곡','육로'];
+  const tys=['보','징검다리','잠수교','용치','낮은바닥','여울','바위지대','통과지점','유명지','탐조지','강풍지대','식당/카페','주차장','캠핑사이트','계곡','육로'];
   let seg=''; for(let i=0;i<tys.length;i++){ const t=tys[i],info=OBS_TYPES[t]; seg+='<button class="seg-b'+(t===ty?' on':'')+'" data-ty="'+t+'" onclick="obPick(this)">'+info.e+' '+t+(info.adminOnly?_adminOnlyBadge():'')+'</button>'; }
   document.getElementById('obBody').innerHTML=
     '<h3>'+(mode==='edit'?'✏️ 지형지물 수정':'🗺️ 지형지물 추가')+'</h3>'

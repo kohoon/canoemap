@@ -33,6 +33,16 @@ assert.equal(JSON.parse(data.get('obstacles'))[0].note, '우측으로 통과');
 
 console.log('passage obstacle worker regression: ok');
 
+const birdwatching = await post({ action: 'add', adminKey: env.ADMIN_KEY, type: '탐조지', name: '탐조지 시험', lat: 37, lng: 127 });
+assert.equal(birdwatching.status, 200);
+const birdwatchingItem = (await birdwatching.json()).obstacle;
+assert.equal(birdwatchingItem.type, '탐조지');
+const editedBirdwatching = await post({ action: 'edit', adminKey: env.ADMIN_KEY, obsId: birdwatchingItem.id, type: '탐조지', name: '수정 탐조지' });
+assert.equal((await editedBirdwatching.json()).obstacle.type, '탐조지');
+const birdwatchingPublic = await (await worker.fetch(new Request(endpoint + 's'), env, ctx)).json();
+assert.equal(birdwatchingPublic.some(x => x.id === birdwatchingItem.id && x.type === '탐조지'), true);
+
+
 // Private landmark types must never escape through the public API.
 for (const type of ['캠핑사이트', '계곡']) {
   assert.equal((await post({ action: 'add', type, lat: 37, lng: 127 })).status, 403);

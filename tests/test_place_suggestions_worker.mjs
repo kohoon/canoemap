@@ -54,6 +54,14 @@ const obstacleApproved = await request({ action: 'approve', adminKey: secret, su
 assert.equal(obstacleApproved.status, 200);
 assert.equal(JSON.parse(data.get('obstacles'))[0].id, 'suggestion:' + obstacleId);
 
+const birdSuggestion = await request({ id: uid, tok, kind: 'landmark', type: '탐조지', name: '새 관찰 장소', lat: 37.9, lng: 127.7 });
+assert.equal(birdSuggestion.status, 200);
+const birdSuggestionId = (await birdSuggestion.json()).id;
+const birdApproved = await request({ action: 'approve', adminKey: secret, suggestionId: birdSuggestionId });
+assert.equal(birdApproved.status, 200);
+assert.equal((await birdApproved.json()).published.type, '탐조지');
+
+
 const rejectedSubmit = await request({ id: uid, tok, kind: 'launch', name: '중복 장소', lat: 37.9, lng: 127.8 });
 const rejectedId = (await rejectedSubmit.json()).id;
 const rejected = await request({ action: 'reject', adminKey: secret, suggestionId: rejectedId, reviewNote: '기존 장소와 중복' });
