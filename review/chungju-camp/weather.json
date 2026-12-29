@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T10:31:09+09:00",
+  "checked_at": "2026-12-29T23:37:46+09:00",
   "tracking_until": "2027-01-17",
   "location": {
     "name": "푸들섬(악어섬) 제보 좌표",
@@ -23,12 +23,12 @@
             {
               "model": "gfs_seamless",
               "label": "미국 GFS",
-              "temperature_2m_min": -8.8,
-              "temperature_2m_max": -0.6,
+              "temperature_2m_min": -9.2,
+              "temperature_2m_max": -2.6,
               "precipitation_sum": 0.0,
               "snowfall_sum": 0.0,
-              "wind_speed_10m_max": 2.8,
-              "wind_gusts_10m_max": 5.1
+              "wind_speed_10m_max": 3.7,
+              "wind_gusts_10m_max": 5.8
             },
             {
               "model": "ecmwf_ifs025",
@@ -48,12 +48,12 @@
             {
               "model": "gfs_seamless",
               "label": "미국 GFS",
-              "temperature_2m_min": -6.1,
-              "temperature_2m_max": 2.5,
+              "temperature_2m_min": -8.6,
+              "temperature_2m_max": 0.3,
               "precipitation_sum": 0.0,
               "snowfall_sum": 0.0,
-              "wind_speed_10m_max": 2.7,
-              "wind_gusts_10m_max": 4.9
+              "wind_speed_10m_max": 1.8,
+              "wind_gusts_10m_max": 3.8
             },
             {
               "model": "ecmwf_ifs025",
@@ -76,7 +76,7 @@
         "precipitation_mean": 3.4,
         "precipitation_anomaly": -2.3
       },
-      "checked_at": "2026-12-29T10:31:09+09:00"
+      "checked_at": "2026-12-29T23:37:46+09:00"
     },
     {
       "id": "backup",
@@ -104,7 +104,7 @@
         "precipitation_mean": 11.5,
         "precipitation_anomaly": 5.8
       },
-      "checked_at": "2026-12-29T10:31:09+09:00"
+      "checked_at": "2026-12-29T23:37:46+09:00"
     }
   ],
   "sources": {
@@ -128,6 +128,19 @@
     }
   },
   "history": [
+    {
+      "checked_at": "2026-12-29T23:37:46+09:00",
+      "changes": [
+        "2027-01-09 미국 GFS 최저기온: -8.8℃ → -9.2℃",
+        "2027-01-09 미국 GFS 최고기온: -0.6℃ → -2.6℃",
+        "2027-01-09 미국 GFS 최대 풍속: 2.8m/s → 3.7m/s",
+        "2027-01-09 미국 GFS 최대 돌풍: 5.1m/s → 5.8m/s",
+        "2027-01-10 미국 GFS 최저기온: -6.1℃ → -8.6℃",
+        "2027-01-10 미국 GFS 최고기온: 2.5℃ → 0.3℃",
+        "2027-01-10 미국 GFS 최대 풍속: 2.7m/s → 1.8m/s",
+        "2027-01-10 미국 GFS 최대 돌풍: 4.9m/s → 3.8m/s"
+      ]
+    },
     {
       "checked_at": "2026-12-29T10:31:09+09:00",
       "changes": [
