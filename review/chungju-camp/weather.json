@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2027-01-01T23:35:16+09:00",
+  "checked_at": "2027-01-02T08:17:16+09:00",
   "tracking_until": "2027-01-17",
   "location": {
     "name": "푸들섬(악어섬) 제보 좌표",
@@ -23,22 +23,22 @@
             {
               "model": "gfs_seamless",
               "label": "미국 GFS",
-              "temperature_2m_min": -2.8,
-              "temperature_2m_max": 2.9,
-              "precipitation_sum": 0.3,
-              "snowfall_sum": 0.2,
-              "wind_speed_10m_max": 1.9,
-              "wind_gusts_10m_max": 2.9
+              "temperature_2m_min": -1.9,
+              "temperature_2m_max": 4.3,
+              "precipitation_sum": 0.0,
+              "snowfall_sum": 0.0,
+              "wind_speed_10m_max": 3.0,
+              "wind_gusts_10m_max": 4.8
             },
             {
               "model": "ecmwf_ifs025",
               "label": "유럽 ECMWF",
-              "temperature_2m_min": -6.7,
-              "temperature_2m_max": 3.0,
-              "precipitation_sum": 0.2,
-              "snowfall_sum": 0.1,
-              "wind_speed_10m_max": 2.2,
-              "wind_gusts_10m_max": 6.6
+              "temperature_2m_min": -8.7,
+              "temperature_2m_max": 4.1,
+              "precipitation_sum": 0.0,
+              "snowfall_sum": 0.0,
+              "wind_speed_10m_max": 3.7,
+              "wind_gusts_10m_max": 9.9
             }
           ]
         },
@@ -48,22 +48,22 @@
             {
               "model": "gfs_seamless",
               "label": "미국 GFS",
-              "temperature_2m_min": -2.7,
-              "temperature_2m_max": 4.2,
-              "precipitation_sum": 0.2,
-              "snowfall_sum": 0.1,
-              "wind_speed_10m_max": 3.6,
-              "wind_gusts_10m_max": 11.2
+              "temperature_2m_min": -1.8,
+              "temperature_2m_max": 4.6,
+              "precipitation_sum": 0.0,
+              "snowfall_sum": 0.0,
+              "wind_speed_10m_max": 2.6,
+              "wind_gusts_10m_max": 4.4
             },
             {
               "model": "ecmwf_ifs025",
               "label": "유럽 ECMWF",
-              "temperature_2m_min": -6.7,
-              "temperature_2m_max": 6.0,
-              "precipitation_sum": 0.0,
-              "snowfall_sum": 0.0,
-              "wind_speed_10m_max": 1.6,
-              "wind_gusts_10m_max": 5.4
+              "temperature_2m_min": -4.5,
+              "temperature_2m_max": 4.3,
+              "precipitation_sum": 4.2,
+              "snowfall_sum": 1.8,
+              "wind_speed_10m_max": 2.8,
+              "wind_gusts_10m_max": 7.1
             }
           ]
         }
@@ -71,12 +71,12 @@
       "weekly": {
         "start": "2027-01-04",
         "end": "2027-01-10",
-        "temperature_2m_mean": -3.9,
-        "temperature_2m_anomaly": -0.5,
-        "precipitation_mean": 4.5,
-        "precipitation_anomaly": -1.2
+        "temperature_2m_mean": -4.5,
+        "temperature_2m_anomaly": -1.0,
+        "precipitation_mean": 3.9,
+        "precipitation_anomaly": -1.6
       },
-      "checked_at": "2027-01-01T23:35:16+09:00"
+      "checked_at": "2027-01-02T08:17:16+09:00"
     },
     {
       "id": "backup",
@@ -93,12 +93,12 @@
             {
               "model": "gfs_seamless",
               "label": "미국 GFS",
-              "temperature_2m_min": -1.2,
-              "temperature_2m_max": 5.3,
-              "precipitation_sum": 0.0,
-              "snowfall_sum": 0.0,
-              "wind_speed_10m_max": 1.0,
-              "wind_gusts_10m_max": 2.0
+              "temperature_2m_min": -5.6,
+              "temperature_2m_max": 1.0,
+              "precipitation_sum": 0.3,
+              "snowfall_sum": 0.2,
+              "wind_speed_10m_max": 3.9,
+              "wind_gusts_10m_max": 5.5
             }
           ]
         },
@@ -110,12 +110,12 @@
       "weekly": {
         "start": "2027-01-11",
         "end": "2027-01-17",
-        "temperature_2m_mean": -1.2,
-        "temperature_2m_anomaly": 2.9,
-        "precipitation_mean": 15.5,
-        "precipitation_anomaly": 9.5
+        "temperature_2m_mean": -1.9,
+        "temperature_2m_anomaly": 1.9,
+        "precipitation_mean": 12.9,
+        "precipitation_anomaly": 6.8
       },
-      "checked_at": "2027-01-01T23:35:16+09:00"
+      "checked_at": "2027-01-02T08:17:16+09:00"
     }
   ],
   "sources": {
@@ -139,6 +139,41 @@
     }
   },
   "history": [
+    {
+      "checked_at": "2027-01-02T08:17:16+09:00",
+      "changes": [
+        "2027-01-09 미국 GFS 최저기온: -2.8℃ → -1.9℃",
+        "2027-01-09 미국 GFS 최고기온: 2.9℃ → 4.3℃",
+        "2027-01-09 미국 GFS 강수량: 0.3mm → 0mm",
+        "2027-01-09 미국 GFS 적설량: 0.2cm → 0cm",
+        "2027-01-09 미국 GFS 최대 풍속: 1.9m/s → 3m/s",
+        "2027-01-09 미국 GFS 최대 돌풍: 2.9m/s → 4.8m/s",
+        "2027-01-09 유럽 ECMWF 최저기온: -6.7℃ → -8.7℃",
+        "2027-01-09 유럽 ECMWF 최고기온: 3℃ → 4.1℃",
+        "2027-01-09 유럽 ECMWF 강수량: 0.2mm → 0mm",
+        "2027-01-09 유럽 ECMWF 적설량: 0.1cm → 0cm",
+        "2027-01-09 유럽 ECMWF 최대 풍속: 2.2m/s → 3.7m/s",
+        "2027-01-09 유럽 ECMWF 최대 돌풍: 6.6m/s → 9.9m/s",
+        "2027-01-10 미국 GFS 최저기온: -2.7℃ → -1.8℃",
+        "2027-01-10 미국 GFS 최고기온: 4.2℃ → 4.6℃",
+        "2027-01-10 미국 GFS 강수량: 0.2mm → 0mm",
+        "2027-01-10 미국 GFS 적설량: 0.1cm → 0cm",
+        "2027-01-10 미국 GFS 최대 풍속: 3.6m/s → 2.6m/s",
+        "2027-01-10 미국 GFS 최대 돌풍: 11.2m/s → 4.4m/s",
+        "2027-01-10 유럽 ECMWF 최저기온: -6.7℃ → -4.5℃",
+        "2027-01-10 유럽 ECMWF 최고기온: 6℃ → 4.3℃",
+        "2027-01-10 유럽 ECMWF 강수량: 0mm → 4.2mm",
+        "2027-01-10 유럽 ECMWF 적설량: 0cm → 1.8cm",
+        "2027-01-10 유럽 ECMWF 최대 풍속: 1.6m/s → 2.8m/s",
+        "2027-01-10 유럽 ECMWF 최대 돌풍: 5.4m/s → 7.1m/s",
+        "2027-01-16 미국 GFS 최저기온: -1.2℃ → -5.6℃",
+        "2027-01-16 미국 GFS 최고기온: 5.3℃ → 1℃",
+        "2027-01-16 미국 GFS 강수량: 0mm → 0.3mm",
+        "2027-01-16 미국 GFS 적설량: 0cm → 0.2cm",
+        "2027-01-16 미국 GFS 최대 풍속: 1m/s → 3.9m/s",
+        "2027-01-16 미국 GFS 최대 돌풍: 2m/s → 5.5m/s"
+      ]
+    },
     {
       "checked_at": "2027-01-01T23:35:16+09:00",
       "changes": [
